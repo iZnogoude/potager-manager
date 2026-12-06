@@ -6,11 +6,12 @@ import {
   LayoutGrid, Bird, Waves, Filter, ChevronDown
 } from 'lucide-react'
 import { db } from '../../db/database'
+import { positionAuCentre } from '../../plan/vue'
 
 export default function Toolbar() {
   const {
     page, setPage,
-    transform, setTransform,
+    transform, vueRef,
     filterVisible, toggleFilter,
     reloadTerrain,
   } = useApp()
@@ -18,39 +19,43 @@ export default function Toolbar() {
   const [showFilters, setShowFilters] = useState(false)
   const [showAdd, setShowAdd] = useState(false)
 
-  function resetView() {
-    setTransform({ x: 40, y: 40, scale: 1 })
-  }
+  const recentrer = () => vueRef.current?.recentrer()
+  const zoom = (facteur) => vueRef.current?.zoomer(facteur)
 
-  function zoom(factor) {
-    setTransform(prev => ({
-      ...prev,
-      scale: Math.min(Math.max(prev.scale * factor, 0.05), 10)
-    }))
+  // Un objet ajouté se pose au centre de la vue (centre du terrain si la vue n'est pas prête)
+  function centrePour(largeur, hauteur) {
+    const c = vueRef.current?.centre()
+    if (!c) return { x: 50, y: 50 }
+    return positionAuCentre(c, largeur, hauteur)
   }
 
   async function addPlanche() {
+    const largeurCm = 120, longueurCm = 300
     await db.planches.add({
-      nom: 'Planche', largeurCm: 120, longueurCm: 300,
-      x: 50, y: 50, connexion: 'nonconn'
+      nom: 'Planche', largeurCm, longueurCm,
+      ...centrePour(largeurCm, longueurCm), connexion: 'nonconn'
     })
     await reloadTerrain()
     setShowAdd(false)
   }
 
   async function addArbre() {
+    const rayonCouronneM = 3
+    // x, y = centre de l'arbre
+    const c = vueRef.current?.centre()
     await db.arbres.add({
-      essence: 'Chêne', hauteurCm: 800, rayonCouronneM: 3,
-      x: 200, y: 200
+      essence: 'Chêne', hauteurCm: 800, rayonCouronneM,
+      ...(c ? { x: Math.round(c.x), y: Math.round(c.y) } : { x: 200, y: 200 })
     })
     await reloadTerrain()
     setShowAdd(false)
   }
 
   async function addNiveau() {
+    const w = 500, h = 300
     await db.niveaux.add({
       nom: 'Nouveau niveau', altitudeCm: 0,
-      x: 100, y: 100, w: 500, h: 300
+      ...centrePour(w, h), w, h
     })
     await reloadTerrain()
     setShowAdd(false)
@@ -154,7 +159,7 @@ export default function Toolbar() {
           {/* Zoom */}
           <button className="tool-btn" onClick={() => zoom(1.2)} title="Zoom +"><ZoomIn size={18}/></button>
           <button className="tool-btn" onClick={() => zoom(0.8)} title="Zoom -"><ZoomOut size={18}/></button>
-          <button className="tool-btn" onClick={resetView} title="Reset vue (Ctrl+0)"><Maximize2 size={16}/></button>
+          <button className="tool-btn" onClick={recentrer} title="Recentrer sur le terrain (Ctrl+0)"><Maximize2 size={16}/></button>
         </>
       )}
 
@@ -162,7 +167,7 @@ export default function Toolbar() {
 
       {/* ── Zoom display ── */}
       {page === 'canvas' && (
-        <div className="zoom-display">{Math.round(transform.scale * 100)}%</div>
+        <div className="zoom-display">{transform ? `${Math.round(transform.scale * 100)}%` : ''}</div>
       )}
     </div>
   )
