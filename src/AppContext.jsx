@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
 import { db, getSetting, setSetting, seedDefaultData } from './db/database'
+import { completerNiveaux, positionnerNiveaux } from './plan/vue'
 
 const AppContext = createContext(null)
 
@@ -13,10 +14,12 @@ export function AppProvider({ children }) {
     poulailler: true, niveaux: true, autres: true
   })
 
-  // Canvas transform state
-  // Canvas transform — sert uniquement pour affichage % toolbar
-  // La vraie navigation est en refs dans GardenCanvas
-  const [transform, setTransform] = useState({ x: 60, y: 60, scale: 0.5 })
+  // Vue du plan : { x, y, scale }, ou null tant que le plan n'a pas été cadré sur le terrain.
+  // Le geste en cours vit en refs dans GardenCanvas ; cette valeur est la seule source du zoom
+  // affiché (barre d'outils et barre d'état) et celle que retrouve le plan en revenant sur la page.
+  const [transform, setTransform] = useState(null)
+  // Commandes de la vue (recentrer, zoom, centre), déposées par GardenCanvas quand il est affiché
+  const vueRef = useRef(null)
 
   // Data lists (live)
   const [niveaux,    setNiveaux]    = useState([])
@@ -39,7 +42,13 @@ export function AppProvider({ children }) {
   async function reloadTerrain() {
     const t = await getSetting('terrain')
     setTerrain(t)
-    const niv = await db.niveaux.toArray()
+    let niv = await db.niveaux.toArray()
+    // Niveaux créés avant la correction de D6 : sans position, ils n'apparaissaient pas sur le plan
+    const manquants = positionnerNiveaux(niv, t)
+    if (manquants.length) {
+      for (const { id, ...pos } of manquants) await db.niveaux.update(id, pos)
+      niv = await db.niveaux.toArray()
+    }
     setNiveaux(niv)
     const pl = await db.planches.toArray()
     setPlanches(pl)
@@ -57,7 +66,7 @@ export function AppProvider({ children }) {
     // Niveaux
     await db.niveaux.clear()
     const niveauIds = []
-    for (const n of data.niveaux) {
+    for (const n of completerNiveaux(data.niveaux, data.terrain)) {
       niveauIds.push(await db.niveaux.add(n))
     }
     // Cuves : le niveau choisi dans l'assistant est un rang ; on le relie à l'identifiant
@@ -101,7 +110,7 @@ export function AppProvider({ children }) {
       reloadTerrain,
       selectedObj, selectObject,
       filterVisible, toggleFilter,
-      transform, setTransform,
+      transform, setTransform, vueRef,
     }}>
       {children}
     </AppContext.Provider>

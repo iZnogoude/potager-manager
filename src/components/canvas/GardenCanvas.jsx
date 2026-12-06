@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useCallback, useState } from 'react'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
+import { cadrerTerrain, centreDeLaVue, ECHELLE_MIN, ECHELLE_MAX } from '../../plan/vue'
 
 // ─── Couleurs ─────────────────────────────────────────────────────────────────
 const C = {
@@ -21,6 +22,9 @@ export default function GardenCanvas() {
   // Origine terrain = bas-gauche du rectangle terrain
   // Y canvas = inversé : y_terrain=0 est en bas, y_terrain croît vers le haut
   const tr = useRef({ tx: 60, ty: 60, scale: 0.5 })
+  // true tant que l'utilisateur n'a pas déplacé ni zoomé la vue : elle reste alors cadrée sur
+  // le terrain, même quand la taille du canevas change (mise en page, fenêtre redimensionnée)
+  const vueAuto = useRef(true)
 
   // ── État navigation (refs, pas de state) ─────────────────────────────────────
   const isPanning  = useRef(false)
@@ -29,12 +33,12 @@ export default function GardenCanvas() {
   const dragObj    = useRef(null)   // { type, id, startMx, startMy, objX, objY }
 
   // ── Affichage status bar (seul vrai state React du canvas) ───────────────────
-  const [status, setStatus] = useState({ x: 0, y: 0, zoom: 50 })
+  const [status, setStatus] = useState({ x: 0, y: 0 })
 
   const {
     terrain, niveaux, planches, arbres, cuves, poulailler,
     selectedObj, selectObject, filterVisible, reloadTerrain,
-    setTransform,  // on met à jour le context SEULEMENT en fin de geste pour la toolbar
+    transform, setTransform, vueRef,  // le zoom affiché vient du contexte : une seule valeur
   } = useApp()
 
   // Refs pour les données — évite les closures périmées dans les handlers
@@ -250,6 +254,62 @@ export default function GardenCanvas() {
 
   }, []) // draw ne dépend de rien — lit tout depuis les refs
 
+  // ─── Vue : cadrage, zoom, centre ─────────────────────────────────────────────
+  const publierVue = useCallback(() => {
+    const { tx, ty, scale } = tr.current
+    setTransform({ x: tx, y: ty, scale })
+  }, [setTransform])
+
+  const recentrer = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!canvas || canvas.width === 0) return
+    const { tx, ty, scale } = cadrerTerrain(dataRef.current.terrain, { width: canvas.width, height: canvas.height })
+    tr.current = { tx, ty, scale }
+    vueAuto.current = true
+    draw()
+    publierVue()
+  }, [draw, publierVue])
+
+  const zoomer = useCallback((facteur) => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const mx = canvas.width / 2, my = canvas.height / 2
+    const ancien = tr.current.scale
+    const nouveau = Math.min(Math.max(ancien * facteur, ECHELLE_MIN), ECHELLE_MAX)
+    const ratio = nouveau / ancien
+    tr.current = { tx: mx - ratio * (mx - tr.current.tx), ty: my - ratio * (my - tr.current.ty), scale: nouveau }
+    vueAuto.current = false
+    draw()
+    publierVue()
+  }, [draw, publierVue])
+
+  const centre = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!canvas || canvas.width === 0) return null
+    return centreDeLaVue(tr.current, { width: canvas.width, height: canvas.height }, dataRef.current.terrain)
+  }, [])
+
+  // Cadre le plan une seule fois, dès que la taille du canevas et le terrain sont connus
+  const cadrerSiBesoin = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!vueAuto.current || !canvas || canvas.width === 0 || !dataRef.current.terrain) return
+    recentrer()
+  }, [recentrer])
+
+  useEffect(() => {
+    vueRef.current = { recentrer, zoomer, centre }
+    return () => { vueRef.current = null }
+  }, [vueRef, recentrer, zoomer, centre])
+
+  // Retour sur la page Plan : on retrouve la vue précédente plutôt que de recadrer
+  useEffect(() => {
+    if (transform) {
+      tr.current = { tx: transform.x, ty: transform.y, scale: transform.scale }
+      vueAuto.current = false
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // ─── drawNorth ────────────────────────────────────────────────────────────────
   function drawNorth(ctx, W, angle) {
     const cx = W - 44, cy = 44, r = 18
@@ -278,6 +338,7 @@ export default function GardenCanvas() {
           if (container.clientWidth > 0 && container.clientHeight > 0) {
             canvas.width  = container.clientWidth
             canvas.height = container.clientHeight
+            cadrerSiBesoin()
             draw()
           }
         })
@@ -285,11 +346,11 @@ export default function GardenCanvas() {
     })
     ro.observe(container)
     return () => ro.disconnect()
-  }, [draw])
+  }, [draw, cadrerSiBesoin])
 
   // Redraw quand les données changent
-  useEffect(() => { draw() }, [
-    draw, terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible
+  useEffect(() => { cadrerSiBesoin(); draw() }, [
+    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible
   ])
 
   // ─── Hit test (coordonnées terrain, Y vers le haut) ───────────────────────────
@@ -331,6 +392,7 @@ export default function GardenCanvas() {
     // Molette enfoncée OU Ctrl+clic gauche = pan
     if (e.button === 1 || (e.button === 0 && e.ctrlKey)) {
       isPanning.current = true
+      vueAuto.current = false
       lastMouse.current = { x: e.clientX, y: e.clientY }
       e.preventDefault()
       canvasRef.current.style.cursor = 'grabbing'
@@ -354,6 +416,7 @@ export default function GardenCanvas() {
       // Clic dans le vide = désélection + pan
       selectObject(null, null)
       isPanning.current = true
+      vueAuto.current = false
       lastMouse.current = { x: e.clientX, y: e.clientY }
       canvasRef.current.style.cursor = 'grabbing'
     }
@@ -389,7 +452,7 @@ export default function GardenCanvas() {
 
     // ── Status bar ────────────────────────────────────────────────────────────
     const { x, y } = pxToTerrain(e.clientX, e.clientY)
-    setStatus({ x: Math.round(x), y: Math.round(y), zoom: Math.round(tr.current.scale * 100) })
+    setStatus({ x: Math.round(x), y: Math.round(y) })
   }, [draw])
 
   // Mise à jour position sans passer par reloadTerrain (trop lent pendant le drag)
@@ -416,11 +479,12 @@ export default function GardenCanvas() {
       // Reload pour synchroniser le state React
       await reloadTerrain()
     }
+    if (isPanning.current) publierVue()
     isPanning.current    = false
     isDraggingObj.current = false
     dragObj.current       = null
     if (canvasRef.current) canvasRef.current.style.cursor = 'crosshair'
-  }, [reloadTerrain])
+  }, [reloadTerrain, publierVue])
 
   const onWheel = useCallback((e) => {
     e.preventDefault()
@@ -429,31 +493,27 @@ export default function GardenCanvas() {
     const my = e.clientY - rect.top
     const factor = e.deltaY > 0 ? 0.88 : 1.14
     const oldScale = tr.current.scale
-    const newScale = Math.min(Math.max(oldScale * factor, 0.02), 20)
+    const newScale = Math.min(Math.max(oldScale * factor, ECHELLE_MIN), ECHELLE_MAX)
     const ratio = newScale / oldScale
+    vueAuto.current = false
     tr.current.tx    = mx - ratio * (mx - tr.current.tx)
     tr.current.ty    = my - ratio * (my - tr.current.ty)
     tr.current.scale = newScale
     draw()
-    // Met à jour le % dans la toolbar (pas critique, on peut le faire ici)
-    setStatus(s => ({ ...s, zoom: Math.round(newScale * 100) }))
-    setTransform({ x: tr.current.tx, y: tr.current.ty, scale: newScale })
-  }, [draw, setTransform])
+    publierVue()
+  }, [draw, publierVue])
 
-  // Ctrl+0 = reset vue
+  // Ctrl+0 = recentrer sur le terrain
   useEffect(() => {
     function onKeyDown(e) {
       if (e.ctrlKey && e.key === '0') {
         e.preventDefault()
-        tr.current = { tx: 60, ty: 60, scale: 0.5 }
-        draw()
-        setStatus(s => ({ ...s, zoom: 50 }))
-        setTransform({ x: 60, y: 60, scale: 0.5 })
+        recentrer()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [draw, setTransform])
+  }, [recentrer])
 
   return (
     <div ref={containerRef} className="canvas-container">
@@ -469,7 +529,7 @@ export default function GardenCanvas() {
       />
       <div className="canvas-statusbar">
         X: {status.x} cm &nbsp;|&nbsp; Y: {status.y} cm
-        &nbsp;|&nbsp; Zoom: {status.zoom}%
+        &nbsp;|&nbsp; Zoom: {transform ? Math.round(transform.scale * 100) : ''}%
       </div>
     </div>
   )
