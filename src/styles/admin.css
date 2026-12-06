@@ -1,0 +1,88 @@
+/* ═══════════════════════════════════════ ADMIN ═══ */
+
+.admin-page {
+  display: flex; flex: 1; overflow: hidden; width: 100%;
+}
+
+.admin-sidebar {
+  width: 180px; min-width: 180px;
+  background: var(--bg-2); border-right: 1px solid var(--border);
+  padding: var(--s4);
+  display: flex; flex-direction: column; gap: var(--s2);
+  overflow-y: auto;
+}
+
+.admin-title {
+  display: flex; align-items: center; gap: var(--s2);
+  font-size: 13px; font-weight: 700; color: var(--text-0);
+  margin-bottom: var(--s3); padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-nav-btn {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  background: none; border: none; cursor: pointer;
+  border-radius: var(--r2); color: var(--text-2); font-size: 13px;
+  text-align: left; transition: background 0.15s, color 0.15s;
+  width: 100%;
+}
+.admin-nav-btn:hover  { background: var(--bg-3); color: var(--text-0) }
+.admin-nav-btn.active { background: var(--green-2); color: var(--green-0) }
+
+.admin-content {
+  flex: 1; overflow-y: auto; padding: var(--s6);
+  background: var(--bg-1);
+}
+
+.admin-tab-content {
+  max-width: 860px;
+  display: flex; flex-direction: column; gap: var(--s5);
+}
+
+.admin-tab-content h3 {
+  font-size: 16px; font-weight: 600; color: var(--text-0);
+}
+.admin-tab-content h4 {
+  font-size: 13px; font-weight: 600; color: var(--text-1);
+  margin-bottom: -4px;
+}
+
+.admin-fields {
+  display: flex; flex-direction: column; gap: var(--s4);
+}
+
+.admin-section-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.admin-actions {
+  display: flex; gap: var(--s3); align-items: center;
+  padding-top: var(--s3);
+}
+
+/* ── Table ── */
+.admin-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12px;
+}
+.admin-table th {
+  text-align: left; padding: var(--s2) var(--s3);
+  color: var(--text-3); font-weight: 600;
+  text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+.admin-table td {
+  padding: 5px var(--s3);
+  border-bottom: 1px solid rgba(58,74,56,0.4);
+  vertical-align: middle;
+}
+.admin-table tr:hover td { background: var(--bg-2) }
+.admin-table input,
+.admin-table select {
+  padding: 3px var(--s2);
+  font-size: 12px;
+  height: 26px;
+}
+.admin-table td.ok-text   { color: var(--ok);   font-weight: 600 }
+.admin-table td.warn-text { color: var(--warn);  font-weight: 600 }

@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════ WIZARD ═══ */
+
+.wizard-overlay {
+  position: fixed; inset: 0;
+  background: var(--bg-0);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+
+.wizard-container {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  width: 560px; max-width: 95vw;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+}
+
+/* ── Indicateur d'étapes ── */
+.wizard-steps {
+  display: flex; gap: var(--s2);
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  justify-content: center;
+}
+
+.wizard-step-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.wizard-step-dot.done   { background: var(--green-2); color: var(--green-0); border: 1px solid var(--green-1) }
+.wizard-step-dot.active { background: var(--green-1); color: #fff; border: 1px solid var(--green-0) }
+.wizard-step-dot.todo   { background: var(--bg-3); color: var(--text-3); border: 1px solid var(--border) }
+
+/* ── Contenu ── */
+.wizard-body {
+  padding: var(--s6);
+  display: flex; flex-direction: column; gap: var(--s5);
+}
+.wizard-body.center {
+  align-items: center; text-align: center;
+}
+
+.wizard-hero-icon {
+  color: var(--green-0);
+  background: var(--bg-3);
+  border-radius: 50%;
+  width: 96px; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--green-2);
+}
+
+.wizard-body h1 {
+  font-size: 26px; font-weight: 700; color: var(--text-0);
+}
+.wizard-body h2 {
+  display: flex; align-items: center; gap: var(--s2);
+  font-size: 16px; font-weight: 600; color: var(--text-0);
+}
+
+.wizard-subtitle {
+  color: var(--text-1); line-height: 1.6; max-width: 400px;
+}
+
+.wizard-hint {
+  color: var(--text-2); font-size: 12px; line-height: 1.5;
+  background: var(--bg-3); border-radius: var(--r2);
+  padding: var(--s2) var(--s3);
+  border-left: 3px solid var(--green-2);
+}
+
+.wizard-fields {
+  display: flex; flex-direction: column; gap: var(--s4);
+}
+
+.wizard-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: var(--s3); border-top: 1px solid var(--border);
+}
+
+/* ── North preview ── */
+.north-preview {
+  display: flex; justify-content: center; padding: var(--s3);
+}
+.north-compass {
+  font-size: 18px; font-weight: 700; color: var(--red-0);
+  transition: transform 0.1s;
+  text-align: center; line-height: 1.2;
+}
+
+/* ── Niveaux ── */
+.niveau-row {
+  display: flex; align-items: center; gap: var(--s2);
+}
+.niveau-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--bg-4); color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.niveau-name { flex: 1 }
+.niveau-alt  { width: 80px; flex-shrink: 0 }
+.niveau-unit { color: var(--text-2); font-size: 11px; flex-shrink: 0 }
+
+/* ── Cuves ── */
+.cuve-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: var(--s3);
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+.cuve-header {
+  display: flex; align-items: center; gap: var(--s3);
+}
+.cuve-name { flex: 1 }
+.pression-badge {
+  padding: 2px var(--s2); border-radius: var(--r1);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.pression-badge.ok   { background: rgba(34,197,94,0.15); color: var(--ok) }
+.pression-badge.warn { background: rgba(234,179,8,0.15);  color: var(--warn) }
+
+.wizard-pression-info {
+  background: var(--bg-3); border: 1px solid var(--border-l);
+  border-radius: var(--r2); padding: var(--s3);
+  font-size: 12px; color: var(--text-1);
+}
+
+/* ── Récap ── */
+.recap-grid {
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+.recap-card {
+  display: flex; align-items: flex-start; gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--r2); cursor: pointer; text-align: left;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+.recap-card:hover { border-color: var(--green-1); background: var(--bg-3) }
+.recap-card > svg { color: var(--green-0); margin-top: 2px; flex-shrink: 0 }
+.recap-card > div { display: flex; flex-direction: column; gap: 2px }
+.recap-card strong { font-size: 14px; color: var(--text-0) }
+.recap-card span   { font-size: 11px; color: var(--text-2) }

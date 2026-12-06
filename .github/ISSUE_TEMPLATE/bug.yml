@@ -1,0 +1,30 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu
+labels: [bug]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Pour reproduire
+      placeholder: |
+        1. Ouvrir l'écran Arrosage
+        2. Ajouter une cuve…
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et système
+      placeholder: Firefox 133 sur Linux, Chrome sur Android…
+  - type: markdown
+    attributes:
+      value: |
+        Merci de ne pas joindre d'export contenant des informations personnelles
+        (adresse, coordonnées GPS précises) : les issues sont publiques.

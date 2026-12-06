@@ -1,0 +1,20 @@
+name: Proposer une idée
+description: Une fonction, une amélioration, une donnée de plante à ajouter
+labels: [idée]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin
+      description: Quel problème au jardin cela résout-il ? Partez de l'usage, pas de la solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Ce que vous proposez
+  - type: input
+    id: cdc
+    attributes:
+      label: Lien avec le cahier des charges
+      description: Numéro d'exigence de docs/cdc.md si elle existe (ex. F1.3), sinon laisser vide.

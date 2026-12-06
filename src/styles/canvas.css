@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════ TOOLBAR ═══ */
+
+.toolbar {
+  height: var(--toolbar-h);
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  gap: var(--s2); padding: 0 var(--s3);
+  flex-shrink: 0; z-index: 100;
+}
+
+.toolbar-brand {
+  display: flex; align-items: center; gap: var(--s2);
+  margin-right: var(--s3);
+}
+.brand-icon { color: var(--green-0) }
+.brand-name {
+  font-weight: 700; font-size: 14px; color: var(--text-0);
+  letter-spacing: 0.02em;
+}
+
+.toolbar-nav {
+  display: flex; gap: 2px;
+  background: var(--bg-0); border-radius: var(--r2);
+  padding: 2px; border: 1px solid var(--border);
+}
+
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 30px;
+  border: none; border-radius: var(--r1); cursor: pointer;
+  background: transparent; color: var(--text-2);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-btn:hover  { background: var(--bg-3); color: var(--text-0) }
+.nav-btn.active { background: var(--green-2); color: var(--green-0) }
+
+.toolbar-sep {
+  width: 1px; height: 24px; background: var(--border);
+  margin: 0 var(--s2); flex-shrink: 0;
+}
+.toolbar-spacer { flex: 1 }
+
+.toolbar-group { position: relative }
+
+.tool-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 30px;
+  background: transparent; border: none; border-radius: var(--r1);
+  cursor: pointer; color: var(--text-2);
+  transition: background 0.15s, color 0.15s;
+}
+.tool-btn:hover  { background: var(--bg-3); color: var(--text-0) }
+.tool-btn.active { background: var(--bg-4); color: var(--green-0) }
+
+.toolbar-dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--r2); min-width: 140px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 200; overflow: hidden;
+}
+.toolbar-dropdown button {
+  display: flex; align-items: center; gap: var(--s2);
+  width: 100%; padding: var(--s2) var(--s3);
+  background: none; border: none; cursor: pointer;
+  color: var(--text-1); font-size: 13px;
+  transition: background 0.1s;
+}
+.toolbar-dropdown button:hover { background: var(--bg-3); color: var(--text-0) }
+
+.filter-dropdown { min-width: 170px }
+.filter-dropdown .filter-on  { color: var(--green-0) }
+.filter-dropdown .filter-off { color: var(--text-3) }
+.filter-dropdown button svg:last-child { margin-left: auto }
+
+.zoom-display {
+  font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
+  min-width: 40px; text-align: right;
+}
+
+/* ═══════════════════════════════════════ CANVAS ═══ */
+
+.canvas-container {
+  flex: 1; position: relative; overflow: hidden;
+  background: var(--bg-0);
+}
+
+.canvas-container canvas {
+  display: block; width: 100%; height: 100%;
+}
+
+.canvas-statusbar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 22px;
+  background: rgba(17,22,20,0.85);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 var(--s4);
+  font-size: 11px; color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}

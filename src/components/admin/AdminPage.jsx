@@ -1,0 +1,367 @@
+import React, { useState, useEffect } from 'react'
+import { useApp } from '../../AppContext'
+import { db, getSetting, setSetting } from '../../db/database'
+import {
+  Settings, Sprout, Bird, Link2, MapPin, Save,
+  Plus, Trash2, Edit3, Check, X, RefreshCw
+} from 'lucide-react'
+
+// ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
+function TabTerrain({ terrain, onUpdate, resetWizard }) {
+  const [nom,  setNom]  = useState(terrain?.nom || '')
+  const [lon,  setLon]  = useState(terrain?.longueur || '')
+  const [lar,  setLar]  = useState(terrain?.largeur || '')
+  const [lat,  setLat]  = useState(terrain?.lat || '')
+  const [lng,  setLng]  = useState(terrain?.lon || '')
+  const [alt,  setAlt]  = useState(terrain?.altitude || '')
+  const [nord, setNord] = useState(terrain?.nord ?? 0)
+  const [saved, setSaved] = useState(false)
+
+  async function save() {
+    await setSetting('terrain', {
+      nom, longueur: parseFloat(lon), largeur: parseFloat(lar),
+      lat: parseFloat(lat), lon: parseFloat(lng), altitude: parseFloat(alt),
+      nord: parseFloat(nord)
+    })
+    await onUpdate()
+    setSaved(true)
+    setTimeout(() => setSaved(false), 2000)
+  }
+
+  function detectGPS() {
+    if (!navigator.geolocation) return
+    navigator.geolocation.getCurrentPosition(pos => {
+      setLat(pos.coords.latitude.toFixed(6))
+      setLng(pos.coords.longitude.toFixed(6))
+      if (pos.coords.altitude) setAlt(Math.round(pos.coords.altitude))
+    })
+  }
+
+  return (
+    <div className="admin-tab-content">
+      <h3>Paramètres du terrain</h3>
+      <div className="admin-fields">
+        <label>Nom du jardin
+          <input value={nom} onChange={e => setNom(e.target.value)} />
+        </label>
+        <div className="field-row">
+          <label>Longueur (m)
+            <input type="number" value={lon} onChange={e => setLon(e.target.value)} />
+          </label>
+          <label>Largeur (m)
+            <input type="number" value={lar} onChange={e => setLar(e.target.value)} />
+          </label>
+        </div>
+        <h4>Géolocalisation</h4>
+        <button className="btn-secondary small" onClick={detectGPS}>
+          <MapPin size={14}/> Détecter ma position
+        </button>
+        <div className="field-row">
+          <label>Latitude
+            <input type="number" step="0.000001" value={lat} onChange={e => setLat(e.target.value)} />
+          </label>
+          <label>Longitude
+            <input type="number" step="0.000001" value={lng} onChange={e => setLng(e.target.value)} />
+          </label>
+          <label>Altitude (m)
+            <input type="number" value={alt} onChange={e => setAlt(e.target.value)} />
+          </label>
+        </div>
+        <h4>Orientation</h4>
+        <label>Angle Nord (°)
+          <div className="north-row">
+            <input type="range" min="0" max="359" value={nord} onChange={e => setNord(e.target.value)} />
+            <span className="north-val">{nord}°</span>
+          </div>
+        </label>
+        <div className="admin-actions">
+          <button className="btn-primary" onClick={save}>
+            {saved ? <><Check size={14}/> Sauvegardé</> : <><Save size={14}/> Enregistrer</>}
+          </button>
+          <button className="btn-ghost" onClick={resetWizard}>
+            <RefreshCw size={14}/> Relancer le wizard
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Onglet Niveaux ──────────────────────────────────────────────────────────
+function TabNiveaux({ niveaux, onUpdate }) {
+  async function add() {
+    await db.niveaux.add({ nom: 'Nouveau niveau', altitudeCm: 0, x: 50, y: 50, w: 400, h: 250 })
+    onUpdate()
+  }
+  async function update(id, field, val) {
+    await db.niveaux.update(id, { [field]: field === 'nom' ? val : parseFloat(val) })
+    onUpdate()
+  }
+  async function del(id) {
+    await db.niveaux.delete(id); onUpdate()
+  }
+
+  return (
+    <div className="admin-tab-content">
+      <div className="admin-section-header">
+        <h3>Niveaux / Terrasses</h3>
+        <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
+      </div>
+      <table className="admin-table">
+        <thead><tr><th>Nom</th><th>Altitude (cm)</th><th></th></tr></thead>
+        <tbody>
+          {niveaux.map(n => (
+            <tr key={n.id}>
+              <td><input defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
+              <td><input type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value)} /></td>
+              <td><button className="btn-icon danger" onClick={() => del(n.id)}><Trash2 size={13}/></button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// ─── Onglet Cuves ─────────────────────────────────────────────────────────────
+function TabCuves({ cuves, niveaux, onUpdate }) {
+  async function add() {
+    await db.cuves.add({ nom: `IBC #${cuves.length + 1}`, capaciteL: 1000, hauteurSupportCm: 0, x: 100, y: 100 })
+    onUpdate()
+  }
+  async function update(id, field, val) {
+    const v = field === 'nom' ? val : parseFloat(val)
+    await db.cuves.update(id, { [field]: v }); onUpdate()
+  }
+  async function del(id) { await db.cuves.delete(id); onUpdate() }
+
+  return (
+    <div className="admin-tab-content">
+      <div className="admin-section-header">
+        <h3>Cuves IBC</h3>
+        <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
+      </div>
+      <table className="admin-table">
+        <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Pression</th><th></th></tr></thead>
+        <tbody>
+          {cuves.map(c => {
+            const niv = niveaux.find(n => n.id === c.niveauId)
+            const altTotal = (niv?.altitudeCm || 0) + (c.hauteurSupportCm || 0)
+            const bar = (altTotal / 100 * 0.0981).toFixed(3)
+            return (
+              <tr key={c.id}>
+                <td><input defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
+                <td><input type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value)} /></td>
+                <td>
+                  <select defaultValue={c.niveauId || ''} onChange={e => update(c.id, 'niveauId', e.target.value)}>
+                    <option value="">—</option>
+                    {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
+                  </select>
+                </td>
+                <td><input type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value)} /></td>
+                <td className={parseFloat(bar) >= 0.057 ? 'ok-text' : 'warn-text'}>{bar} bar</td>
+                <td><button className="btn-icon danger" onClick={() => del(c.id)}><Trash2 size={13}/></button></td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// ─── Onglet Poulailler ───────────────────────────────────────────────────────
+function TabPoulailler({ poulailler, onUpdate }) {
+  const [races, setRaces]   = useState([])
+  const [allRaces, setAllRaces] = useState([])
+
+  useEffect(() => {
+    db.races.toArray().then(setAllRaces)
+  }, [])
+
+  async function addOccupant() {
+    if (!poulailler) return
+    const occ = [...(poulailler.occupants || []), { raceNom: 'Gasconne', ponteJour: 0.55, nom: '' }]
+    await db.poulailler.update(poulailler.id, { occupants: occ }); onUpdate()
+  }
+
+  async function removeOccupant(i) {
+    const occ = [...(poulailler.occupants || [])]
+    occ.splice(i, 1)
+    await db.poulailler.update(poulailler.id, { occupants: occ }); onUpdate()
+  }
+
+  async function updateOccupant(i, field, val) {
+    const occ = [...(poulailler.occupants || [])]
+    occ[i] = { ...occ[i], [field]: val }
+    if (field === 'raceNom') {
+      const race = allRaces.find(r => r.nom === val)
+      if (race) occ[i].ponteJour = race.ponteJour
+    }
+    await db.poulailler.update(poulailler.id, { occupants: occ }); onUpdate()
+  }
+
+  if (!poulailler) return (
+    <div className="admin-tab-content">
+      <p className="panel-empty">Pas de poulailler configuré. Relancer le wizard pour en ajouter un.</p>
+    </div>
+  )
+
+  const ponteTotal = (poulailler.occupants || []).reduce((s, o) => s + (o.ponteJour || 0), 0)
+
+  return (
+    <div className="admin-tab-content">
+      <h3>Poulailler</h3>
+      <div className="info-badge">
+        🥚 Ponte totale estimée : <strong>~{ponteTotal.toFixed(1)} œufs/jour</strong>
+        &nbsp;·&nbsp; {(poulailler.occupants || []).length}/{poulailler.capaciteMax} places
+      </div>
+      <div className="admin-section-header">
+        <h4>Occupants</h4>
+        <button className="btn-secondary small" onClick={addOccupant}><Plus size={14}/> Ajouter une poule</button>
+      </div>
+      <table className="admin-table">
+        <thead><tr><th>Nom (optionnel)</th><th>Race</th><th>Ponte/jour</th><th></th></tr></thead>
+        <tbody>
+          {(poulailler.occupants || []).map((o, i) => (
+            <tr key={i}>
+              <td><input defaultValue={o.nom} onBlur={e => updateOccupant(i, 'nom', e.target.value)} placeholder="Ex: Kiki" /></td>
+              <td>
+                <select value={o.raceNom} onChange={e => updateOccupant(i, 'raceNom', e.target.value)}>
+                  {allRaces.map(r => <option key={r.id} value={r.nom}>{r.nom}</option>)}
+                </select>
+              </td>
+              <td>{o.ponteJour}</td>
+              <td><button className="btn-icon danger" onClick={() => removeOccupant(i)}><Trash2 size={13}/></button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// ─── Onglet Plantes ──────────────────────────────────────────────────────────
+function TabPlantes() {
+  const [plantes, setPlantes] = useState([])
+  const [editing, setEditing] = useState(null)
+
+  useEffect(() => { db.plantes.toArray().then(setPlantes) }, [])
+
+  async function del(id) {
+    await db.plantes.delete(id)
+    db.plantes.toArray().then(setPlantes)
+  }
+
+  async function add() {
+    const id = await db.plantes.add({ nom: 'Nouvelle plante', famille: '', besoinsEau: 'moyen' })
+    db.plantes.toArray().then(p => { setPlantes(p); setEditing(id) })
+  }
+
+  return (
+    <div className="admin-tab-content">
+      <div className="admin-section-header">
+        <h3>Base de données plantes</h3>
+        <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
+      </div>
+      <table className="admin-table">
+        <thead><tr><th>Nom</th><th>Famille</th><th>Eau</th><th>Notes</th><th></th></tr></thead>
+        <tbody>
+          {plantes.map(p => (
+            <tr key={p.id}>
+              <td>{p.nom}</td>
+              <td>{p.famille}</td>
+              <td>{p.besoinsEau}</td>
+              <td className="muted small">{p.notes || '—'}</td>
+              <td><button className="btn-icon danger" onClick={() => del(p.id)}><Trash2 size={13}/></button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// ─── Onglet Races de poules ──────────────────────────────────────────────────
+function TabRaces() {
+  const [races, setRaces] = useState([])
+  useEffect(() => { db.races.toArray().then(setRaces) }, [])
+
+  async function update(id, field, val) {
+    await db.races.update(id, { [field]: field === 'nom' || field === 'adaptation' || field === 'description' ? val : parseFloat(val) })
+    db.races.toArray().then(setRaces)
+  }
+
+  async function add() {
+    await db.races.add({ nom: 'Nouvelle race', ponteJour: 0.6, adaptation: '', rusticite: 3, description: '' })
+    db.races.toArray().then(setRaces)
+  }
+
+  async function del(id) { await db.races.delete(id); db.races.toArray().then(setRaces) }
+
+  return (
+    <div className="admin-tab-content">
+      <div className="admin-section-header">
+        <h3>Races de poules</h3>
+        <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
+      </div>
+      <table className="admin-table">
+        <thead><tr><th>Race</th><th>Ponte/j</th><th>Rusticité</th><th>Adaptation</th><th></th></tr></thead>
+        <tbody>
+          {races.map(r => (
+            <tr key={r.id}>
+              <td><input defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
+              <td><input type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
+              <td><input type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
+              <td><input defaultValue={r.adaptation} onBlur={e => update(r.id, 'adaptation', e.target.value)} /></td>
+              <td><button className="btn-icon danger" onClick={() => del(r.id)}><Trash2 size={13}/></button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// ─── Page Admin principale ────────────────────────────────────────────────────
+const TABS = [
+  { id: 'terrain',    label: 'Terrain',    icon: MapPin },
+  { id: 'niveaux',    label: 'Niveaux',    icon: Settings },
+  { id: 'cuves',      label: 'Cuves',      icon: Settings },
+  { id: 'poulailler', label: 'Poulailler', icon: Bird },
+  { id: 'plantes',    label: 'Plantes',    icon: Sprout },
+  { id: 'races',      label: 'Races',      icon: Bird },
+]
+
+export default function AdminPage() {
+  const { terrain, niveaux, cuves, poulailler, reloadTerrain, resetWizard } = useApp()
+  const [tab, setTab] = useState('terrain')
+
+  return (
+    <div className="admin-page">
+      <div className="admin-sidebar">
+        <h2 className="admin-title"><Settings size={16}/> Administration</h2>
+        {TABS.map(t => {
+          const Icon = t.icon
+          return (
+            <button
+              key={t.id}
+              className={`admin-nav-btn ${tab === t.id ? 'active' : ''}`}
+              onClick={() => setTab(t.id)}
+            >
+              <Icon size={14}/> {t.label}
+            </button>
+          )
+        })}
+      </div>
+      <div className="admin-content">
+        {tab === 'terrain'    && <TabTerrain terrain={terrain} onUpdate={reloadTerrain} resetWizard={resetWizard} />}
+        {tab === 'niveaux'    && <TabNiveaux niveaux={niveaux} onUpdate={reloadTerrain} />}
+        {tab === 'cuves'      && <TabCuves cuves={cuves} niveaux={niveaux} onUpdate={reloadTerrain} />}
+        {tab === 'poulailler' && <TabPoulailler poulailler={poulailler} onUpdate={reloadTerrain} />}
+        {tab === 'plantes'    && <TabPlantes />}
+        {tab === 'races'      && <TabRaces />}
+      </div>
+    </div>
+  )
+}
