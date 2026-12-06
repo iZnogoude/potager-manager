@@ -3,6 +3,7 @@ import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
 import { definirCuvesDePlanche, supprimerConnexionsDe } from '../../db/connexions'
 import { calculerPressionPlanche, decrirePression } from '../../hydraulique'
+import { BORNES, lireChamps } from '../../saisie'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus
@@ -34,15 +35,22 @@ function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
   const [long, setLong]     = useState(obj.longueurCm || 300)
   const [conn, setConn]     = useState(obj.connexion || 'nonconn')
   const [tab, setTab]       = useState('dimensions')
+  const [erreur, setErreur] = useState('')
 
   async function save() {
+    const r = lireChamps({
+      largeurCm: { texte: larg, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Largeur de la planche' } },
+      longueurCm: { texte: long, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Longueur de la planche' } },
+    })
+    if (!r.ok) { setErreur(r.message); setTab('dimensions'); return }
+    setErreur('')
     // Une planche raccordée à une cuve n'est plus « non connectée » ; sans cuve, l'état
     // « raccordée à une cuve » retombe sur « non connecté »
     let connexion = conn
     if (cuveIds.length > 0 && conn === 'nonconn') connexion = 'cuve'
     if (cuveIds.length === 0 && conn === 'cuve') connexion = 'nonconn'
     await db.planches.update(obj.id, {
-      nom, largeurCm: parseFloat(larg), longueurCm: parseFloat(long), connexion,
+      nom, ...r.valeurs, connexion,
       niveauId: niv ? parseInt(niv) : null
     })
     await definirCuvesDePlanche(obj.id, cuveIds)
@@ -111,6 +119,7 @@ function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
           </div>
         </div>
       )}
+      {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
     </div>
   )
@@ -122,11 +131,17 @@ function NiveauEditor({ obj, onSave, onDelete }) {
   const [alt, setAlt] = useState(obj.altitudeCm || 0)
   const [w, setW]     = useState(obj.w || 500)
   const [h, setH]     = useState(obj.h || 300)
+  const [erreur, setErreur] = useState('')
 
   async function save() {
-    await db.niveaux.update(obj.id, {
-      nom, altitudeCm: parseFloat(alt), w: parseFloat(w), h: parseFloat(h)
+    const r = lireChamps({
+      altitudeCm: { texte: alt, borne: BORNES.altitudeNiveauCm },
+      w: { texte: w, borne: { ...BORNES.dimensionNiveauCm, libelle: 'Largeur du niveau' } },
+      h: { texte: h, borne: { ...BORNES.dimensionNiveauCm, libelle: 'Hauteur du niveau' } },
     })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    await db.niveaux.update(obj.id, { nom, ...r.valeurs })
     onSave()
   }
 
@@ -142,6 +157,7 @@ function NiveauEditor({ obj, onSave, onDelete }) {
         <label>Largeur canvas (cm)<input type="number" value={w} onChange={e => setW(e.target.value)}/></label>
         <label>Hauteur canvas (cm)<input type="number" value={h} onChange={e => setH(e.target.value)}/></label>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
     </div>
   )
@@ -154,16 +170,20 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
   const [supp, setSupp]   = useState(obj.hauteurSupportCm || 0)
   const [haut, setHaut]   = useState(obj.hauteurCuveCm ?? '')
   const [niv, setNiv]     = useState(obj.niveauId || '')
+  const [erreur, setErreur] = useState('')
 
   const altNiv = niveaux.find(n => n.id === parseInt(niv))?.altitudeCm
   const fondCm = altNiv === undefined ? null : altNiv + (parseFloat(supp) || 0)
 
   async function save() {
-    await db.cuves.update(obj.id, {
-      nom, capaciteL: parseFloat(cap),
-      hauteurSupportCm: parseFloat(supp), niveauId: niv ? parseInt(niv) : null,
-      hauteurCuveCm: haut === '' ? null : parseFloat(haut)
+    const r = lireChamps({
+      capaciteL: { texte: cap, borne: BORNES.capaciteCuveL },
+      hauteurSupportCm: { texte: supp, borne: BORNES.hauteurSupportCm },
+      hauteurCuveCm: { texte: haut, borne: BORNES.hauteurCuveCm, optionnel: true },
     })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    await db.cuves.update(obj.id, { nom, ...r.valeurs, niveauId: niv ? parseInt(niv) : null })
     onSave()
   }
 
@@ -189,6 +209,7 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
           <br/><small>La pression se calcule par planche raccordée (onglet irrigation de la planche).</small>
         </div>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
     </div>
   )
@@ -199,11 +220,16 @@ function ArbreEditor({ obj, onSave, onDelete }) {
   const [essence, setEssence] = useState(obj.essence || '')
   const [haut, setHaut]       = useState(obj.hauteurCm || 500)
   const [rayon, setRayon]     = useState(obj.rayonCouronneM || 2)
+  const [erreur, setErreur]   = useState('')
 
   async function save() {
-    await db.arbres.update(obj.id, {
-      essence, hauteurCm: parseFloat(haut), rayonCouronneM: parseFloat(rayon)
+    const r = lireChamps({
+      hauteurCm: { texte: haut, borne: BORNES.hauteurArbreCm },
+      rayonCouronneM: { texte: rayon, borne: BORNES.rayonCouronneM },
     })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    await db.arbres.update(obj.id, { essence, ...r.valeurs })
     onSave()
   }
 
@@ -221,6 +247,7 @@ function ArbreEditor({ obj, onSave, onDelete }) {
         <label>Hauteur estimée (cm)<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
         <label>Rayon couronne (m)<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
     </div>
   )
@@ -231,15 +258,19 @@ function PoulaillerEditor({ obj, onSave }) {
   const [cap, setCap]    = useState(obj.capaciteMax || 6)
   const [surf, setSurf]  = useState(obj.surfaceInterieurM2 || 4)
   const [parc, setParc]  = useState(obj.surfaceParcours || 20)
+  const [erreur, setErreur] = useState('')
 
   const ponteEstimee = (obj.occupants || []).reduce((s, o) => s + (o.ponteJour || 0), 0)
 
   async function save() {
-    await db.poulailler.update(obj.id, {
-      capaciteMax: parseInt(cap),
-      surfaceInterieurM2: parseFloat(surf),
-      surfaceParcours: parseFloat(parc)
+    const r = lireChamps({
+      capaciteMax: { texte: cap, borne: BORNES.capacitePoules, entier: true },
+      surfaceInterieurM2: { texte: surf, borne: BORNES.surfaceInterieureM2 },
+      surfaceParcours: { texte: parc, borne: BORNES.surfaceParcoursM2 },
     })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    await db.poulailler.update(obj.id, r.valeurs)
     onSave()
   }
 
@@ -257,6 +288,7 @@ function PoulaillerEditor({ obj, onSave }) {
           <div className="info-badge">🥚 Ponte estimée : ~{ponteEstimee.toFixed(1)} œufs/jour</div>
         )}
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
     </div>
   )

@@ -59,6 +59,9 @@ npm run lint        # ESLint (React, hooks)
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.
   Si une source de données exige un crédit, il doit apparaître dans l'application.
+- **Garde-fous de saisie** : les bornes des champs numériques (dimensions, altitudes,
+  capacités, hauteurs) sont dans `src/data/bornes.json`, pas dans le code. Pour les
+  changer, modifiez `min` / `max` de la ligne concernée ; `npm test` vérifie leur cohérence.
 - **Interface et documentation en français.**
 
 ## Licence

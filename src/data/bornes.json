@@ -1,0 +1,19 @@
+{
+  "longueurTerrainM":    { "libelle": "Longueur du terrain", "min": 1, "max": 5000, "unite": "m" },
+  "largeurTerrainM":     { "libelle": "Largeur du terrain", "min": 1, "max": 5000, "unite": "m" },
+  "nordDeg":             { "libelle": "Angle du nord", "min": 0, "max": 360, "unite": "°" },
+  "latitude":            { "libelle": "Latitude", "min": -90, "max": 90, "unite": "°" },
+  "longitude":           { "libelle": "Longitude", "min": -180, "max": 180, "unite": "°" },
+  "altitudeGpsM":        { "libelle": "Altitude du terrain", "min": -500, "max": 9000, "unite": "m" },
+  "altitudeNiveauCm":    { "libelle": "Altitude du niveau", "min": 0, "max": 10000, "unite": "cm" },
+  "dimensionNiveauCm":   { "libelle": "Dimension du niveau", "min": 100, "max": 100000, "unite": "cm" },
+  "capaciteCuveL":       { "libelle": "Capacité de la cuve", "min": 1, "max": 50000, "unite": "L" },
+  "hauteurCuveCm":       { "libelle": "Hauteur de la cuve", "min": 10, "max": 5000, "unite": "cm" },
+  "hauteurSupportCm":    { "libelle": "Hauteur du support", "min": 0, "max": 1000, "unite": "cm" },
+  "dimensionPlancheCm":  { "libelle": "Dimension de la planche", "min": 10, "max": 10000, "unite": "cm" },
+  "hauteurArbreCm":      { "libelle": "Hauteur de l'arbre", "min": 1, "max": 10000, "unite": "cm" },
+  "rayonCouronneM":      { "libelle": "Rayon de la couronne", "min": 0.1, "max": 50, "unite": "m" },
+  "capacitePoules":      { "libelle": "Capacité du poulailler", "min": 1, "max": 10000, "unite": "poules" },
+  "surfaceInterieureM2": { "libelle": "Surface intérieure", "min": 0.1, "max": 100000, "unite": "m²" },
+  "surfaceParcoursM2":   { "libelle": "Surface du parcours", "min": 0, "max": 1000000, "unite": "m²" }
+}

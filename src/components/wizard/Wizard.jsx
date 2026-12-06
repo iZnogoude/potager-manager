@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useApp } from '../../AppContext'
+import { BORNES, lireNombre, lireChamps, lireGps, formaterGps, texteSaisie } from '../../saisie'
 import {
   Sprout, ChevronRight, ChevronLeft, MapPin, Layers,
   Droplets, Bird, Check, Globe, Ruler
@@ -50,18 +51,26 @@ function StepWelcome({ onNext }) {
 
 // ─── Étape 1 : Terrain ───────────────────────────────────────────────────────
 function StepTerrain({ data, onChange, onNext, onBack }) {
+  const [erreur, setErreur] = useState('')
   const [nom, setNom] = useState(data.nom || '')
   const [largeur, setLargeur] = useState(data.largeur || '')
   const [longueur, setLongueur] = useState(data.longueur || '')
   const [nord, setNord] = useState(data.nord ?? 0)
 
   function save() {
-    if (!nom || !largeur || !longueur) return
-    onChange({ nom, largeur: parseFloat(largeur), longueur: parseFloat(longueur), nord: parseFloat(nord) })
+    if (!nom.trim()) { setErreur('Nom du jardin : saisir un nom.'); return }
+    const r = lireChamps({
+      longueur: { texte: longueur, borne: BORNES.longueurTerrainM },
+      largeur: { texte: largeur, borne: BORNES.largeurTerrainM },
+      nord: { texte: nord, borne: BORNES.nordDeg },
+    })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    onChange({ nom, ...r.valeurs })
     onNext()
   }
 
-  const valid = nom && largeur > 0 && longueur > 0
+  const valid = nom && largeur !== '' && longueur !== ''
 
   return (
     <div className="wizard-body">
@@ -88,6 +97,7 @@ function StepTerrain({ data, onChange, onNext, onBack }) {
           </div>
         </label>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary" onClick={save} disabled={!valid}>
@@ -100,9 +110,10 @@ function StepTerrain({ data, onChange, onNext, onBack }) {
 
 // ─── Étape 2 : GPS ───────────────────────────────────────────────────────────
 function StepGPS({ data, onChange, onNext, onBack }) {
-  const [lat, setLat] = useState(data.lat || '')
-  const [lon, setLon] = useState(data.lon || '')
-  const [alt, setAlt] = useState(data.altitude || '')
+  const [lat, setLat] = useState(texteSaisie(data.lat))
+  const [lon, setLon] = useState(texteSaisie(data.lon))
+  const [alt, setAlt] = useState(texteSaisie(data.altitude))
+  const [erreur, setErreur] = useState('')
   const [detecting, setDetecting] = useState(false)
   const [gpsError, setGpsError] = useState('')
 
@@ -121,7 +132,11 @@ function StepGPS({ data, onChange, onNext, onBack }) {
   }
 
   function save() {
-    onChange({ lat: parseFloat(lat), lon: parseFloat(lon), altitude: parseFloat(alt) || 0 })
+    // Tout est facultatif : une position vide reste vide (rien n'est stocké, jamais de NaN)
+    const r = lireGps(lat, lon, alt)
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    onChange(r.valeurs)
     onNext()
   }
 
@@ -146,6 +161,7 @@ function StepGPS({ data, onChange, onNext, onBack }) {
           <input type="number" value={alt} onChange={e => setAlt(e.target.value)} placeholder="280" />
         </label>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary" onClick={save}>Suivant <ChevronRight size={16}/></button>
@@ -156,6 +172,7 @@ function StepGPS({ data, onChange, onNext, onBack }) {
 
 // ─── Étape 3 : Niveaux ───────────────────────────────────────────────────────
 function StepNiveaux({ data, onChange, onNext, onBack }) {
+  const [erreur, setErreur] = useState('')
   const [niveaux, setNiveaux] = useState(data.length > 0 ? data : [
     { nom: 'Niveau 1 (bas)', altitudeCm: 0 },
   ])
@@ -174,7 +191,15 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
   }
 
   function save() {
-    onChange(niveaux.map(n => ({ ...n, altitudeCm: parseFloat(n.altitudeCm) || 0 })))
+    const lus = []
+    for (const [i, n] of niveaux.entries()) {
+      if (!String(n.nom).trim()) { setErreur(`Niveau ${i + 1} : saisir un nom.`); return }
+      const r = lireNombre(n.altitudeCm, { ...BORNES.altitudeNiveauCm, libelle: `Altitude du niveau ${i + 1}` })
+      if (!r.ok) { setErreur(r.message); return }
+      lus.push({ ...n, altitudeCm: r.valeur })
+    }
+    setErreur('')
+    onChange(lus)
     onNext()
   }
 
@@ -207,6 +232,7 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
         ))}
         <button className="btn-secondary small" onClick={addNiveau}>+ Ajouter un niveau</button>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary" onClick={save}>Suivant <ChevronRight size={16}/></button>
@@ -217,6 +243,7 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
 
 // ─── Étape 4 : Cuves IBC ─────────────────────────────────────────────────────
 function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
+  const [erreur, setErreur] = useState('')
   const [cuves, setCuves] = useState(data.length > 0 ? data : [
     { nom: 'IBC #1', capaciteL: 1000, niveauIdx: 0, hauteurSupportCm: 0, hauteurCuveCm: '' }
   ])
@@ -234,13 +261,19 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
   }
 
   function save() {
-    onChange(cuves.map(c => ({
-      ...c,
-      capaciteL: parseFloat(c.capaciteL) || 1000,
-      niveauIdx: parseInt(c.niveauIdx) || 0,
-      hauteurSupportCm: parseFloat(c.hauteurSupportCm) || 0,
-      hauteurCuveCm: c.hauteurCuveCm === '' || c.hauteurCuveCm === null ? null : parseFloat(c.hauteurCuveCm),
-    })))
+    const lues = []
+    for (const [i, c] of cuves.entries()) {
+      const nom = c.nom || `IBC #${i + 1}`
+      const r = lireChamps({
+        capaciteL: { texte: c.capaciteL, borne: { ...BORNES.capaciteCuveL, libelle: `Capacité de ${nom}` } },
+        hauteurSupportCm: { texte: c.hauteurSupportCm, borne: { ...BORNES.hauteurSupportCm, libelle: `Hauteur du support de ${nom}` } },
+        hauteurCuveCm: { texte: c.hauteurCuveCm, borne: { ...BORNES.hauteurCuveCm, libelle: `Hauteur de ${nom}` }, optionnel: true },
+      })
+      if (!r.ok) { setErreur(r.message); return }
+      lues.push({ ...c, ...r.valeurs, niveauIdx: parseInt(c.niveauIdx) || 0 })
+    }
+    setErreur('')
+    onChange(lues)
     onNext()
   }
 
@@ -283,6 +316,7 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
       <div className="wizard-pression-info">
         ⚡ 1 mètre de dénivelé entre la cuve et la planche = <strong>0,0981 bar</strong>. La hauteur de la cuve permet de calculer la pression cuve pleine ; tu peux la renseigner plus tard.
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary" onClick={save}>Suivant <ChevronRight size={16}/></button>
@@ -294,18 +328,21 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
 // ─── Étape 5 : Poulailler ────────────────────────────────────────────────────
 function StepPoulailler({ data, onChange, onNext, onBack }) {
   const [hasPoulailler, setHasPoulailler] = useState(data !== null)
+  const [erreur, setErreur] = useState('')
   const [cap, setCap] = useState(data?.capaciteMax || 6)
   const [surface, setSurface] = useState(data?.surfaceInterieurM2 || 4)
   const [parcours, setParcours] = useState(data?.surfaceParcours || 20)
 
   function save() {
-    onChange(hasPoulailler ? {
-      capaciteMax: parseInt(cap),
-      surfaceInterieurM2: parseFloat(surface),
-      surfaceParcours: parseFloat(parcours),
-      occupants: [],
-      x: 100, y: 100
-    } : null)
+    if (!hasPoulailler) { setErreur(''); onChange(null); onNext(); return }
+    const r = lireChamps({
+      capaciteMax: { texte: cap, borne: BORNES.capacitePoules, entier: true },
+      surfaceInterieurM2: { texte: surface, borne: BORNES.surfaceInterieureM2 },
+      surfaceParcours: { texte: parcours, borne: BORNES.surfaceParcoursM2 },
+    })
+    if (!r.ok) { setErreur(r.message); return }
+    setErreur('')
+    onChange({ ...r.valeurs, occupants: [], x: 100, y: 100 })
     onNext()
   }
 
@@ -334,6 +371,7 @@ function StepPoulailler({ data, onChange, onNext, onBack }) {
           </>
         )}
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary" onClick={save}>Suivant <ChevronRight size={16}/></button>
@@ -361,7 +399,7 @@ function StepRecap({ wdata, onFinish, onBack, onGoTo }) {
           <Globe size={16}/>
           <div>
             <strong>GPS</strong>
-            <span>{gps?.lat?.toFixed(4)}, {gps?.lon?.toFixed(4)} · {gps?.altitude}m alt.</span>
+            <span>{formaterGps(gps)}</span>
           </div>
         </div>
         <div className="recap-card" onClick={() => onGoTo(3)}>
