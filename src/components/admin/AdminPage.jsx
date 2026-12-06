@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useApp } from '../../AppContext'
 import { supprimerConnexionsDe } from '../../db/connexions'
 import { db, getSetting, setSetting } from '../../db/database'
+import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, Link2, MapPin, Save,
   Plus, Trash2, Edit3, Check, X, RefreshCw
@@ -12,18 +13,25 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
   const [nom,  setNom]  = useState(terrain?.nom || '')
   const [lon,  setLon]  = useState(terrain?.longueur || '')
   const [lar,  setLar]  = useState(terrain?.largeur || '')
-  const [lat,  setLat]  = useState(terrain?.lat || '')
-  const [lng,  setLng]  = useState(terrain?.lon || '')
-  const [alt,  setAlt]  = useState(terrain?.altitude || '')
+  const [lat,  setLat]  = useState(texteSaisie(terrain?.lat))
+  const [lng,  setLng]  = useState(texteSaisie(terrain?.lon))
+  const [alt,  setAlt]  = useState(texteSaisie(terrain?.altitude))
   const [nord, setNord] = useState(terrain?.nord ?? 0)
   const [saved, setSaved] = useState(false)
+  const [erreur, setErreur] = useState('')
 
   async function save() {
-    await setSetting('terrain', {
-      nom, longueur: parseFloat(lon), largeur: parseFloat(lar),
-      lat: parseFloat(lat), lon: parseFloat(lng), altitude: parseFloat(alt),
-      nord: parseFloat(nord)
+    if (!nom.trim()) { setErreur('Nom du jardin : saisir un nom.'); return }
+    const dims = lireChamps({
+      longueur: { texte: lon, borne: BORNES.longueurTerrainM },
+      largeur: { texte: lar, borne: BORNES.largeurTerrainM },
+      nord: { texte: nord, borne: BORNES.nordDeg },
     })
+    if (!dims.ok) { setErreur(dims.message); return }
+    const gps = lireGps(lat, lng, alt)
+    if (!gps.ok) { setErreur(gps.message); return }
+    setErreur('')
+    await setSetting('terrain', { nom, ...dims.valeurs, ...gps.valeurs })
     await onUpdate()
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)
@@ -75,6 +83,7 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
             <span className="north-val">{nord}°</span>
           </div>
         </label>
+        {erreur && <p className="field-error">{erreur}</p>}
         <div className="admin-actions">
           <button className="btn-primary" onClick={save}>
             {saved ? <><Check size={14}/> Sauvegardé</> : <><Save size={14}/> Enregistrer</>}
@@ -90,12 +99,24 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
 
 // ─── Onglet Niveaux ──────────────────────────────────────────────────────────
 function TabNiveaux({ niveaux, onUpdate }) {
+  const [erreur, setErreur] = useState('')
   async function add() {
     await db.niveaux.add({ nom: 'Nouveau niveau', altitudeCm: 0, x: 50, y: 50, w: 400, h: 250 })
     onUpdate()
   }
-  async function update(id, field, val) {
-    await db.niveaux.update(id, { [field]: field === 'nom' ? val : parseFloat(val) })
+  async function update(id, field, val, input) {
+    let v = val
+    if (field !== 'nom') {
+      const r = lireNombre(val, BORNES.altitudeNiveauCm)
+      if (!r.ok) {
+        setErreur(r.message)
+        if (input) input.value = niveaux.find(n => n.id === id)?.[field] ?? ''
+        return
+      }
+      v = r.valeur
+    }
+    setErreur('')
+    await db.niveaux.update(id, { [field]: v })
     onUpdate()
   }
   async function del(id) {
@@ -108,13 +129,14 @@ function TabNiveaux({ niveaux, onUpdate }) {
         <h3>Niveaux / Terrasses</h3>
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <table className="admin-table">
         <thead><tr><th>Nom</th><th>Altitude (cm)</th><th></th></tr></thead>
         <tbody>
           {niveaux.map(n => (
             <tr key={n.id}>
               <td><input defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
-              <td><input type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value)} /></td>
+              <td><input type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value, e.target)} /></td>
               <td><button className="btn-icon danger" onClick={() => del(n.id)}><Trash2 size={13}/></button></td>
             </tr>
           ))}
@@ -126,15 +148,31 @@ function TabNiveaux({ niveaux, onUpdate }) {
 
 // ─── Onglet Cuves ─────────────────────────────────────────────────────────────
 function TabCuves({ cuves, niveaux, onUpdate }) {
+  const [erreur, setErreur] = useState('')
   async function add() {
     await db.cuves.add({ nom: `IBC #${cuves.length + 1}`, capaciteL: 1000, hauteurSupportCm: 0, x: 100, y: 100 })
     onUpdate()
   }
-  async function update(id, field, val) {
+  const CHAMPS = {
+    capaciteL: [BORNES.capaciteCuveL, false],
+    hauteurSupportCm: [BORNES.hauteurSupportCm, false],
+    hauteurCuveCm: [BORNES.hauteurCuveCm, true],  // facultatif : vide = à renseigner
+  }
+  async function update(id, field, val, input) {
     let v
     if (field === 'nom') v = val
-    else if (field === 'niveauId' || field === 'hauteurCuveCm') v = val === '' ? null : parseFloat(val)
-    else v = parseFloat(val)
+    else if (field === 'niveauId') v = val === '' ? null : parseInt(val)
+    else {
+      const [borne, optionnel] = CHAMPS[field]
+      const r = lireNombre(val, borne, { optionnel })
+      if (!r.ok) {
+        setErreur(r.message)
+        if (input) input.value = cuves.find(c => c.id === id)?.[field] ?? ''
+        return
+      }
+      v = r.valeur
+    }
+    setErreur('')
     await db.cuves.update(id, { [field]: v }); onUpdate()
   }
   async function del(id) { await supprimerConnexionsDe('cuve', id); await db.cuves.delete(id); onUpdate() }
@@ -145,6 +183,7 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
         <h3>Cuves IBC</h3>
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
       </div>
+      {erreur && <p className="field-error">{erreur}</p>}
       <table className="admin-table">
         <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Hauteur cuve (cm)</th><th>Fond (cm)</th><th></th></tr></thead>
         <tbody>
@@ -154,15 +193,15 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
             return (
               <tr key={c.id}>
                 <td><input defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
-                <td><input type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value)} /></td>
+                <td><input type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value, e.target)} /></td>
                 <td>
                   <select defaultValue={c.niveauId || ''} onChange={e => update(c.id, 'niveauId', e.target.value)}>
                     <option value="">—</option>
                     {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
                   </select>
                 </td>
-                <td><input type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value)} /></td>
-                <td><input type="number" min="0" placeholder="à renseigner" defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value)} /></td>
+                <td><input type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value, e.target)} /></td>
+                <td><input type="number" min="0" placeholder="à renseigner" defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value, e.target)} /></td>
                 <td title="Altitude du fond de la cuve : niveau + support">{fond === null ? 'niveau non assigné' : fond}</td>
                 <td><button className="btn-icon danger" onClick={() => del(c.id)}><Trash2 size={13}/></button></td>
               </tr>
