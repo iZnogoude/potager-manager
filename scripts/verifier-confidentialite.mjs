@@ -1,0 +1,102 @@
+// Contrôle de confidentialité du build (CDC §5, ticket #38). À lancer après `npm run build`
+// (la CI le fait) : échoue si le build contient un traqueur, une mesure d'audience, une
+// ressource externe non déclarée, ou une CSP qui ne colle pas à la liste des destinations.
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, extname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { directive, hotesActifs } from './csp.mjs'
+
+// Noms de services de mesure d'audience, de suivi ou de rapport d'erreurs. Un nom de
+// paquet ou une chaîne de ce genre dans le build, ou dans package-lock.json, fait échouer.
+export const TRAQUEURS = [
+  'google-analytics', 'googletagmanager', 'gtag(', 'doubleclick.net', 'plausible', 'matomo',
+  'piwik', 'hotjar', 'mixpanel', 'segment.com', 'analytics.js', 'posthog', 'umami',
+  'fathom', 'clarity.ms', 'amplitude', 'heap-analytics', 'fullstory', 'logrocket',
+  'sentry', 'bugsnag', 'datadog', 'newrelic', 'facebook.net', 'connect.facebook',
+  'static.cloudflareinsights', 'vercel-insights', 'va.vercel-scripts', 'statcounter',
+  'simpleanalytics', 'goatcounter', 'counter.dev', 'sendBeacon',
+]
+
+// Adresses présentes dans le build mais jamais appelées : espaces de noms XML et liens
+// dans des messages d'erreur de bibliothèques. Toute autre adresse fait échouer.
+export const ADRESSES_INERTES = [
+  'www.w3.org', // espaces de noms SVG / XML
+  'react.dev', // lien dans les messages d'erreur de React
+  'bit.ly', 'tinyurl.com', // liens dans les messages d'erreur de Workbox et de Dexie
+]
+
+// Noms de paquets npm de mesure d'audience, de suivi ou de rapport d'erreurs.
+export const PAQUETS_INTERDITS = /^(@sentry\/|sentry|@datadog\/|posthog|mixpanel|@segment\/|analytics$|react-ga|react-gtag|@vercel\/analytics|@vercel\/speed-insights|plausible|matomo|@amplitude\/|amplitude|hotjar|@hotjar\/|logrocket|fullstory|@fullstory\/|bugsnag|@bugsnag\/|newrelic|@newrelic\/|web-vitals$|universal-analytics|@microsoft\/clarity|fathom|umami|goatcounter|heap-)/i
+// Paquet connu comme inoffensif : sous-paquet de Workbox, installé par workbox-build pour
+// la génération du service worker mais absent du build (le contrôle du JavaScript le prouve).
+export const PAQUETS_AUTORISES = ['workbox-google-analytics']
+
+function fichiers(dossier) {
+  return readdirSync(dossier).flatMap(nom => {
+    const chemin = join(dossier, nom)
+    return statSync(chemin).isDirectory() ? fichiers(chemin) : [chemin]
+  })
+}
+
+export function adressesExternes(texte) {
+  return [...new Set([...texte.matchAll(/https?:\/\/([a-z0-9][a-z0-9.-]*\.[a-z]{2,})/gi)].map(m => m[1].toLowerCase()))]
+}
+
+export function verifierBuild({ dist, destinations, paquets }) {
+  const erreurs = []
+  const fichiersBuild = fichiers(dist)
+  const texte = f => readFileSync(f, 'utf8')
+  const parType = ext => fichiersBuild.filter(f => ext.includes(extname(f)))
+
+  // 1. CSP présente, et exactement celle que la liste des destinations autorise
+  const html = texte(join(dist, 'index.html'))
+  const meta = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]*)"/)
+  if (!meta) erreurs.push("index.html : politique de sécurité du contenu (CSP) absente")
+  else {
+    const csp = meta[1].replaceAll('&#39;', "'")
+    const attendu = { 'connect-src': hotesActifs(destinations, 'connect-src'), 'img-src': hotesActifs(destinations, 'img-src') }
+    for (const [nom, hotes] of Object.entries(attendu)) {
+      const externes = (directive(csp, nom) ?? []).filter(s => !/^('.*'|data:|blob:)$/.test(s))
+      const inattendus = externes.filter(h => !hotes.includes(h))
+      if (inattendus.length) erreurs.push(`CSP ${nom} : hôte non déclaré dans destinations-reseau.json : ${inattendus.join(', ')}`)
+    }
+    if (/'unsafe-eval'/.test(csp) || /script-src[^;]*'unsafe-inline'/.test(csp)) erreurs.push('CSP : script-src trop permissif')
+    if (!/default-src 'self'/.test(csp)) erreurs.push("CSP : default-src 'self' manquant")
+  }
+
+  // 2. Aucune ressource externe dans le HTML et le CSS (polices, feuilles de style, images)
+  for (const f of parType(['.html', '.css'])) {
+    const hotes = adressesExternes(texte(f)).filter(h => !ADRESSES_INERTES.includes(h))
+    if (hotes.length) erreurs.push(`${f} : ressource externe : ${hotes.join(', ')}`)
+  }
+
+  // 3. Dans le JavaScript : aucune adresse hors liste, aucun nom de traqueur
+  const declarees = destinations.flatMap(d => d.hotes).map(h => new URL(h).hostname)
+  for (const f of parType(['.js', '.html', '.css', '.webmanifest'])) {
+    const brut = texte(f)
+    const hotes = adressesExternes(brut).filter(h => !ADRESSES_INERTES.includes(h) && !declarees.includes(h))
+    if (hotes.length) erreurs.push(`${f} : adresse externe non déclarée : ${hotes.join(', ')}`)
+    const bas = brut.toLowerCase()
+    for (const t of TRAQUEURS) if (bas.includes(t.toLowerCase())) erreurs.push(`${f} : trace de mesure d'audience ou de suivi : « ${t} »`)
+  }
+
+  // 4. Aucune dépendance de mesure d'audience ou de suivi
+  for (const p of paquets) {
+    if (PAQUETS_INTERDITS.test(p) && !PAQUETS_AUTORISES.includes(p)) erreurs.push(`dépendance interdite : ${p}`)
+  }
+  return erreurs
+}
+
+function lancer() {
+  const racine = fileURLToPath(new URL('..', import.meta.url))
+  const { destinations } = JSON.parse(readFileSync(join(racine, 'src/data/destinations-reseau.json'), 'utf8'))
+  const verrou = JSON.parse(readFileSync(join(racine, 'package-lock.json'), 'utf8'))
+  const paquets = Object.keys(verrou.packages ?? {}).filter(Boolean).map(c => c.replace(/^.*node_modules\//, ''))
+  const erreurs = verifierBuild({ dist: join(racine, 'dist'), destinations, paquets })
+  if (erreurs.length) {
+    console.error('Confidentialité : le build n\'est pas conforme.\n- ' + erreurs.join('\n- '))
+    process.exit(1)
+  }
+  console.log(`Confidentialité : build conforme (aucune ressource externe, ${paquets.length} paquets contrôlés).`)
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) lancer()
