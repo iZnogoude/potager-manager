@@ -60,6 +60,11 @@ npm run lint        # ESLint (React, hooks)
 - **Les données restent chez l'utilisateur.** Aucun envoi vers un serveur, aucun
   traqueur. Une fonction qui a besoin du réseau (carte, météo) doit être facultative,
   et l'application doit rester complète sans elle.
+- **Nouvelle destination réseau** : elle passe d'abord par `src/data/destinations-reseau.json`
+  (hôte exact, directive, ce qui est envoyé), qui alimente la CSP du build, puis par le
+  tableau de `docs/reseau.md`. Rien d'autre n'est autorisé : aucune ressource externe
+  (police, image, script, feuille de style), aucun traqueur, aucune mesure d'audience. Après
+  `npm run build`, `npm run verifier:confidentialite` (lancé par la CI) échoue sinon.
 - **Hors ligne d'abord** : ce qui est essentiel doit marcher sans réseau.
 - **Schéma de données** : tout changement passe par une nouvelle version Dexie avec sa
   migration, pour ne pas casser les données déjà enregistrées par les utilisateurs.

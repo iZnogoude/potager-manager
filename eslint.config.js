@@ -31,7 +31,7 @@ export default [
     },
   },
   {
-    files: ['*.config.js', 'src/test/**', '**/*.test.{js,jsx}'],
+    files: ['*.config.js', 'scripts/**', 'src/test/**', '**/*.test.{js,jsx}'],
     languageOptions: { globals: { ...globals.node } },
   },
 ]

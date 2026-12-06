@@ -1,6 +1,22 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
+import { construireCsp } from './scripts/csp.mjs'
+
+const { destinations } = JSON.parse(readFileSync(new URL('./src/data/destinations-reseau.json', import.meta.url), 'utf8'))
+
+// CSP posée dans le HTML du build seulement (le serveur de développement a besoin de
+// scripts en ligne pour le rechargement à chaud). GitHub Pages ne permet pas d'en-têtes.
+const csp = {
+  name: 'potager-csp',
+  apply: 'build',
+  transformIndexHtml: () => [{
+    tag: 'meta',
+    attrs: { 'http-equiv': 'Content-Security-Policy', content: construireCsp(destinations) },
+    injectTo: 'head-prepend',
+  }],
+}
 
 export default defineConfig({
   base: '/potager-manager/',
@@ -10,6 +26,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    csp,
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'],

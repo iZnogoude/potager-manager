@@ -1,0 +1,45 @@
+{
+  "_doc": "Source unique des destinations réseau possibles (CDC §5 Confidentialité). La CSP du build et docs/reseau.md en dérivent ; le test scripts/destinations.test.js les garde cohérents. Une destination ne passe à « actif » (donc dans la CSP) que dans la PR qui ajoute la fonction, avec son nom d'hôte exact relevé dans la documentation du service.",
+  "destinations": [
+    {
+      "id": "carte-osm",
+      "fonction": "Carte (OpenStreetMap)",
+      "cdc": "F2.1",
+      "service": "OpenStreetMap, tuiles de carte",
+      "directive": "img-src",
+      "hotes": [],
+      "envoye": "Les coordonnées des tuiles affichées, donc la zone regardée sur la carte, plus l'adresse IP et l'agent navigateur, comme pour toute image web.",
+      "statut": "prevu"
+    },
+    {
+      "id": "climat-open-meteo",
+      "fonction": "Climat du terrain et météo à venir (Open-Meteo)",
+      "cdc": "F2.5, F2.3",
+      "service": "Open-Meteo",
+      "directive": "connect-src",
+      "hotes": [],
+      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée.",
+      "statut": "prevu"
+    },
+    {
+      "id": "climat-meteo-france",
+      "fonction": "Station Météo-France et projections (data.gouv.fr)",
+      "cdc": "F2.5",
+      "service": "Météo-France via data.gouv.fr",
+      "directive": "connect-src",
+      "hotes": [],
+      "envoye": "Le numéro de la station choisie ou le découpage géographique demandé ; aucune coordonnée précise.",
+      "statut": "prevu"
+    },
+    {
+      "id": "restrictions-eau",
+      "fonction": "Restrictions d'eau (VigiEau)",
+      "cdc": "F2.8",
+      "service": "VigiEau (État)",
+      "directive": "connect-src",
+      "hotes": [],
+      "envoye": "Le code commune ou les coordonnées du terrain.",
+      "statut": "prevu"
+    }
+  ]
+}
