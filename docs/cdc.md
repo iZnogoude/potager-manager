@@ -7,7 +7,7 @@ chaque décision prise est datée en section 10.*
 
 *Révision du 06/12/2026 (après-midi) : analyse des manques au regard d'une application
 qui couvre la création, la gestion et l'entretien d'un potager, appuyée sur une revue de
-sources de jardinage (organismes de référence et études). Ajouts marqués *(proposée)*,
+sources de jardinage (organismes de référence et études). Ajouts validés le même jour,
 conception de la fonction climat en section 11.*
 
 *Révision du 06/12/2026 (soir) : montée de version avancée en lot 1 (failles dans les
@@ -93,8 +93,9 @@ D13).
 ## 4. Exigences fonctionnelles
 
 Priorités : **P0** = fondations, avant toute nouvelle fonction ; **P1** = cœur du
-potager ; **P2** = extensions. Les exigences marquées *(proposée)* ne viennent ni de la
-v1 ni de la v2 : à valider avant d'être planifiées.
+potager ; **P2** = extensions. Les exigences ajoutées lors des révisions du 06/12/2026
+(F1.6 à F1.13, autonomie de F1.5, F2.3, F2.5 à F2.9) ne viennent ni de la v1 ni de la
+v2 ; elles ont été **validées** le même jour (section 10).
 
 ### P0 — Fondations
 - **F0.1 Sauvegarde** : export de toutes les données en un fichier JSON versionné, et
@@ -142,26 +143,26 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   comme un fait. Les plantes répulsives et compagnes passent par cette même table.
 - **F1.5 Raccordement cuves → planches** : relier une cuve aux planches qu'elle arrose
   (table `connexions`), afficher le débit/pression disponibles et l'autonomie estimée.
-  *(proposée)* L'autonomie se calcule à partir du **besoin en eau** des cultures
+  L'autonomie se calcule à partir du **besoin en eau** des cultures
   raccordées : besoin = Kc × ET0 × surface (méthode FAO-56), l'ET0 venant du climat du
   terrain (F2.5) ou d'une valeur saisie. Le **remplissage** des cuves s'estime par
   surface de toiture × pluie (1 mm sur 1 m² = 1 L), moins les pertes (coefficient de
   ruissellement : source à trouver). La compatibilité de la pression avec le matériel
   branché relève de F1.11.
-- **F1.6 Rotation des cultures** *(proposée)* : historique des familles cultivées par
+- **F1.6 Rotation des cultures** : historique des familles cultivées par
   planche, alerte si la même famille revient trop tôt. Groupes et cycles de 3 ou 4 ans
   recommandés par la RHS ; les engrais verts y ont leur place.
   **Plan de rotation pluriannuel** : le jardinier répartit les groupes sur ses planches
   pour l'année 1, l'application fait tourner le plan sur 3 ou 4 ans, propose les
   intercultures (engrais verts : données à sourcer) et signale les écarts entre le plan
   et ce que le journal (F1.10) montre réellement cultivé.
-- **F1.7 Date de gel du terrain** *(proposée)* : le jardinier saisit sa date de
+- **F1.7 Date de gel du terrain** : le jardinier saisit sa date de
   dernière gelée de printemps (et de première gelée d'automne), ou la reprend du climat
   du terrain (F2.5). Sans elle, pas de calendrier calculé : l'application la demande
   plutôt que de supposer. Choix du risque accepté : médiane (1 année sur 2 avec une
   gelée plus tardive) ou quintile supérieur (1 sur 5, conseillé pour les plantes
   frileuses, selon la lecture des normales de Météo-France).
-- **F1.8 Conception des planches** *(proposée)* : type de planche (pleine terre sans
+- **F1.8 Conception des planches** : type de planche (pleine terre sans
   travail du sol, bac surélevé, lasagne, butte), avec les repères des organismes de
   référence — largeur d'environ 1,2 m pour ne jamais marcher dessus, allées d'environ
   45 cm (RHS) — et le calcul des quantités à prévoir à partir des dimensions : compost
@@ -169,15 +170,15 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   mélange d'un bac surélevé (3 parts de matière organique, 2 de sable, 7 de terre),
   paillis (5 à 7,5 cm). Butte et lasagne présentées comme des méthodes de tradition, non
   démontrées.
-- **F1.9 Ravageurs, maladies et auxiliaires** *(proposée)* : fiches de reconnaissance et
+- **F1.9 Ravageurs, maladies et auxiliaires** : fiches de reconnaissance et
   de protection sans pesticide (barrières, filets, auxiliaires, plantes qui les
   attirent), reliées aux plantes du catalogue et aux associations. Contenu rédigé pour
   le projet en citant ses sources (Jardiner Autrement / SNHF, etc.), pas copié.
-- **F1.10 Journal et tâches** *(proposée)* : journal daté par planche (semé, planté,
+- **F1.10 Journal et tâches** : journal daté par planche (semé, planté,
   récolté avec quantité, arrosé, paillé, traité, observation) qui nourrit la rotation et
   le bilan des récoltes ; liste des tâches à venir calculée depuis le calendrier (semer,
   repiquer, récolter, apport de compost de fin d'hiver).
-- **F1.11 Matériel d'arrosage** *(proposée)* : catalogue de **types** de matériel (pas
+- **F1.11 Matériel d'arrosage** : catalogue de **types** de matériel (pas
   de marques : impossible à tenir à jour, et pas neutre) — goutte-à-goutte classique,
   goutteurs autorégulants, tuyau poreux, micro-aspersion, oyas, programmateur à
   électrovanne, programmateur à vanne à bille, filtre, régulateur, raccords de cuve —
@@ -200,7 +201,7 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   Une cuve IBC posée sur une palette fournit de l'ordre de 0,1 bar : sous le minimum de
   la plupart du matériel du commerce. C'est l'information la plus utile de l'écran
   Arrosage. Filtre conseillé en amont du goutte-à-goutte et du tuyau poreux (fabricants).
-- **F1.12 Assistant de création d'un potager** *(proposée)* : parcours guidé dans
+- **F1.12 Assistant de création d'un potager** : parcours guidé dans
   l'ordre de la conception permacole (Holmgren, principe 7) — observer le terrain
   (soleil, vent, eau, creux de gel), placer zones et secteurs (F2.6), choisir et placer
   les planches (F1.8), puis les plantes. Il comprend :
@@ -210,7 +211,7 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   - une **liste de courses** : compost, carton, paillis, bois, matériel d'arrosage
     compatible avec la pression disponible (F1.11).
   L'assistant de démarrage actuel (terrain, cuves, poulailler) en devient une partie.
-- **F1.13 Chaleur et sécheresse** *(proposée)* : conseils de protection pendant les
+- **F1.13 Chaleur et sécheresse** : conseils de protection pendant les
   fortes chaleurs (ombrage, paillage, heure d'arrosage), chacun avec son niveau de
   preuve ; déclenchés par les alertes canicule (F2.3) et éclairés par l'historique et
   les projections de chaleur du terrain (F2.5). La tolérance à la chaleur par plante
@@ -223,27 +224,27 @@ v1 ni de la v2 : à valider avant d'être planifiées.
 - **F2.2 Ensoleillement et ombres** (annoncé en v1) : ombre portée des arbres selon la
   saison et l'heure, à partir de la position GPS, de l'orientation et de la hauteur des
   arbres.
-- **F2.3 Météo à venir** *(proposée)* : alertes gel / canicule / pluie sur les
+- **F2.3 Météo à venir** : alertes gel / canicule / pluie sur les
   prévisions d'une source ouverte (ex. Open-Meteo). Réseau requis, désactivée par
   défaut, rien d'envoyé d'autre que la position choisie.
 - **F2.4 Usage sur téléphone** : consultation et saisie rapide au jardin (ce qui a été
   semé, récolté, arrosé), sans forcément l'éditeur de plan complet. Corrige D11.
-- **F2.5 Climat du terrain** *(proposée)* : analyse de 30 ans d'historique météo du
+- **F2.5 Climat du terrain** : analyse de 30 ans d'historique météo du
   lieu — dates de gelée, pluie, évapotranspiration, température du sol — pour régler le
   calendrier et l'arrosage. Conception détaillée en section 11.
-- **F2.6 Zones et secteurs** *(proposée)* : sur le plan, noter les secteurs (vent
+- **F2.6 Zones et secteurs** : sur le plan, noter les secteurs (vent
   dominant, course du soleil, ruissellement, creux de gel) et la zone de chaque élément
   selon sa fréquence de visite — démarche de conception permacole (Mollison, Holmgren) :
   observer avant de placer les planches.
-- **F2.7 Grainothèque** *(proposée)* : stock de semences (variété, provenance, année,
+- **F2.7 Grainothèque** : stock de semences (variété, provenance, année,
   quantité) et alerte de péremption. Durées de germination des graines : source à
   trouver.
-- **F2.8 Restrictions d'eau** *(proposée)* : afficher les restrictions sécheresse en
+- **F2.8 Restrictions d'eau** : afficher les restrictions sécheresse en
   vigueur pour la commune du terrain (API VigiEau de l'État, par code commune ou
   coordonnées). L'application affiche l'arrêté, elle ne l'interprète pas : savoir si
   l'eau de pluie stockée est concernée dépend de chaque arrêté préfectoral. Réseau
   requis, désactivée par défaut.
-- **F2.9 Fruitiers et vivaces** *(proposée)* : données pour les arbres déjà placés sur
+- **F2.9 Fruitiers et vivaces** : données pour les arbres déjà placés sur
   le plan, les petits fruits et les aromatiques vivaces (taille, espacement, récolte).
   Sources à trouver.
 
@@ -338,6 +339,10 @@ schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
   d'arrosage décrit par **types** avec plages sourcées, pas par marques (F1.11). Ajout
   au périmètre, à l'état proposé : plan de rotation, assistant de création, chaleur et
   sécheresse, restrictions d'eau, fruitiers et vivaces.
+- 06/12/2026 : toutes les exigences ajoutées ce jour (F1.6 à F1.13, autonomie de F1.5,
+  F2.3, F2.5 à F2.9) sont **validées** et entrent dans le périmètre. Spec chapeau
+  publiée : [issue n°1](https://github.com/iZnogoude/potager-manager/issues/1), à
+  découper en tickets par lot.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
@@ -347,8 +352,6 @@ schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
   licence ?
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
-- Exigences *(proposées)* F1.5 (autonomie), F1.6 à F1.13, F2.3, F2.5 à F2.9 : à
-  valider une par une.
 - Licence des **données** de jardinage (catalogue, associations, fiches) : la même
   AGPL-3.0 que le code, ou une licence de données (CC BY-SA 4.0, ODbL) plus facile à
   réutiliser ?
