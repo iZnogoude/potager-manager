@@ -343,6 +343,13 @@ schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
   F2.3, F2.5 à F2.9) sont **validées** et entrent dans le périmètre. Spec chapeau
   publiée : [issue n°1](https://github.com/iZnogoude/potager-manager/issues/1), à
   découper en tickets par lot.
+- 06/12/2026 : format du fichier de sauvegarde (F0.1) arrêté, c'est un contrat :
+  `application`, `format` (version de l'enveloppe, 1), `schema` (version de la base
+  Dexie), `exporteLe`, `tables` (toutes les tables, lignes avec leur identifiant). Un
+  fichier ancien passe par les mêmes migrations que la base ; un fichier plus récent
+  est refusé. Fusionner = ajouter le contenu du fichier : objets du jardin copiés avec
+  de nouveaux identifiants, plantes, races et associations non recopiées si le nom
+  existe, réglages et poulailler locaux gardés.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
