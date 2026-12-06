@@ -25,11 +25,11 @@ function MaterielCard({ item, onUpdate, onDelete }) {
 
   return (
     <div className={`materiel-card ${actif ? '' : 'inactive'}`}>
-      <div className="materiel-header" onClick={() => setOpen(p => !p)}>
+      <button type="button" className="materiel-header" onClick={() => setOpen(p => !p)} aria-expanded={open}>
         <span className={`materiel-badge type-${type.toLowerCase().replace(/\s/g, '-')}`}>{type}</span>
         <strong>{item.nom}</strong>
-        <span className={`status-dot ${actif ? 'active' : 'inactive'}`} />
-      </div>
+        <span className={`status-dot ${actif ? 'active' : 'inactive'}`} role="img" aria-label={actif ? 'En service' : 'Hors service'} />
+      </button>
       {open && (
         <div className="materiel-body">
           <div className="field-row">
@@ -53,7 +53,7 @@ function MaterielCard({ item, onUpdate, onDelete }) {
           </label>
           <div className="materiel-actions">
             <button className="btn-primary small" onClick={save}><Save size={13}/> Sauver</button>
-            <button className="btn-icon danger" onClick={onDelete}><Trash2 size={13}/></button>
+            <button className="btn-icon danger" onClick={onDelete} aria-label={`Supprimer ${item.nom}`} title={`Supprimer ${item.nom}`}><Trash2 size={13} aria-hidden="true"/></button>
           </div>
         </div>
       )}

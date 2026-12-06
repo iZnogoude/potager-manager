@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
@@ -18,6 +18,20 @@ export default function Toolbar() {
 
   const [showFilters, setShowFilters] = useState(false)
   const [showAdd, setShowAdd] = useState(false)
+
+  // Échap ferme le menu ouvert et rend le focus à son bouton (WCAG 2.1.1 / 2.4.3)
+  const barreRef = useRef(null)
+  useEffect(() => {
+    if (!showAdd && !showFilters) return
+    function surTouche(e) {
+      if (e.key !== 'Escape') return
+      const bouton = barreRef.current?.querySelector(showAdd ? '[data-menu="ajout"]' : '[data-menu="filtres"]')
+      setShowAdd(false); setShowFilters(false)
+      bouton?.focus()
+    }
+    document.addEventListener('keydown', surTouche)
+    return () => document.removeEventListener('keydown', surTouche)
+  }, [showAdd, showFilters])
 
   const recentrer = () => vueRef.current?.recentrer()
   const zoom = (facteur) => vueRef.current?.zoomer(facteur)
@@ -70,18 +84,20 @@ export default function Toolbar() {
   ]
 
   return (
-    <div className="toolbar">
+    <div className="toolbar" role="toolbar" aria-label="Barre d'outils" ref={barreRef}>
       {/* ── Logo + nav pages ── */}
       <div className="toolbar-brand">
         <Sprout size={22} className="brand-icon" />
         <span className="brand-name">Potager</span>
       </div>
 
-      <div className="toolbar-nav">
+      <nav className="toolbar-nav" aria-label="Pages">
         <button
           className={`nav-btn ${page === 'canvas' ? 'active' : ''}`}
           onClick={() => setPage('canvas')}
           title="Plan"
+          aria-label="Plan"
+          aria-current={page === 'canvas' ? 'page' : undefined}
         >
           <Map size={18} />
         </button>
@@ -89,6 +105,8 @@ export default function Toolbar() {
           className={`nav-btn ${page === 'arrosage' ? 'active' : ''}`}
           onClick={() => setPage('arrosage')}
           title="Arrosage"
+          aria-label="Arrosage"
+          aria-current={page === 'arrosage' ? 'page' : undefined}
         >
           <Droplets size={18} />
         </button>
@@ -96,10 +114,12 @@ export default function Toolbar() {
           className={`nav-btn ${page === 'admin' ? 'active' : ''}`}
           onClick={() => setPage('admin')}
           title="Administration"
+          aria-label="Administration"
+          aria-current={page === 'admin' ? 'page' : undefined}
         >
           <Settings size={18} />
         </button>
-      </div>
+      </nav>
 
       <div className="toolbar-sep" />
 
@@ -112,6 +132,8 @@ export default function Toolbar() {
               className={`tool-btn ${showAdd ? 'active' : ''}`}
               onClick={() => { setShowAdd(p => !p); setShowFilters(false) }}
               title="Ajouter un objet"
+              aria-label="Ajouter un objet"
+              aria-haspopup="true" aria-expanded={showAdd} data-menu="ajout"
             >
               <Plus size={18} />
             </button>
@@ -130,6 +152,8 @@ export default function Toolbar() {
               className={`tool-btn ${showFilters ? 'active' : ''}`}
               onClick={() => { setShowFilters(p => !p); setShowAdd(false) }}
               title="Filtres d'affichage"
+              aria-label="Filtres d'affichage"
+              aria-haspopup="true" aria-expanded={showFilters} data-menu="filtres"
             >
               <Filter size={18} />
             </button>
@@ -143,6 +167,7 @@ export default function Toolbar() {
                       key={f.key}
                       onClick={() => toggleFilter(f.key)}
                       className={on ? 'filter-on' : 'filter-off'}
+                      aria-pressed={on}
                     >
                       <Icon size={14}/>
                       {f.label}
@@ -157,9 +182,9 @@ export default function Toolbar() {
           <div className="toolbar-sep" />
 
           {/* Zoom */}
-          <button className="tool-btn" onClick={() => zoom(1.2)} title="Zoom +"><ZoomIn size={18}/></button>
-          <button className="tool-btn" onClick={() => zoom(0.8)} title="Zoom -"><ZoomOut size={18}/></button>
-          <button className="tool-btn" onClick={recentrer} title="Recentrer sur le terrain (Ctrl+0)"><Maximize2 size={16}/></button>
+          <button className="tool-btn" onClick={() => zoom(1.2)} title="Zoom +" aria-label="Zoom avant"><ZoomIn size={18}/></button>
+          <button className="tool-btn" onClick={() => zoom(0.8)} title="Zoom -" aria-label="Zoom arrière"><ZoomOut size={18}/></button>
+          <button className="tool-btn" onClick={recentrer} title="Recentrer sur le terrain (Ctrl+0)" aria-label="Recentrer sur le terrain"><Maximize2 size={16}/></button>
         </>
       )}
 
@@ -167,7 +192,7 @@ export default function Toolbar() {
 
       {/* ── Zoom display ── */}
       {page === 'canvas' && (
-        <div className="zoom-display">{transform ? `${Math.round(transform.scale * 100)}%` : ''}</div>
+        <div className="zoom-display" role="status" aria-label="Niveau de zoom">{transform ? `${Math.round(transform.scale * 100)}%` : ''}</div>
       )}
     </div>
   )

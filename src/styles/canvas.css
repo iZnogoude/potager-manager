@@ -33,7 +33,7 @@
   transition: background 0.15s, color 0.15s;
 }
 .nav-btn:hover  { background: var(--bg-3); color: var(--text-0) }
-.nav-btn.active { background: var(--green-2); color: var(--green-0) }
+.nav-btn.active { background: var(--green-2); color: #fff }
 
 .toolbar-sep {
   width: 1px; height: 24px; background: var(--border);

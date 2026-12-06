@@ -30,8 +30,8 @@
   display: flex; align-items: center; justify-content: center;
   transition: background 0.2s, border-color 0.2s;
 }
-.wizard-step-dot.done   { background: var(--green-2); color: var(--green-0); border: 1px solid var(--green-1) }
-.wizard-step-dot.active { background: var(--green-1); color: #fff; border: 1px solid var(--green-0) }
+.wizard-step-dot.done   { background: var(--green-2); color: #fff; border: 1px solid var(--green-1) }
+.wizard-step-dot.active { background: var(--green-2); color: #fff; border: 1px solid var(--green-0) }
 .wizard-step-dot.todo   { background: var(--bg-3); color: var(--text-3); border: 1px solid var(--border) }
 
 /* ── Contenu ── */
@@ -143,6 +143,7 @@
 }
 .recap-card:hover { border-color: var(--green-1); background: var(--bg-3) }
 .recap-card > svg { color: var(--green-0); margin-top: 2px; flex-shrink: 0 }
-.recap-card > div { display: flex; flex-direction: column; gap: 2px }
+.recap-card { font: inherit; color: inherit }
+.recap-card .recap-texte { display: flex; flex-direction: column; gap: 2px }
 .recap-card strong { font-size: 14px; color: var(--text-0) }
-.recap-card span   { font-size: 11px; color: var(--text-2) }
+.recap-card .recap-texte > span { font-size: 11px; color: var(--text-2) }

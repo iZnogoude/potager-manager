@@ -132,13 +132,13 @@ function TabNiveaux({ niveaux, onUpdate }) {
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
       <table className="admin-table">
-        <thead><tr><th>Nom</th><th>Altitude (cm)</th><th></th></tr></thead>
+        <thead><tr><th>Nom</th><th>Altitude (cm)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {niveaux.map(n => (
             <tr key={n.id}>
-              <td><input defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
-              <td><input type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value, e.target)} /></td>
-              <td><button className="btn-icon danger" onClick={() => del(n.id)}><Trash2 size={13}/></button></td>
+              <td><input aria-label={`Nom du niveau ${n.nom}`} defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
+              <td><input aria-label={`Altitude (cm) du niveau ${n.nom}`} type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value, e.target)} /></td>
+              <td><button className="btn-icon danger" onClick={() => del(n.id)} aria-label={`Supprimer le niveau ${n.nom}`} title={`Supprimer le niveau ${n.nom}`}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
         </tbody>
@@ -186,25 +186,25 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
       <table className="admin-table">
-        <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Hauteur cuve (cm)</th><th>Fond (cm)</th><th></th></tr></thead>
+        <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Hauteur cuve (cm)</th><th>Fond (cm)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {cuves.map(c => {
             const niv = niveaux.find(n => n.id === c.niveauId)
             const fond = niv ? niv.altitudeCm + (c.hauteurSupportCm || 0) : null
             return (
               <tr key={c.id}>
-                <td><input defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
-                <td><input type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value, e.target)} /></td>
+                <td><input aria-label={`Nom de la cuve ${c.nom}`} defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
+                <td><input aria-label={`Capacité (L) de la cuve ${c.nom}`} type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value, e.target)} /></td>
                 <td>
-                  <select defaultValue={c.niveauId || ''} onChange={e => update(c.id, 'niveauId', e.target.value)}>
+                  <select aria-label={`Niveau de la cuve ${c.nom}`} defaultValue={c.niveauId || ''} onChange={e => update(c.id, 'niveauId', e.target.value)}>
                     <option value="">—</option>
                     {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
                   </select>
                 </td>
-                <td><input type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value, e.target)} /></td>
-                <td><input type="number" min="0" placeholder="à renseigner" defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value, e.target)} /></td>
+                <td><input aria-label={`Hauteur du support (cm) de la cuve ${c.nom}`} type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value, e.target)} /></td>
+                <td><input aria-label={`Hauteur (cm) de la cuve ${c.nom}`} type="number" min="0" placeholder="à renseigner" defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value, e.target)} /></td>
                 <td title="Altitude du fond de la cuve : niveau + support">{fond === null ? 'niveau non assigné' : fond}</td>
-                <td><button className="btn-icon danger" onClick={() => del(c.id)}><Trash2 size={13}/></button></td>
+                <td><button className="btn-icon danger" onClick={() => del(c.id)} aria-label={`Supprimer la cuve ${c.nom}`} title={`Supprimer la cuve ${c.nom}`}><Trash2 size={13} aria-hidden="true"/></button></td>
               </tr>
             )
           })}
@@ -265,18 +265,18 @@ function TabPoulailler({ poulailler, onUpdate }) {
         <button className="btn-secondary small" onClick={addOccupant}><Plus size={14}/> Ajouter une poule</button>
       </div>
       <table className="admin-table">
-        <thead><tr><th>Nom (optionnel)</th><th>Race</th><th>Ponte/jour</th><th></th></tr></thead>
+        <thead><tr><th>Nom (optionnel)</th><th>Race</th><th>Ponte/jour</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {(poulailler.occupants || []).map((o, i) => (
             <tr key={i}>
-              <td><input defaultValue={o.nom} onBlur={e => updateOccupant(i, 'nom', e.target.value)} placeholder="Ex: Kiki" /></td>
+              <td><input aria-label={`Nom de la poule ${i + 1}`} defaultValue={o.nom} onBlur={e => updateOccupant(i, 'nom', e.target.value)} placeholder="Ex: Kiki" /></td>
               <td>
-                <select value={o.raceNom} onChange={e => updateOccupant(i, 'raceNom', e.target.value)}>
+                <select aria-label={`Race de la poule ${i + 1}`} value={o.raceNom} onChange={e => updateOccupant(i, 'raceNom', e.target.value)}>
                   {allRaces.map(r => <option key={r.id} value={r.nom}>{r.nom}</option>)}
                 </select>
               </td>
               <td>{o.ponteJour}</td>
-              <td><button className="btn-icon danger" onClick={() => removeOccupant(i)}><Trash2 size={13}/></button></td>
+              <td><button className="btn-icon danger" onClick={() => removeOccupant(i)} aria-label={`Supprimer la poule ${o.nom || i + 1}`} title={`Supprimer la poule ${o.nom || i + 1}`}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
         </tbody>
@@ -309,7 +309,7 @@ function TabPlantes() {
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
       </div>
       <table className="admin-table">
-        <thead><tr><th>Nom</th><th>Famille</th><th>Eau</th><th>Notes</th><th></th></tr></thead>
+        <thead><tr><th>Nom</th><th>Famille</th><th>Eau</th><th>Notes</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {plantes.map(p => (
             <tr key={p.id}>
@@ -317,7 +317,7 @@ function TabPlantes() {
               <td>{p.famille}</td>
               <td>{p.besoinsEau}</td>
               <td className="muted small">{p.notes || '—'}</td>
-              <td><button className="btn-icon danger" onClick={() => del(p.id)}><Trash2 size={13}/></button></td>
+              <td><button className="btn-icon danger" onClick={() => del(p.id)} aria-label={`Supprimer la plante ${p.nom}`} title={`Supprimer la plante ${p.nom}`}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
         </tbody>
@@ -350,15 +350,15 @@ function TabRaces() {
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
       </div>
       <table className="admin-table">
-        <thead><tr><th>Race</th><th>Ponte/j</th><th>Rusticité</th><th>Adaptation</th><th></th></tr></thead>
+        <thead><tr><th>Race</th><th>Ponte/j</th><th>Rusticité</th><th>Adaptation</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {races.map(r => (
             <tr key={r.id}>
-              <td><input defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
-              <td><input type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
-              <td><input type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
-              <td><input defaultValue={r.adaptation} onBlur={e => update(r.id, 'adaptation', e.target.value)} /></td>
-              <td><button className="btn-icon danger" onClick={() => del(r.id)}><Trash2 size={13}/></button></td>
+              <td><input aria-label={`Nom de la race ${r.nom}`} defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
+              <td><input aria-label={`Ponte par jour de la race ${r.nom}`} type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
+              <td><input aria-label={`Rusticité de la race ${r.nom}`} type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
+              <td><input aria-label={`Adaptation de la race ${r.nom}`} defaultValue={r.adaptation} onBlur={e => update(r.id, 'adaptation', e.target.value)} /></td>
+              <td><button className="btn-icon danger" onClick={() => del(r.id)} aria-label={`Supprimer la race ${r.nom}`} title={`Supprimer la race ${r.nom}`}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
         </tbody>

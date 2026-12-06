@@ -70,6 +70,8 @@
 .materiel-header {
   display: flex; align-items: center; gap: var(--s3);
   padding: var(--s3) var(--s4); cursor: pointer;
+  width: 100%; background: none; border: none; text-align: left;
+  font: inherit; color: inherit;
   transition: background 0.15s;
 }
 .materiel-header:hover { background: var(--bg-3) }
