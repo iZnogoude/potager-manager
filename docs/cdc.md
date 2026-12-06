@@ -83,7 +83,7 @@ D13).
 | D5 | Le zoom affiché dans la barre d'outils et dans la barre d'état diffèrent | Information contradictoire |
 | D6 | Les niveaux créés par l'assistant n'ont pas de position et ne s'affichent pas sur le plan | Terrasses invisibles |
 | D7 | GPS laissé vide → récapitulatif « NaN, NaN » | Saisie non contrôlée |
-| D8 | Icônes PWA (`icon-192.png`, `icon-512.png`, `favicon.svg`) référencées mais absentes de `public/` | Installation PWA incomplète |
+| D8 | Icônes PWA (`icon-192.png`, `icon-512.png`, `favicon.svg`) référencées mais absentes de `public/` | Installation PWA incomplète. **Corrigé le 06/12/2026** |
 | D9 | Code mort : `src/pages/` (5 écrans v1), `src/db.js`, `src/App.css`, `src/components/BedPanel.jsx`, `src/components/BedWizard.jsx`, `src/data/plants.js`, dossiers fantômes `src/{components…` | **Corrigé le 06/12/2026**, avant la publication du dépôt |
 | D10 | Aucun test automatisé, aucun lint | Rien ne protège des régressions |
 | D11 | Interface pensée pour un grand écran (canvas + panneau fixe) | Peu utilisable sur téléphone, au jardin |
@@ -108,7 +108,7 @@ v2 ; elles ont été **validées** le même jour (section 10).
   centre de la vue, niveaux de l'assistant positionnés, zoom cohérent. Corrige D3 à D6.
 - **F0.4 Saisies contrôlées** : nombres, bornes, champs optionnels vraiment optionnels
   (GPS). Corrige D7.
-- **F0.5 PWA complète** : icônes, fonctionnement hors ligne vérifié. Corrige D8.
+- **F0.5 PWA complète** : icônes, fonctionnement hors ligne vérifié. Corrige D8. *Fait le 06/12/2026.*
 - **F0.6 Nettoyage** du code mort. Corrige D9. *Fait le 06/12/2026.*
 - **F0.7 Montée de version de la stack**, avant tout autre lot : Vite 8, plugin React 6,
   vite-plugin-pwa 2, React 19, Dexie 4.4, lucide-react 1.x ; Node 22 dans la CI et le
