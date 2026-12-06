@@ -5,6 +5,15 @@ avant : ce document part du README de la v1 (liste des fonctionnalités visées)
 de la v2 et d'un test de l'application faite le même jour. Il est fait pour évoluer :
 chaque décision prise est datée en section 10.*
 
+*Révision du 06/12/2026 (après-midi) : analyse des manques au regard d'une application
+qui couvre la création, la gestion et l'entretien d'un potager, appuyée sur une revue de
+sources de jardinage (organismes de référence et études). Ajouts marqués *(proposée)*,
+conception de la fonction climat en section 11.*
+
+*Révision du 06/12/2026 (soir) : montée de version avancée en lot 1 (failles dans les
+outils de développement), matériel d'arrosage sourcé auprès des fabricants, chaleur,
+sécheresse, plan de rotation et assistant de création d'un potager.*
+
 ---
 
 ## 1. Vision
@@ -13,6 +22,12 @@ Une application libre pour **concevoir et suivre un potager en permaculture** : 
 du terrain (terrasses, planches, arbres, cuves, poulailler), ce qu'on y cultive et quand,
 les bonnes et mauvaises associations de plantes, et le dimensionnement d'un arrosage
 gravitaire à partir de cuves de récupération d'eau.
+
+L'application accompagne les trois temps du potager : **créer** (observer le terrain,
+placer et construire les planches), **gérer** (quoi cultiver, où, quand, avec quoi) et
+**entretenir** (arroser, pailler, protéger, récolter, garder la mémoire des saisons).
+Elle s'adresse aussi à des débutants : ses conseils doivent pouvoir être crus sans
+vérification, d'où l'exigence de fiabilité de la section 5.
 
 Trois principes non négociables :
 
@@ -36,7 +51,8 @@ Trois principes non négociables :
 La v2 est une réécriture complète de la v1 (archivée à part) : React 18 + Vite,
 Dexie.js, canvas HTML5 natif, vite-plugin-pwa. ~3 100 lignes (CSS compris).
 Elle compile et démarre sans erreur ; aucune dépendance de production vulnérable
-(`npm audit --omit=dev`).
+(`npm audit --omit=dev`). En revanche, les **outils de développement** en ont (voir
+D13).
 
 ### Ce qui marche
 | Module | Contenu |
@@ -71,6 +87,8 @@ Elle compile et démarre sans erreur ; aucune dépendance de production vulnéra
 | D9 | Code mort : `src/pages/` (5 écrans v1), `src/db.js`, `src/App.css`, `src/components/BedPanel.jsx`, `src/components/BedWizard.jsx`, `src/data/plants.js`, dossiers fantômes `src/{components…` | **Corrigé le 06/12/2026**, avant la publication du dépôt |
 | D10 | Aucun test automatisé, aucun lint | Rien ne protège des régressions |
 | D11 | Interface pensée pour un grand écran (canvas + panneau fixe) | Peu utilisable sur téléphone, au jardin |
+| D12 | Seuils de pression affichés sans source (tuyau poreux 0,05 bar, goutte-à-goutte 0,057 bar, aspersion 0,5 bar), incohérents entre l'assistant (0,05) et les écrans (0,057), et **bien en dessous** des minimums publiés par les fabricants (voir F1.11) | L'application annonce « pression suffisante » pour du matériel qui ne fonctionnera pas |
+| D13 | `npm audit` (06/12/2026) : 15 paquets vulnérables dans la chaîne de développement, dont `cross-spawn` (critique) et Vite 5 lui-même (haute) ; la correction de Vite passe par Vite 8 | Risque pour les contributeurs qui lancent le serveur de développement ; le code livré n'est pas touché |
 
 ## 4. Exigences fonctionnelles
 
@@ -91,23 +109,112 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   (GPS). Corrige D7.
 - **F0.5 PWA complète** : icônes, fonctionnement hors ligne vérifié. Corrige D8.
 - **F0.6 Nettoyage** du code mort. Corrige D9. *Fait le 06/12/2026.*
+- **F0.7 Montée de version de la stack**, avant tout autre lot : Vite 8, plugin React 6,
+  vite-plugin-pwa 2, React 19, Dexie 4.4, lucide-react 1.x ; Node 22 dans la CI et le
+  déploiement (Vite 8 exige Node 20.19 ou plus). Fait seule, sans changement de
+  fonction, vérifiée à la main écran par écran (pas encore de tests). Corrige D13.
+- **F0.8 Retrait des seuils de pression sans source** : plus de verdict « suffisant /
+  insuffisant » tant que F1.11 n'est pas là ; afficher la pression calculée seule.
+  Corrige D12.
 
 ### P1 — Cœur du potager
 - **F1.1 Cultures par planche** : affecter une ou plusieurs plantes à une planche pour
   une saison (date de semis/plantation, quantité ou surface).
-- **F1.2 Catalogue de plantes** : enrichir la base (familles, périodes de semis,
-  plantation, récolte, espacement, besoins en eau). Source de données ouverte à choisir,
-  avec respect de sa licence (la v1 citait `bripatch/plant-variety-database`, CC BY 4.0,
-  qui impose de créditer — à vérifier avant usage).
+- **F1.2 Catalogue de plantes** : enrichir la base. Champs par plante : famille
+  botanique et groupe de rotation ; frileuse ou non ; température de germination
+  minimale et optimale ; semis et plantation exprimés **en semaines avant ou après la
+  date de dernière gelée** (pas en mois figés) ; espacement, profondeur, durée de levée
+  et durée jusqu'à la récolte ; coefficients culturaux (Kc) par stade pour le besoin en
+  eau. Chaque valeur porte sa source. Source de données ouverte à choisir, avec respect
+  de sa licence (la v1 citait `bripatch/plant-variety-database`, CC BY 4.0, qui impose
+  de créditer — à vérifier avant usage). Le mainteneur dispose d'une compilation sourcée
+  pour 33 légumes (extensions universitaires, FAO) qui peut servir de jeu de départ.
 - **F1.3 Calendrier cultural** (repris de la v1) : vue annuelle type Gantt
-  semis / plantation / récolte, filtrable par planche et par plante. Mois réglables
-  selon la région (pas de calendrier figé sur un lieu).
+  semis / plantation / récolte, filtrable par planche et par plante. Les dates sont
+  **calculées** à partir de la date de dernière gelée du terrain (F1.7) et des écarts du
+  catalogue ; le jardinier peut les décaler à la main.
 - **F1.4 Associations de plantes** : écran de consultation, et **alerte** quand on
-  affecte à une planche (ou à une planche voisine) une plante mal associée.
+  affecte à une planche (ou à une planche voisine) une plante mal associée. Chaque
+  association stocke son **mécanisme** (piège, attraction d'auxiliaires, couvre-sol,
+  support, fixation d'azote, allélopathie, odeur), son **niveau de preuve** et sa source.
+  La plupart des tableaux « bons et mauvais voisins » qui circulent relèvent de la
+  tradition (Gertrud Franck, 1980) : une alerte ne doit jamais présenter une tradition
+  comme un fait. Les plantes répulsives et compagnes passent par cette même table.
 - **F1.5 Raccordement cuves → planches** : relier une cuve aux planches qu'elle arrose
   (table `connexions`), afficher le débit/pression disponibles et l'autonomie estimée.
+  *(proposée)* L'autonomie se calcule à partir du **besoin en eau** des cultures
+  raccordées : besoin = Kc × ET0 × surface (méthode FAO-56), l'ET0 venant du climat du
+  terrain (F2.5) ou d'une valeur saisie. Le **remplissage** des cuves s'estime par
+  surface de toiture × pluie (1 mm sur 1 m² = 1 L), moins les pertes (coefficient de
+  ruissellement : source à trouver). La compatibilité de la pression avec le matériel
+  branché relève de F1.11.
 - **F1.6 Rotation des cultures** *(proposée)* : historique des familles cultivées par
-  planche, alerte si la même famille revient trop tôt.
+  planche, alerte si la même famille revient trop tôt. Groupes et cycles de 3 ou 4 ans
+  recommandés par la RHS ; les engrais verts y ont leur place.
+  **Plan de rotation pluriannuel** : le jardinier répartit les groupes sur ses planches
+  pour l'année 1, l'application fait tourner le plan sur 3 ou 4 ans, propose les
+  intercultures (engrais verts : données à sourcer) et signale les écarts entre le plan
+  et ce que le journal (F1.10) montre réellement cultivé.
+- **F1.7 Date de gel du terrain** *(proposée)* : le jardinier saisit sa date de
+  dernière gelée de printemps (et de première gelée d'automne), ou la reprend du climat
+  du terrain (F2.5). Sans elle, pas de calendrier calculé : l'application la demande
+  plutôt que de supposer. Choix du risque accepté : médiane (1 année sur 2 avec une
+  gelée plus tardive) ou quintile supérieur (1 sur 5, conseillé pour les plantes
+  frileuses, selon la lecture des normales de Météo-France).
+- **F1.8 Conception des planches** *(proposée)* : type de planche (pleine terre sans
+  travail du sol, bac surélevé, lasagne, butte), avec les repères des organismes de
+  référence — largeur d'environ 1,2 m pour ne jamais marcher dessus, allées d'environ
+  45 cm (RHS) — et le calcul des quantités à prévoir à partir des dimensions : compost
+  pour une planche sans travail du sol (10 à 15 cm la première année, ~5 cm ensuite),
+  mélange d'un bac surélevé (3 parts de matière organique, 2 de sable, 7 de terre),
+  paillis (5 à 7,5 cm). Butte et lasagne présentées comme des méthodes de tradition, non
+  démontrées.
+- **F1.9 Ravageurs, maladies et auxiliaires** *(proposée)* : fiches de reconnaissance et
+  de protection sans pesticide (barrières, filets, auxiliaires, plantes qui les
+  attirent), reliées aux plantes du catalogue et aux associations. Contenu rédigé pour
+  le projet en citant ses sources (Jardiner Autrement / SNHF, etc.), pas copié.
+- **F1.10 Journal et tâches** *(proposée)* : journal daté par planche (semé, planté,
+  récolté avec quantité, arrosé, paillé, traité, observation) qui nourrit la rotation et
+  le bilan des récoltes ; liste des tâches à venir calculée depuis le calendrier (semer,
+  repiquer, récolter, apport de compost de fin d'hiver).
+- **F1.11 Matériel d'arrosage** *(proposée)* : catalogue de **types** de matériel (pas
+  de marques : impossible à tenir à jour, et pas neutre) — goutte-à-goutte classique,
+  goutteurs autorégulants, tuyau poreux, micro-aspersion, oyas, programmateur à
+  électrovanne, programmateur à vanne à bille, filtre, régulateur, raccords de cuve —
+  chacun avec sa plage de pression publiée et sa source. Le jardinier saisit pour son
+  propre matériel la pression minimale et maximale de la fiche du fabricant.
+  **Contrôle par planche** : pression disponible cuve vide et cuve pleine (F0.2)
+  comparée au minimum du matériel raccordé, avec l'explication en cas d'écart.
+  Repères relevés le 06/12/2026 (fiches fabricants, à reprendre dans le catalogue) :
+
+  | Matériel | Minimum annoncé |
+  |---|---|
+  | Goutte-à-goutte gravitaire (DIG GF100) | 2 PSI ≈ 0,14 bar (~1,4 m d'eau) |
+  | Kit goutte-à-goutte familial (FAO) | cuve à 1 – 1,5 m de haut |
+  | Tuyau poreux conçu pour la gravité (Blumat BluSoak) | ≈ 0,14 bar |
+  | Tuyaux poreux courants (Bosta, Claber, FITT) | 0,3 / 0,5 / 1 bar |
+  | Programmateur à électrovanne | ≈ 0,7 à 1 bar selon des vendeurs : ne s'ouvre pas en gravitaire |
+  | Programmateur à vanne à bille motorisée | « sans pression minimale » (vendeurs, non vérifié indépendamment) |
+  | Goutteurs autorégulants à membrane | souvent inadaptés à la gravité (Drip Depot) |
+
+  Une cuve IBC posée sur une palette fournit de l'ordre de 0,1 bar : sous le minimum de
+  la plupart du matériel du commerce. C'est l'information la plus utile de l'écran
+  Arrosage. Filtre conseillé en amont du goutte-à-goutte et du tuyau poreux (fabricants).
+- **F1.12 Assistant de création d'un potager** *(proposée)* : parcours guidé dans
+  l'ordre de la conception permacole (Holmgren, principe 7) — observer le terrain
+  (soleil, vent, eau, creux de gel), placer zones et secteurs (F2.6), choisir et placer
+  les planches (F1.8), puis les plantes. Il comprend :
+  - un **diagnostic du sol** (texture, pH, drainage) par des tests simples à faire
+    soi-même — méthodes à sourcer ;
+  - le **nombre de plants par planche**, calculé depuis les espacements du catalogue ;
+  - une **liste de courses** : compost, carton, paillis, bois, matériel d'arrosage
+    compatible avec la pression disponible (F1.11).
+  L'assistant de démarrage actuel (terrain, cuves, poulailler) en devient une partie.
+- **F1.13 Chaleur et sécheresse** *(proposée)* : conseils de protection pendant les
+  fortes chaleurs (ombrage, paillage, heure d'arrosage), chacun avec son niveau de
+  preuve ; déclenchés par les alertes canicule (F2.3) et éclairés par l'historique et
+  les projections de chaleur du terrain (F2.5). La tolérance à la chaleur par plante
+  est une **lacune** : aucun seuil n'entre dans le catalogue sans source.
 
 ### P2 — Extensions
 - **F2.1 Carte** (reprise de la v1) : placer le terrain sur une carte OpenStreetMap
@@ -116,11 +223,29 @@ v1 ni de la v2 : à valider avant d'être planifiées.
 - **F2.2 Ensoleillement et ombres** (annoncé en v1) : ombre portée des arbres selon la
   saison et l'heure, à partir de la position GPS, de l'orientation et de la hauteur des
   arbres.
-- **F2.3 Météo** *(proposée)* : alertes gel / canicule / pluie via une source ouverte
-  (ex. Open-Meteo). Réseau requis, désactivée par défaut, rien d'envoyé d'autre que la
-  position choisie.
+- **F2.3 Météo à venir** *(proposée)* : alertes gel / canicule / pluie sur les
+  prévisions d'une source ouverte (ex. Open-Meteo). Réseau requis, désactivée par
+  défaut, rien d'envoyé d'autre que la position choisie.
 - **F2.4 Usage sur téléphone** : consultation et saisie rapide au jardin (ce qui a été
   semé, récolté, arrosé), sans forcément l'éditeur de plan complet. Corrige D11.
+- **F2.5 Climat du terrain** *(proposée)* : analyse de 30 ans d'historique météo du
+  lieu — dates de gelée, pluie, évapotranspiration, température du sol — pour régler le
+  calendrier et l'arrosage. Conception détaillée en section 11.
+- **F2.6 Zones et secteurs** *(proposée)* : sur le plan, noter les secteurs (vent
+  dominant, course du soleil, ruissellement, creux de gel) et la zone de chaque élément
+  selon sa fréquence de visite — démarche de conception permacole (Mollison, Holmgren) :
+  observer avant de placer les planches.
+- **F2.7 Grainothèque** *(proposée)* : stock de semences (variété, provenance, année,
+  quantité) et alerte de péremption. Durées de germination des graines : source à
+  trouver.
+- **F2.8 Restrictions d'eau** *(proposée)* : afficher les restrictions sécheresse en
+  vigueur pour la commune du terrain (API VigiEau de l'État, par code commune ou
+  coordonnées). L'application affiche l'arrêté, elle ne l'interprète pas : savoir si
+  l'eau de pluie stockée est concernée dépend de chaque arrêté préfectoral. Réseau
+  requis, désactivée par défaut.
+- **F2.9 Fruitiers et vivaces** *(proposée)* : données pour les arbres déjà placés sur
+  le plan, les petits fruits et les aromatiques vivaces (taille, espacement, récolte).
+  Sources à trouver.
 
 ## 5. Exigences non fonctionnelles
 - **Hors ligne** : toute fonction P0/P1 marche sans réseau.
@@ -133,6 +258,14 @@ v1 ni de la v2 : à valider avant d'être planifiées.
   qui casse le build ou les tests.
 - **Accessibilité** : navigation au clavier hors canvas, contrastes suffisants, libellés
   sur les boutons-icônes.
+- **Fiabilité des conseils** : chaque donnée de jardinage (date, espacement,
+  association, conseil de protection) porte une **source** et un **niveau de preuve** —
+  prouvé (études), reconnu (organisme de référence : RHS, FAO, SNHF, extension
+  universitaire), tradition (non démontré), mythe (contredit). L'interface affiche ce
+  niveau. Une donnée sans source n'entre pas dans le catalogue livré.
+- **Contenu ouvert aux non-développeurs** : catalogue, associations et fiches vivent
+  dans des fichiers de données séparés du code, pour qu'un jardinier puisse corriger une
+  fiche par une simple pull request. Licence de ces données à décider (section 10).
 - **Licences** : uniquement des dépendances et des données compatibles avec l'AGPL-3.0,
   crédits affichés dans l'application quand la licence l'exige.
 
@@ -153,16 +286,27 @@ Base IndexedDB `PotagerManagerV2`, schéma version 1 :
 | `races` | Races de poules | utilisée |
 | `connexions` | Liens source → cible | déclarée, jamais utilisée |
 
-À ajouter pour P1 : `cultures` (planche, plante, saison, dates), et l'utilisation réelle
-de `connexions`. Point à corriger : `associations` référence les plantes **par leur nom**
-alors que le schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
+À ajouter pour P1 : `cultures` (planche, plante, saison, dates), `journal` (F1.10),
+`ravageurs` (F1.9), et l'utilisation réelle de `connexions`. Champs à ajouter :
+`planches.type` (F1.8), `associations.mecanisme`, `.niveauPreuve`, `.source` (F1.4),
+champs du catalogue (F1.2), `materielArrosage.pressionMin`, `.pressionMax`, `.source`
+et lien matériel → planche (F1.11), `planRotation` (F1.6), `sol` (diagnostic, F1.12).
+Pour P2 : `climat` (F2.5), `semences` (F2.7).
+
+Point à corriger : `associations` référence les plantes **par leur nom** alors que le
+schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
 
 ## 7. Architecture et stack
-- React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react, vite-plugin-pwa.
-- Déploiement : GitHub Actions → GitHub Pages (adresse en `/potager-manager/`).
-- Des versions majeures plus récentes existent (React 19, Vite 8, vite-plugin-pwa 2).
-  La montée de version est un **lot à part**, après P0, pour ne pas mélanger correctifs
-  et migration.
+- Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,
+  vite-plugin-pwa 0.21. Déploiement : GitHub Actions → GitHub Pages (adresse en
+  `/potager-manager/`), Node 20.
+- Cible (versions publiées au 06/12/2026) : Vite 8.4, @vitejs/plugin-react 6.3,
+  vite-plugin-pwa 2.0 (compatible Vite 8), React 19.3, Dexie 4.4, lucide-react 1.x,
+  Node 22.
+- La montée de version reste un **lot à part** pour ne pas mélanger correctifs et
+  migration, mais passe **en premier** (F0.7) : les outils actuels ont des failles
+  (D13), le code est encore petit, et tout le nouveau code s'écrit ainsi directement
+  sur la stack finale.
 
 ## 8. Gouvernance open source
 - Dépôt public `potager-manager`, licence AGPL-3.0, documentation en français.
@@ -175,12 +319,14 @@ alors que le schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
 | Lot | Contenu | Exigences |
 |---|---|---|
 | 0 | Dépôt public, licence, guide de contribution, CI | §8 |
-| 1 | Fondations | F0.1 à F0.6 |
-| 2 | Tests et lint | §5 Qualité |
-| 3 | Montée de version de la stack | §7 |
-| 4 | Cultures, catalogue, calendrier, associations | F1.1 à F1.4 |
-| 5 | Raccordement et autonomie de l'arrosage | F1.5 |
-| 6 | Extensions | F1.6, F2.x |
+| 1 | Montée de version de la stack | F0.7, §7 |
+| 2 | Fondations | F0.1 à F0.6, F0.8 |
+| 3 | Tests et lint | §5 Qualité |
+| 4 | Cultures, catalogue, date de gel, calendrier, associations | F1.1 à F1.4, F1.7 |
+| 5 | Journal, rotation et plan de rotation, conception des planches, ravageurs | F1.6, F1.8 à F1.10 |
+| 6 | Arrosage : raccordement, autonomie, matériel | F1.5, F1.11 |
+| 7 | Assistant de création, chaleur et sécheresse | F1.12, F1.13 |
+| 8 | Climat du terrain, restrictions d'eau, puis autres extensions | F2.5, F2.8, F2.x |
 
 ## 10. Décisions et questions ouvertes
 
@@ -188,13 +334,101 @@ alors que le schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
 - 06/12/2026 : carte OSM et calendrier Gantt de la v1 **réintégrés** au périmètre
   (F1.3, F2.1). Cible : jardiniers francophones. Licence AGPL-3.0. Dépôt public
   `potager-manager`, documentation en français.
+- 06/12/2026 : montée de version de la stack avancée en **lot 1** (F0.7). Matériel
+  d'arrosage décrit par **types** avec plages sourcées, pas par marques (F1.11). Ajout
+  au périmètre, à l'état proposé : plan de rotation, assistant de création, chaleur et
+  sécheresse, restrictions d'eau, fruitiers et vivaces.
 
 ### Questions ouvertes
-- Seuils de pression minimale par type d'arrosage (goutte-à-goutte, tuyau poreux) :
-  les valeurs affichées dans l'écran Arrosage n'ont pas de source. À vérifier sur des
-  fiches fabricant avant de s'en servir pour des alertes.
+- Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
+  Premiers repères fabricants relevés (F1.11) ; il reste à les compléter par type
+  avant d'en tirer des alertes.
 - Source de données pour le catalogue de plantes (F1.2) : laquelle, et sous quelle
   licence ?
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
-- Rotation des cultures (F1.6) et météo (F2.3) : à garder ?
+- Exigences *(proposées)* F1.5 (autonomie), F1.6 à F1.13, F2.3, F2.5 à F2.9 : à
+  valider une par une.
+- Licence des **données** de jardinage (catalogue, associations, fiches) : la même
+  AGPL-3.0 que le code, ou une licence de données (CC BY-SA 4.0, ODbL) plus facile à
+  réutiliser ?
+- Climat (F2.5) : Open-Meteo n'est gratuit que pour un usage non commercial ; un
+  service dérivé commercial devrait prendre un abonnement. Acceptable, ou faut-il
+  Météo-France par défaut ?
+- Contenus encore sans source sûre : épaisseurs d'une lasagne, résistance au gel des
+  plants, **tolérance à la chaleur des plantes**, engrais verts, tests de sol à faire
+  soi-même, efficacité des oyas, coefficient de ruissellement d'une toiture, plages de
+  pression de la micro-aspersion, durées de germination des graines, fiches ail,
+  échalote, fève, mâche, fraisier, aromatiques, fruitiers et vivaces.
+
+## 11. Conception : climat du terrain (F2.5)
+
+### Ce que ça apporte
+La date de dernière gelée commande tout le calendrier (F1.3), et le couple pluie /
+évapotranspiration commande l'arrosage (F1.5). Aujourd'hui, le jardinier doit les
+connaître ; avec 30 ans d'historique, l'application peut les estimer pour son lieu.
+
+### Sources (testées le 06/12/2026)
+| | Open-Meteo, API historique | Météo-France, données quotidiennes |
+|---|---|---|
+| Nature | Réanalyse ERA5 / ERA5-Land (Copernicus) : une grille de ~9 à 25 km, depuis 1940 | Mesures de stations, contrôlées |
+| Licence | CC BY 4.0, gratuit **sans clé pour un usage non commercial** | Licence Ouverte 2.0 (data.gouv.fr) |
+| Accès depuis le navigateur | Oui (CORS ouvert) ; 30 ans × 5 variables = une requête, ~400 Ko, ~3 s | Oui (CORS ouvert) ; un fichier par département et par période, ~4 Mo compressé pour 1950-2024 |
+| Variables utiles | Tmin, Tmax, pluie, ET0 FAO, température du sol 0-7 cm | Tmin, Tmax, pluie (pas d'ET0 dans ce fichier) |
+| Limite | Lisse les extrêmes et les microclimats | Station parfois loin ou à une autre altitude que le jardin |
+
+**Test de cohérence** (années 1995-2024, gel = Tmin ≤ 0 °C, dernière gelée entre le
+1er janvier et le 30 juin) :
+
+| Lieu | Médiane | 1 année sur 5 plus tard que | Plus tardive |
+|---|---|---|---|
+| Trappes (78), station rurale, 167 m | 07/04 | 18/04 | 07/05 |
+| Même point, Open-Meteo (3 modèles) | 09 à 11/04 | 18 à 20/04 | 29/04 |
+| Paris-Montsouris, station en ville | 22/02 | 14/03 | 08/04 |
+| Cellule Open-Meteo du nord-est parisien | 01/04 | 16/04 | 29/04 |
+
+Lecture : en terrain dégagé, la réanalyse tombe à 2-4 jours de la station sur la
+médiane et le quintile, mais **manque les gelées extrêmes** (29/04 au lieu du 07/05).
+En ville, l'îlot de chaleur avance la dernière gelée de plus de 5 semaines : la grille
+ne le voit pas. Un fond de vallée ferait l'inverse. D'où les règles ci-dessous.
+
+### Fonctionnement
+1. **Facultatif et explicite** : désactivé par défaut. Le jardinier lance l'analyse ;
+   l'écran dit ce qui part sur le réseau (des coordonnées, arrondies à 0,1°, soit
+   ~10 km — la grille ne va pas plus fin) et vers qui.
+2. **Source au choix** : Open-Meteo par défaut (simple, ET0 et sol inclus) ; option
+   « station Météo-France la plus proche », qui affiche sa distance et son écart
+   d'altitude avec le terrain.
+3. **Période** : 30 dernières années complètes par défaut (la durée des normales
+   climatiques). 10 ou 20 ans en option pour voir la **tendance récente**, avec un
+   avertissement : sur peu d'années, une seule saison atypique pèse lourd, et Météo-France
+   ne calcule pas de médiane de gelée sur moins de 16 années de gel.
+4. **Indicateurs calculés** :
+   - dernière gelée de printemps et première gelée d'automne : médiane, quintile,
+     extrême observé, nombre d'années avec gel ; durée de la saison sans gel ;
+   - nombre de jours de gel par an ;
+   - pluie et ET0 par mois (médiane), et leur différence : le déficit à couvrir par
+     l'arrosage et ce que les toitures peuvent remplir ;
+   - date moyenne où le sol atteint les températures de germination du catalogue
+     (Open-Meteo seulement) ;
+   - nombre de jours chauds par an (Tmax ≥ 30 °C et ≥ 35 °C) ;
+   - comparaison des 15 premières et 15 dernières années (décalage des gelées, hausse
+     des jours chauds) ;
+   - en option, **projections** : Météo-France publie sur data.gouv.fr (Climadiag,
+     Licence Ouverte) des indicateurs futurs, dont le « nombre annuel de jours très
+     chauds » de 2005 à 2100 (seuil exact à lire dans la fiche du jeu). Seul un
+     découpage par intercommunalité a été trouvé le 06/12/2026 ; un découpage par
+     commune reste à vérifier. Affichées à part, avec leurs fourchettes (basse,
+     médiane, haute), jamais mêlées à l'historique.
+5. **Hors ligne ensuite** : seuls les indicateurs sont gardés (table `climat` : source,
+   coordonnées arrondies, période, date du calcul, résultats), inclus dans l'export
+   JSON. Les données brutes ne sont pas conservées. Recalcul à la demande.
+6. **Le jardinier garde la main** : l'application propose une date de dernière gelée
+   (F1.7) ; il la corrige s'il est en ville, en creux ou sur un coteau. Le résultat est
+   affiché comme une **estimation régionale**, jamais comme la vérité du jardin.
+7. **Attribution** affichée près des résultats (« Données météo : Open-Meteo.com,
+   ERA5 / Copernicus » ou « Météo-France, Licence Ouverte »).
+
+### Hors périmètre
+Prévisions (c'est F2.3), calcul de projections par l'application elle-même (on
+reprend celles de Météo-France), données à l'heure.
