@@ -13,7 +13,7 @@ questions dans les issues sont les bienvenues.
 
 ## Installer le projet
 
-Prérequis : Node.js 20 ou plus récent, Git.
+Prérequis : Node.js 22 (22.12 ou plus récent), Git.
 
 ```bash
 git clone https://github.com/iZnogoude/potager-manager.git
