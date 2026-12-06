@@ -23,6 +23,7 @@ export function AppProvider({ children }) {
   const [planches,   setPlanches]   = useState([])
   const [arbres,     setArbres]     = useState([])
   const [cuves,      setCuves]      = useState([])
+  const [connexions, setConnexions] = useState([])
   const [poulailler, setPoulailler] = useState(null)
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export function AppProvider({ children }) {
     setArbres(ar)
     const cu = await db.cuves.toArray()
     setCuves(cu)
+    setConnexions(await db.connexions.toArray())
     const poul = await db.poulailler.toArray()
     setPoulailler(poul[0] || null)
   }
@@ -54,13 +56,16 @@ export function AppProvider({ children }) {
     await setSetting('terrain', data.terrain)
     // Niveaux
     await db.niveaux.clear()
+    const niveauIds = []
     for (const n of data.niveaux) {
-      await db.niveaux.add(n)
+      niveauIds.push(await db.niveaux.add(n))
     }
-    // Cuves
+    // Cuves : le niveau choisi dans l'assistant est un rang ; on le relie à l'identifiant
+    // que la base vient d'attribuer, sinon la cuve perdrait son niveau (cf. CDC D2)
     await db.cuves.clear()
-    for (const c of data.cuves) {
-      await db.cuves.add(c)
+    await db.connexions.clear()
+    for (const { niveauIdx, ...c } of data.cuves) {
+      await db.cuves.add({ ...c, niveauId: niveauIds[niveauIdx] ?? null })
     }
     // Poulailler optionnel
     await db.poulailler.clear()
@@ -92,7 +97,7 @@ export function AppProvider({ children }) {
       page, setPage,
       wizardDone, completeWizard, resetWizard,
       terrain, setTerrain,
-      niveaux, planches, arbres, cuves, poulailler,
+      niveaux, planches, arbres, cuves, poulailler, connexions,
       reloadTerrain,
       selectedObj, selectObject,
       filterVisible, toggleFilter,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
+import { calculerPressionPlanche, decrirePression, BAR_PAR_METRE } from '../../hydraulique'
 import { Droplets, Plus, Zap, AlertTriangle, Check, Trash2, Save } from 'lucide-react'
 
 const TYPES_MATERIEL = [
@@ -61,7 +62,7 @@ function MaterielCard({ item, onUpdate, onDelete }) {
 }
 
 export default function ArrosagePage() {
-  const { cuves, planches, niveaux } = useApp()
+  const { cuves, planches, niveaux, connexions } = useApp()
   const [materiel, setMateriel] = useState([])
 
   useEffect(() => { db.materielArrosage.toArray().then(setMateriel) }, [])
@@ -80,12 +81,16 @@ export default function ArrosagePage() {
 
   // Stats dashboard
   const totalStockage = cuves.reduce((s, c) => s + (c.capaciteL || 0), 0)
-  const pressionCuves = cuves.map(c => {
-    const niv = niveaux.find(n => n.id === c.niveauId)
-    const alt = (niv?.altitudeCm || 0) + (c.hauteurSupportCm || 0)
-    return { ...c, pression: (alt / 100 * 0.0981) }
-  })
-  const planchesConnectees = planches.filter(p => p.connexion === 'connecte' || p.connexion === 'partiel')
+  // Raccordements cuve → planche (table `connexions`) et pression de chacun
+  const raccordements = connexions
+    .filter(c => c.sourceType === 'cuve' && c.cibleType === 'planche')
+    .map(c => {
+      const cuve = cuves.find(x => x.id === c.sourceId)
+      const planche = planches.find(x => x.id === c.cibleId)
+      if (!cuve || !planche) return null
+      return { cuve, planche, pression: calculerPressionPlanche({ cuve, planche, niveaux }) }
+    })
+    .filter(Boolean)
   const planchesAlert      = planches.filter(p => p.connexion === 'nonconn')
 
   return (
@@ -105,7 +110,7 @@ export default function ArrosagePage() {
           <Zap size={24} className="dash-icon" />
           <div>
             <strong>{cuves.length} cuve{cuves.length > 1 ? 's' : ''}</strong>
-            <span>Pressions : {pressionCuves.map(c => `${c.nom} ${c.pression.toFixed(3)} bar`).join(' · ')}</span>
+            <span>{cuves.map(c => c.nom).join(' · ') || 'Aucune cuve'}</span>
           </div>
         </div>
         <div className={`dash-card ${planchesAlert.length > 0 ? 'alert' : 'ok'}`}>
@@ -130,15 +135,12 @@ export default function ArrosagePage() {
         <h3>Schéma logique</h3>
         <div className="schema-flow">
           {cuves.map(c => {
-            const niv = niveaux.find(n => n.id === c.niveauId)
-            const alt = (niv?.altitudeCm || 0) + (c.hauteurSupportCm || 0)
-            const bar = (alt / 100 * 0.0981)
-            const connected = planches.filter(p => p.cuveId === c.id)
+            const connected = raccordements.filter(r => r.cuve.id === c.id).map(r => r.planche)
             return (
               <div key={c.id} className="schema-cuve">
                 <div className="schema-node cuve">
                   💧 {c.nom}<br/>
-                  <small>{c.capaciteL}L · {bar.toFixed(3)} bar</small>
+                  <small>{c.capaciteL} L</small>
                 </div>
                 <div className="schema-arrow">→</div>
                 <div className="schema-zones">
@@ -154,6 +156,28 @@ export default function ArrosagePage() {
           })}
           {cuves.length === 0 && <p className="panel-empty">Aucune cuve configurée</p>}
         </div>
+      </div>
+
+      {/* Pression disponible par planche raccordée */}
+      <div className="arrosage-pression">
+        <h3>Pression par planche raccordée</h3>
+        {raccordements.length === 0
+          ? <p className="panel-empty">Aucune planche raccordée. Raccorde une cuve depuis l'onglet irrigation d'une planche.</p>
+          : (
+            <table className="admin-table">
+              <thead><tr><th>Planche</th><th>Cuve</th><th>Pression disponible</th></tr></thead>
+              <tbody>
+                {raccordements.map(r => (
+                  <tr key={`${r.cuve.id}-${r.planche.id}`}>
+                    <td>{r.planche.nom}</td>
+                    <td>{r.cuve.nom}</td>
+                    <td>{decrirePression(r.pression)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )
+        }
       </div>
 
       {/* Liste matériel */}
@@ -177,12 +201,12 @@ export default function ArrosagePage() {
 
       {/* Info pression */}
       <div className="arrosage-info-box">
-        <strong>⚡ Référence pression gravitaire</strong>
+        <strong>⚡ Calcul de la pression gravitaire</strong>
         <ul>
-          <li>Tuyau poreux : min. <strong>0.05 bar</strong> (~51 cm d'eau)</li>
-          <li>Goutte-à-goutte : min. <strong>0.057 bar</strong> (~58 cm d'eau)</li>
-          <li>Aspersion : min. <strong>0.5 bar</strong> (~510 cm d'eau, pompe recommandée)</li>
-          <li>1 bar = hauteur d'eau de ~1020 cm (10.2 m)</li>
+          <li>1 mètre de dénivelé = {BAR_PAR_METRE.toString().replace('.', ',')} bar.</li>
+          <li>Le dénivelé se mesure entre le niveau de l'eau dans la cuve et la planche arrosée.</li>
+          <li>Cuve presque vide : niveau d'eau au fond de la cuve. Cuve pleine : fond + hauteur de la cuve.</li>
+          <li>Le minimum de pression de ton matériel dépend de sa fiche fabricant ; la comparaison viendra avec le catalogue de matériel.</li>
         </ul>
       </div>
     </div>

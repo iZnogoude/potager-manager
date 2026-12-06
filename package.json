@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --max-warnings 42"
+    "lint": "eslint . --max-warnings 39"
   },
   "dependencies": {
     "dexie": "^4.4.7",

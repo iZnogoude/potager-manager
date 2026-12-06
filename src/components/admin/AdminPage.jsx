@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../AppContext'
+import { supprimerConnexionsDe } from '../../db/connexions'
 import { db, getSetting, setSetting } from '../../db/database'
 import {
   Settings, Sprout, Bird, Link2, MapPin, Save,
@@ -130,10 +131,13 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
     onUpdate()
   }
   async function update(id, field, val) {
-    const v = field === 'nom' ? val : parseFloat(val)
+    let v
+    if (field === 'nom') v = val
+    else if (field === 'niveauId' || field === 'hauteurCuveCm') v = val === '' ? null : parseFloat(val)
+    else v = parseFloat(val)
     await db.cuves.update(id, { [field]: v }); onUpdate()
   }
-  async function del(id) { await db.cuves.delete(id); onUpdate() }
+  async function del(id) { await supprimerConnexionsDe('cuve', id); await db.cuves.delete(id); onUpdate() }
 
   return (
     <div className="admin-tab-content">
@@ -142,12 +146,11 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
       </div>
       <table className="admin-table">
-        <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Pression</th><th></th></tr></thead>
+        <thead><tr><th>Nom</th><th>Capacité (L)</th><th>Niveau</th><th>Support (cm)</th><th>Hauteur cuve (cm)</th><th>Fond (cm)</th><th></th></tr></thead>
         <tbody>
           {cuves.map(c => {
             const niv = niveaux.find(n => n.id === c.niveauId)
-            const altTotal = (niv?.altitudeCm || 0) + (c.hauteurSupportCm || 0)
-            const bar = (altTotal / 100 * 0.0981).toFixed(3)
+            const fond = niv ? niv.altitudeCm + (c.hauteurSupportCm || 0) : null
             return (
               <tr key={c.id}>
                 <td><input defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
@@ -159,7 +162,8 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
                   </select>
                 </td>
                 <td><input type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value)} /></td>
-                <td className={parseFloat(bar) >= 0.057 ? 'ok-text' : 'warn-text'}>{bar} bar</td>
+                <td><input type="number" min="0" placeholder="à renseigner" defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value)} /></td>
+                <td title="Altitude du fond de la cuve : niveau + support">{fond === null ? 'niveau non assigné' : fond}</td>
                 <td><button className="btn-icon danger" onClick={() => del(c.id)}><Trash2 size={13}/></button></td>
               </tr>
             )

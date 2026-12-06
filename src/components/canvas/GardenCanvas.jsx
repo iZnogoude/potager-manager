@@ -10,7 +10,7 @@ const C = {
   cuve:       { fill: 'rgba(30,144,255,0.25)', stroke: '#1e90ff', text: '#87ceeb' },
   poulailler: { fill: 'rgba(210,180,140,0.3)', stroke: '#c8a96e', text: '#deb887' },
 }
-const BADGE = { connecte:'#3b82f6', autonome:'#22c55e', partiel:'#eab308', nonconn:'#ef4444' }
+const BADGE = { cuve:'#06b6d4', connecte:'#3b82f6', autonome:'#22c55e', partiel:'#eab308', nonconn:'#ef4444' }
 
 export default function GardenCanvas() {
   const canvasRef    = useRef(null)
