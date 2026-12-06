@@ -1,20 +1,41 @@
 import Dexie from 'dexie'
 
-export const db = new Dexie('PotagerManagerV2')
+// ─── schéma ──────────────────────────────────────────────────────────────────
+// Une entrée par version, jamais réécrite : un changement de schéma ajoute une version
+// (avec sa fonction `upgrade` si les données doivent être transformées). La même liste
+// sert à la base de l'application et à la migration des fichiers de sauvegarde anciens
+// (src/db/sauvegarde.js) : une migration ne s'écrit qu'une fois.
+// Toute nouvelle table doit aussi recevoir sa règle de fusion dans sauvegarde.js.
+export const SCHEMAS = [
+  {
+    version: 1,
+    stores: {
+      settings:    '++id, key',
+      niveaux:     '++id, nom',
+      planches:    '++id, niveauId, nom',
+      arbres:      '++id, niveauId, essence',
+      cuves:       '++id, niveauId',
+      poulailler:  '++id',
+      materielArrosage: '++id, type, actif',
+      plantes:     '++id, nom, famille',
+      associations: '++id, plante1Id, plante2Id',
+      races:       '++id, nom',
+      connexions:  '++id, sourceId, sourceType, cibleId, cibleType',
+    },
+  },
+]
 
-db.version(1).stores({
-  settings:    '++id, key',
-  niveaux:     '++id, nom',
-  planches:    '++id, niveauId, nom',
-  arbres:      '++id, niveauId, essence',
-  cuves:       '++id, niveauId',
-  poulailler:  '++id',
-  materielArrosage: '++id, type, actif',
-  plantes:     '++id, nom, famille',
-  associations: '++id, plante1Id, plante2Id',
-  races:       '++id, nom',
-  connexions:  '++id, sourceId, sourceType, cibleId, cibleType',
-})
+/** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */
+export function declarerSchema(base, schemas = SCHEMAS, jusqua = Infinity) {
+  for (const s of schemas) {
+    if (s.version > jusqua) break
+    const v = base.version(s.version).stores(s.stores)
+    if (s.upgrade) v.upgrade(s.upgrade)
+  }
+  return base
+}
+
+export const db = declarerSchema(new Dexie('PotagerManagerV2'))
 
 // ─── helpers settings ────────────────────────────────────────────────────────
 export async function getSetting(key) {

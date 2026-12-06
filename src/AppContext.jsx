@@ -86,6 +86,16 @@ export function AppProvider({ children }) {
     setWizardDone(true)
   }
 
+  // Après un import : tout relire depuis la base (le fichier peut ne pas avoir fini
+  // l'assistant) et recadrer le plan sur le terrain importé
+  async function rechargerDonnees() {
+    const done = await getSetting('wizardDone')
+    setSelectedObj(null)
+    setTransform(null)
+    if (done) await reloadTerrain()
+    setWizardDone(!!done)
+  }
+
   async function resetWizard() {
     await setSetting('wizardDone', false)
     setWizardDone(false)
@@ -107,7 +117,7 @@ export function AppProvider({ children }) {
       wizardDone, completeWizard, resetWizard,
       terrain, setTerrain,
       niveaux, planches, arbres, cuves, poulailler, connexions,
-      reloadTerrain,
+      reloadTerrain, rechargerDonnees,
       selectedObj, selectObject,
       filterVisible, toggleFilter,
       transform, setTransform, vueRef,

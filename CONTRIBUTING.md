@@ -55,6 +55,11 @@ npm run lint        # ESLint (React, hooks)
 - **Hors ligne d'abord** : ce qui est essentiel doit marcher sans réseau.
 - **Schéma de données** : tout changement passe par une nouvelle version Dexie avec sa
   migration, pour ne pas casser les données déjà enregistrées par les utilisateurs.
+  Concrètement : ajouter une entrée à `SCHEMAS` dans `src/db/database.js` (jamais
+  modifier une version existante), avec sa fonction `upgrade` si les données doivent
+  être transformées. La même migration s'applique aux fichiers de sauvegarde anciens à
+  l'import. Une nouvelle table reçoit aussi sa règle de fusion dans `REGLES_FUSION`
+  (`src/db/sauvegarde.js`) ; un test échoue tant qu'elle manque.
 - **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.

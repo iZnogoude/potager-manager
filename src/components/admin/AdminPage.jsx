@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../AppContext'
 import { supprimerConnexionsDe } from '../../db/connexions'
-import { db, getSetting, setSetting } from '../../db/database'
+import { db, setSetting } from '../../db/database'
+import TabSauvegarde from './TabSauvegarde'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
-  Settings, Sprout, Bird, Link2, MapPin, Save,
-  Plus, Trash2, Edit3, Check, X, RefreshCw
+  Settings, Sprout, Bird, MapPin, Save,
+  Plus, Trash2, Check, RefreshCw, Archive
 } from 'lucide-react'
 
 // ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
@@ -374,10 +375,11 @@ const TABS = [
   { id: 'poulailler', label: 'Poulailler', icon: Bird },
   { id: 'plantes',    label: 'Plantes',    icon: Sprout },
   { id: 'races',      label: 'Races',      icon: Bird },
+  { id: 'sauvegarde', label: 'Sauvegarde', icon: Archive },
 ]
 
 export default function AdminPage() {
-  const { terrain, niveaux, cuves, poulailler, reloadTerrain, resetWizard } = useApp()
+  const { terrain, niveaux, cuves, poulailler, reloadTerrain, resetWizard, rechargerDonnees } = useApp()
   const [tab, setTab] = useState('terrain')
 
   return (
@@ -404,6 +406,7 @@ export default function AdminPage() {
         {tab === 'poulailler' && <TabPoulailler poulailler={poulailler} onUpdate={reloadTerrain} />}
         {tab === 'plantes'    && <TabPlantes />}
         {tab === 'races'      && <TabRaces />}
+        {tab === 'sauvegarde' && <TabSauvegarde onImport={rechargerDonnees} />}
       </div>
     </div>
   )
