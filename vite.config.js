@@ -4,6 +4,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: '/potager-manager/',
+  test: {
+    environment: 'node',
+    setupFiles: ['./src/test/setup.js'],
+  },
   plugins: [
     react(),
     VitePWA({
