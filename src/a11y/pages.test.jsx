@@ -1,0 +1,183 @@
+// @vitest-environment jsdom
+// Vérification axe-core de tous les écrans hors plan (CDC §5 Accessibilité, #37).
+// RÈGLE : tout écran ajouté à l'application doit être ajouté ici (voir CONTRIBUTING.md).
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { render, screen, cleanup } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import App from '../App'
+import { db, setSetting } from '../db/database'
+import { violations, doublures } from './axe'
+
+doublures()
+
+async function viderBase() {
+  for (const t of db.tables) await t.clear()
+}
+async function terrainPret() {
+  await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0 })
+  await setSetting('wizardDone', true)
+  const niv = await db.niveaux.add({ nom: 'Bas', altitudeCm: 0, x: 0, y: 0, w: 500, h: 300 })
+  await db.planches.add({ nom: 'Planche 1', largeurCm: 120, longueurCm: 300, x: 10, y: 10, niveauId: niv, connexion: 'nonconn' })
+  await db.arbres.add({ essence: 'Chêne', hauteurCm: 800, rayonCouronneM: 3, x: 200, y: 200 })
+  await db.cuves.add({ nom: 'Cuve 1', capaciteL: 1000, niveauId: niv, hauteurSupportCm: 0, x: 80, y: 80 })
+}
+async function ouvrir(nomBouton) {
+  const u = userEvent.setup()
+  const rendu = render(<App />)
+  if (nomBouton) await u.click(await screen.findByRole('button', { name: nomBouton }))
+  else await screen.findByRole('button', { name: 'Arrosage' })
+  return { ...rendu, u }
+}
+const ok = async (c) => expect(await violations(c)).toEqual([])
+
+beforeEach(viderBase)
+afterEach(cleanup)
+
+describe('assistant de départ', () => {
+  it('tous les pas passent axe', async () => {
+    const u = userEvent.setup()
+    const { container } = render(<App />)
+    await screen.findByRole('button', { name: /commencer|c'est parti|suivant/i })
+    await ok(container)
+    // on avance jusqu'au récapitulatif en remplissant ce qu'il faut
+    for (let i = 0; i < 7; i++) {
+      if (i === 1) {
+        await u.type(screen.getByLabelText(/Nom de la propriété/), 'Test')
+        await u.type(screen.getByLabelText(/Longueur/), '20')
+        await u.type(screen.getByLabelText(/Largeur/), '10')
+      }
+      for (const ajout of [/Ajouter un niveau/, /Ajouter une cuve/]) {
+        const bouton = screen.queryByRole('button', { name: ajout })
+        if (bouton) { await u.click(bouton); await u.click(bouton) }
+      }
+      await ok(container)
+      const suivant = screen.queryAllByRole('button').find(b => /suivant|commencer|c'est parti/i.test(b.textContent) && !b.disabled)
+      if (!suivant) break
+      await u.click(suivant)
+    }
+  })
+})
+
+describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
+  it('plan avec objets', async () => {
+    await terrainPret()
+    const { container } = await ouvrir()
+    await screen.findByText('Planche 1')
+    await ok(container)
+  })
+  it('menus Ajouter et Filtres ouverts', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Ajouter un objet/ }))
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: /Filtres/ }))
+    await ok(container)
+  })
+  it('éditeur de planche (4 onglets)', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Planche 1/ }))
+    await ok(container)
+    for (const t of container.querySelectorAll('.editor-tab')) { await u.click(t); await ok(container) }
+  })
+  for (const [type, nom] of [['arbre', /Chêne/], ['cuve', /Cuve 1/], ['niveau', /Bas/]]) {
+    it(`éditeur ${type}`, async () => {
+      await terrainPret()
+      const { container, u } = await ouvrir()
+      await u.click(await screen.findByRole('button', { name: nom }))
+      await ok(container)
+    })
+  }
+})
+
+describe('page Arrosage', () => {
+  it('vide', async () => {
+    await terrainPret()
+    const { container } = await ouvrir('Arrosage')
+    await ok(container)
+  })
+  it('avec du matériel déplié', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Arrosage')
+    const nouveau = await screen.findByRole('button', { name: /Nouveau matériel/ })
+    await u.click(nouveau)
+    await ok(container)
+  })
+})
+
+describe('page Administration : chaque onglet', () => {
+  it('parcourt les onglets', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Administration')
+    const onglets = [...container.querySelectorAll('.admin-nav-btn')]
+    expect(onglets.length).toBeGreaterThanOrEqual(7)
+    for (const o of onglets) {
+      await u.click(o)
+      expect(await violations(container), o.textContent).toEqual([])
+    }
+  })
+})
+
+describe('onglet Sauvegarde : import et confirmation', () => {
+  it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
+    await terrainPret()
+    const { exporterDonnees } = await import('../db/sauvegarde')
+    const contenu = JSON.stringify(await exporterDonnees())
+    const { container, u } = await ouvrir('Administration')
+    await u.click(await screen.findByRole('button', { name: /Sauvegarde/ }))
+    await ok(container)
+    await u.upload(container.querySelector('input[type="file"]'), new File([contenu], 'sauvegarde.json', { type: 'application/json' }))
+    await screen.findByText('Que faire de ce fichier ?')
+    await ok(container)
+    await u.click(screen.getByLabelText(/Remplacer/))
+    await u.click(screen.getByRole('button', { name: /Remplacer mes données/ }))
+    const dialogue = await screen.findByRole('alertdialog')
+    await ok(container)
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Annuler' }))
+    await u.keyboard('{Escape}')
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+    expect(dialogue.isConnected).toBe(false)
+  })
+})
+
+describe('clavier seul', () => {
+  it('Échap ferme le menu Ajouter et rend le focus à son bouton', async () => {
+    await terrainPret()
+    const { u } = await ouvrir()
+    const bouton = await screen.findByRole('button', { name: 'Ajouter un objet' })
+    await u.click(bouton)
+    expect(bouton.getAttribute('aria-expanded')).toBe('true')
+    await u.keyboard('{Escape}')
+    expect(bouton.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(bouton)
+  })
+
+  it('la page courante est annoncée (aria-current)', async () => {
+    await terrainPret()
+    const { u } = await ouvrir()
+    expect(screen.getByRole('button', { name: 'Plan' }).getAttribute('aria-current')).toBe('page')
+    await u.click(screen.getByRole('button', { name: 'Arrosage' }))
+    expect(screen.getByRole('button', { name: 'Arrosage' }).getAttribute('aria-current')).toBe('page')
+    expect(screen.getByRole('button', { name: 'Plan' }).getAttribute('aria-current')).toBeNull()
+  })
+
+  it('l’assistant se parcourt à la tabulation : tout élément actif est atteignable', async () => {
+    const u = userEvent.setup()
+    render(<App />)
+    await screen.findByRole('button', { name: /commencer|c'est parti|suivant/i })
+    // aucun élément interactif ne doit être exclu de l'ordre de tabulation
+    const exclus = document.querySelectorAll('button[tabindex="-1"], input[tabindex="-1"], [tabindex]:not([tabindex="0"]):not([tabindex="-1"])')
+    expect(exclus.length).toBe(0)
+    await u.tab()
+    expect(document.activeElement.tagName).toBe('BUTTON')
+  })
+})
+
+describe('le contrôle voit bien les défauts', () => {
+  it('signale un bouton sans nom et un champ sans libellé', async () => {
+    const { container } = render(<div><button><svg /></button><input /></div>)
+    const v = await violations(container)
+    expect(v.join(' ')).toMatch(/button-name/)
+    expect(v.join(' ')).toMatch(/label/)
+  })
+})

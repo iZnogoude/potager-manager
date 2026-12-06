@@ -143,7 +143,8 @@ export default function TabSauvegarde({ onImport }) {
           )}
 
           {mode === 'remplacer' && confirmer && (
-            <div className="sauvegarde-confirmation" role="alertdialog" aria-labelledby="confirmer-remplacement">
+            <div className="sauvegarde-confirmation" role="alertdialog" aria-labelledby="confirmer-remplacement"
+              onKeyDown={e => { if (e.key === 'Escape' && !enCours) setConfirmer(false) }}>
               <p id="confirmer-remplacement" className="warn-text">
                 <AlertTriangle size={14}/> Toutes les données actuelles de ce navigateur seront
                 effacées et remplacées par celles du fichier. Cette action est irréversible.
@@ -155,7 +156,7 @@ export default function TabSauvegarde({ onImport }) {
               </div>
               <div className="admin-actions">
                 <button className="btn-primary danger" onClick={importer} disabled={enCours}>Oui, remplacer mes données</button>
-                <button className="btn-ghost" onClick={() => setConfirmer(false)} disabled={enCours}>Annuler</button>
+                <button className="btn-ghost" onClick={() => setConfirmer(false)} disabled={enCours} autoFocus>Annuler</button>
               </div>
             </div>
           )}

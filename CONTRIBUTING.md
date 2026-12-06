@@ -49,6 +49,14 @@ npm run lint        # ESLint (React, hooks)
 
 ## Règles du projet
 
+- **Accessibilité** (CDC §5) : tout se fait au clavier hors du plan dessiné, chaque
+  bouton à icône a un libellé (`aria-label`), chaque champ un libellé visible ou
+  `aria-label`, le focus est visible, Échap ferme menus et fenêtres. **Tout nouvel
+  écran, onglet, menu ou fenêtre doit être ajouté à `src/a11y/pages.test.jsx`** (rendu
+  puis `ok(container)`, qui lance axe-core) ; `npm test` échoue sur une violation. Les
+  couleurs de texte viennent des variables de `global.css` ; leur contraste (AA, 4,5:1) est
+  vérifié par `src/a11y/contraste.test.js` : un nouveau couple texte / fond s'y ajoute.
+
 - **Les données restent chez l'utilisateur.** Aucun envoi vers un serveur, aucun
   traqueur. Une fonction qui a besoin du réseau (carte, météo) doit être facultative,
   et l'application doit rester complète sans elle.

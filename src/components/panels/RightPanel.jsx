@@ -14,7 +14,7 @@ function Section({ title, icon: Icon, children, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div className="panel-section">
-      <button className="panel-section-header" onClick={() => setOpen(p => !p)}>
+      <button className="panel-section-header" onClick={() => setOpen(p => !p)} aria-expanded={open}>
         <Icon size={14} />
         <span>{title}</span>
         {open ? <ChevronDown size={12}/> : <ChevronRight size={12}/>}
@@ -61,8 +61,8 @@ function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <LayoutGrid size={14}/>
-        <input className="obj-name-input" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete}><Trash2 size={13}/></button>
+        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-tabs">
         {['dimensions', 'cultures', 'irrigation'].map(t => (
@@ -149,8 +149,8 @@ function NiveauEditor({ obj, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Layers size={14}/>
-        <input className="obj-name-input" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete}><Trash2 size={13}/></button>
+        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
         <label>Altitude (cm)<input type="number" value={alt} onChange={e => setAlt(e.target.value)}/></label>
@@ -191,8 +191,8 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Waves size={14}/>
-        <input className="obj-name-input" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete}><Trash2 size={13}/></button>
+        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
         <label>Capacité (L)<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
@@ -237,8 +237,8 @@ function ArbreEditor({ obj, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Trees size={14}/>
-        <input className="obj-name-input" value={essence} onChange={e => setEssence(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete}><Trash2 size={13}/></button>
+        <input className="obj-name-input" aria-label="Essence" value={essence} onChange={e => setEssence(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
         <label>Essence
@@ -314,7 +314,7 @@ function NordSection({ terrain, onUpdate }) {
         type="range" min="0" max="359"
         value={nord}
         onChange={e => { setNord(e.target.value); save(e.target.value) }}
-        className="nord-slider"
+        className="nord-slider" aria-label="Angle du Nord en degrés"
       />
       <span className="nord-val">{nord}°</span>
     </div>

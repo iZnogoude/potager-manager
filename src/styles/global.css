@@ -17,8 +17,8 @@
 
   --text-0:  #e8f0e6;
   --text-1:  #b8cdb4;
-  --text-2:  #7a9876;
-  --text-3:  #526650;
+  --text-2:  #9ab396;
+  --text-3:  #8da789;
 
   --green-0: #8fba6a;
   --green-1: #6a9a4a;
@@ -31,12 +31,14 @@
   --amber-0: #d4a96a;
   --amber-1: #a07840;
 
-  --red-0:   #e06060;
+  --red-0:   #f08080;
   --red-1:   #a03030;
 
   --ok:      #22c55e;
   --warn:    #eab308;
-  --danger:  #ef4444;
+  --danger:  #fa7f7f;
+  --danger-bg: #b91c1c;  /* fond de bouton destructif : texte blanc dessus */
+  --control-border: #7a9876; /* bord des champs : 3:1 minimum (WCAG 1.4.11) */
 
   /* ── Spacing ── */
   --s1: 4px;  --s2: 8px;  --s3: 12px;
@@ -101,7 +103,7 @@ html, body, #root {
 .btn-primary {
   display: inline-flex; align-items: center; gap: var(--s2);
   padding: var(--s2) var(--s4);
-  background: var(--green-1); color: #fff;
+  background: var(--green-2); color: #fff;
   border: none; border-radius: var(--r2); cursor: pointer;
   font-size: 13px; font-weight: 500;
   transition: background 0.15s;
@@ -144,7 +146,7 @@ html, body, #root {
 /* ── Forms ── */
 input, select, textarea {
   background: var(--bg-3);
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: var(--r1);
   color: var(--text-0);
   padding: 5px var(--s3);
@@ -153,8 +155,20 @@ input, select, textarea {
   width: 100%;
   transition: border-color 0.15s;
 }
-input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--green-1);
+input:focus, select:focus, textarea:focus { border-color: var(--green-0) }
+::placeholder { color: var(--text-2); opacity: 1 }
+
+/* Focus clavier toujours visible (WCAG 2.4.7), sur tout élément interactif */
+:focus-visible { outline: 2px solid var(--green-0); outline-offset: 2px }
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important }
 }
 label {
   display: flex; flex-direction: column; gap: 4px;

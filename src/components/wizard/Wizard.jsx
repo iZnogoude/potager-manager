@@ -212,12 +212,14 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
           <div key={i} className="niveau-row">
             <span className="niveau-num">{i + 1}</span>
             <input
+              aria-label={`Nom du niveau ${i + 1}`}
               value={n.nom}
               onChange={e => update(i, 'nom', e.target.value)}
               placeholder={`Niveau ${i + 1}`}
               className="niveau-name"
             />
             <input
+              aria-label={`Altitude du niveau ${i + 1} (cm)`}
               type="number" min="0"
               value={n.altitudeCm}
               onChange={e => update(i, 'altitudeCm', e.target.value)}
@@ -226,7 +228,7 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
             />
             <span className="niveau-unit">cm</span>
             {niveaux.length > 1 && (
-              <button className="btn-icon danger" onClick={() => remove(i)}>✕</button>
+              <button className="btn-icon danger" onClick={() => remove(i)} aria-label={`Supprimer le niveau ${i + 1}`} title={`Supprimer le niveau ${i + 1}`}><span aria-hidden="true">✕</span></button>
             )}
           </div>
         ))}
@@ -286,12 +288,13 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
           <div key={i} className="cuve-card">
             <div className="cuve-header">
               <input
+                aria-label={`Nom de la cuve ${i + 1}`}
                 value={c.nom}
                 onChange={e => update(i, 'nom', e.target.value)}
                 className="cuve-name"
                 placeholder="Nom de la cuve"
               />
-              <button className="btn-icon danger" onClick={() => remove(i)}>✕</button>
+              <button className="btn-icon danger" onClick={() => remove(i)} aria-label={`Supprimer la cuve ${i + 1}`} title={`Supprimer la cuve ${i + 1}`}><span aria-hidden="true">✕</span></button>
             </div>
             <div className="field-row">
               <label>Capacité (L)
@@ -388,41 +391,41 @@ function StepRecap({ wdata, onFinish, onBack, onGoTo }) {
     <div className="wizard-body">
       <h2><Check size={20}/> Tout est prêt !</h2>
       <div className="recap-grid">
-        <div className="recap-card" onClick={() => onGoTo(1)}>
+        <button type="button" className="recap-card" onClick={() => onGoTo(1)}>
           <Ruler size={16}/>
-          <div>
+          <span className="recap-texte">
             <strong>{terrain?.nom || '—'}</strong>
             <span>{terrain?.longueur}m × {terrain?.largeur}m · Nord {terrain?.nord}°</span>
-          </div>
-        </div>
-        <div className="recap-card" onClick={() => onGoTo(2)}>
+          </span>
+        </button>
+        <button type="button" className="recap-card" onClick={() => onGoTo(2)}>
           <Globe size={16}/>
-          <div>
+          <span className="recap-texte">
             <strong>GPS</strong>
             <span>{formaterGps(gps)}</span>
-          </div>
-        </div>
-        <div className="recap-card" onClick={() => onGoTo(3)}>
+          </span>
+        </button>
+        <button type="button" className="recap-card" onClick={() => onGoTo(3)}>
           <Layers size={16}/>
-          <div>
+          <span className="recap-texte">
             <strong>{niveaux?.length} niveau{niveaux?.length > 1 ? 'x' : ''}</strong>
             <span>{niveaux?.map(n => `${n.nom} (${n.altitudeCm}cm)`).join(' · ')}</span>
-          </div>
-        </div>
-        <div className="recap-card" onClick={() => onGoTo(4)}>
+          </span>
+        </button>
+        <button type="button" className="recap-card" onClick={() => onGoTo(4)}>
           <Droplets size={16}/>
-          <div>
+          <span className="recap-texte">
             <strong>{cuves?.length} cuve{cuves?.length > 1 ? 's' : ''} IBC</strong>
             <span>{cuves?.reduce((s, c) => s + (parseFloat(c.capaciteL) || 0), 0)}L total</span>
-          </div>
-        </div>
-        <div className="recap-card" onClick={() => onGoTo(5)}>
+          </span>
+        </button>
+        <button type="button" className="recap-card" onClick={() => onGoTo(5)}>
           <Bird size={16}/>
-          <div>
+          <span className="recap-texte">
             <strong>{poulailler ? 'Poulailler prévu' : 'Pas de poulailler'}</strong>
             {poulailler && <span>Capacité {poulailler.capaciteMax} poules · {poulailler.surfaceInterieurM2}m² int.</span>}
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
       <p className="wizard-hint" style={{ marginTop: '1rem' }}>
         Clique sur une carte pour la modifier. Tout sera modifiable depuis Administration.

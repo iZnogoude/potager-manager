@@ -28,7 +28,7 @@
   width: 100%;
 }
 .admin-nav-btn:hover  { background: var(--bg-3); color: var(--text-0) }
-.admin-nav-btn.active { background: var(--green-2); color: var(--green-0) }
+.admin-nav-btn.active { background: var(--green-2); color: #fff }
 
 .admin-content {
   flex: 1; overflow-y: auto; padding: var(--s6);
@@ -105,5 +105,5 @@
   padding: var(--s3); border: 1px solid var(--warn); border-radius: var(--r2);
 }
 .sauvegarde-confirmation .warn-text { display: flex; gap: var(--s2); align-items: flex-start; font-size: 13px }
-.btn-primary.danger { background: var(--danger); border-color: var(--danger) }
+.btn-primary.danger { background: var(--danger-bg); border-color: var(--danger-bg) }
 .btn-primary.danger:hover:not(:disabled) { background: #dc2626; color: #fff }
