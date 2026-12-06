@@ -28,8 +28,24 @@ npm run dev
    le même travail.
 2. Créez une branche depuis `main` : `feat/export-json`, `fix/pression-cuve`…
 3. Une pull request = un seul sujet. Remplissez le modèle proposé.
-4. La CI doit passer : `npm ci` puis `npm run build`. Des tests et un lint s'y
-   ajouteront (voir le cahier des charges, section 5).
+4. La CI doit passer : `npm ci`, `npm run lint`, `npm test` puis `npm run build`. Une
+   pull request dont l'un de ces contrôles échoue ne doit pas être fusionnée.
+
+## Tests et lint
+
+```bash
+npm test            # lance les tests une fois (Vitest)
+npm run test:watch  # relance les tests à chaque modification
+npm run lint        # ESLint (React, hooks)
+```
+
+- Les tests vivent à côté du code (`*.test.js`). Une base IndexedDB simulée
+  (`fake-indexeddb`, chargée par `src/test/setup.js`) est disponible : le code qui
+  utilise Dexie se teste sans navigateur. Videz les tables au début de chaque test.
+- Le lint garde 42 avertissements hérités du code antérieur (imports et variables
+  inutilisés, apostrophes dans le JSX, trois règles des hooks dans `GardenCanvas.jsx`).
+  `npm run lint` échoue s'ils deviennent plus nombreux : **ne l'augmentez pas**, et
+  baissez le plafond (`--max-warnings` dans `package.json`) quand vous en corrigez.
 
 ## Règles du projet
 
