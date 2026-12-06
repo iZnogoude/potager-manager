@@ -218,11 +218,11 @@ function StepNiveaux({ data, onChange, onNext, onBack }) {
 // ─── Étape 4 : Cuves IBC ─────────────────────────────────────────────────────
 function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
   const [cuves, setCuves] = useState(data.length > 0 ? data : [
-    { nom: 'IBC #1', capaciteL: 1000, niveauIdx: 0, hauteurSupportCm: 0 }
+    { nom: 'IBC #1', capaciteL: 1000, niveauIdx: 0, hauteurSupportCm: 0, hauteurCuveCm: '' }
   ])
 
   function addCuve() {
-    setCuves(prev => [...prev, { nom: `IBC #${prev.length + 1}`, capaciteL: 1000, niveauIdx: 0, hauteurSupportCm: 0 }])
+    setCuves(prev => [...prev, { nom: `IBC #${prev.length + 1}`, capaciteL: 1000, niveauIdx: 0, hauteurSupportCm: 0, hauteurCuveCm: '' }])
   }
 
   function update(i, field, val) {
@@ -233,19 +233,13 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
     setCuves(prev => prev.filter((_, idx) => idx !== i))
   }
 
-  // Calcul pression approximative
-  function pression(cuve) {
-    const niv = niveaux[cuve.niveauIdx] || { altitudeCm: 0 }
-    const hauteurTotale = (parseFloat(niv.altitudeCm) || 0) + (parseFloat(cuve.hauteurSupportCm) || 0)
-    return (hauteurTotale / 100 * 0.0981).toFixed(3) // bar
-  }
-
   function save() {
     onChange(cuves.map(c => ({
       ...c,
       capaciteL: parseFloat(c.capaciteL) || 1000,
       niveauIdx: parseInt(c.niveauIdx) || 0,
       hauteurSupportCm: parseFloat(c.hauteurSupportCm) || 0,
+      hauteurCuveCm: c.hauteurCuveCm === '' || c.hauteurCuveCm === null ? null : parseFloat(c.hauteurCuveCm),
     })))
     onNext()
   }
@@ -253,7 +247,7 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
   return (
     <div className="wizard-body">
       <h2><Droplets size={20}/> Cuves IBC</h2>
-      <p className="wizard-hint">Ajoute tes cuves de stockage d'eau. La pression est calculée depuis l'altitude du niveau + hauteur du support.</p>
+      <p className="wizard-hint">Ajoute tes cuves de stockage d'eau. La pression disponible se calcule ensuite, par planche raccordée, depuis le dénivelé entre la cuve et la planche.</p>
       <div className="wizard-fields">
         {cuves.map((c, i) => (
           <div key={i} className="cuve-card">
@@ -264,9 +258,6 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
                 className="cuve-name"
                 placeholder="Nom de la cuve"
               />
-              <span className={`pression-badge ${parseFloat(pression(c)) >= 0.05 ? 'ok' : 'warn'}`}>
-                {pression(c)} bar
-              </span>
               <button className="btn-icon danger" onClick={() => remove(i)}>✕</button>
             </div>
             <div className="field-row">
@@ -281,13 +272,16 @@ function StepCuves({ data, niveaux, onChange, onNext, onBack }) {
               <label>Hauteur support (cm)
                 <input type="number" min="0" value={c.hauteurSupportCm} onChange={e => update(i, 'hauteurSupportCm', e.target.value)} />
               </label>
+              <label>Hauteur cuve (cm)
+                <input type="number" min="0" placeholder="fiche du fabricant" value={c.hauteurCuveCm} onChange={e => update(i, 'hauteurCuveCm', e.target.value)} />
+              </label>
             </div>
           </div>
         ))}
         <button className="btn-secondary small" onClick={addCuve}>+ Ajouter une cuve</button>
       </div>
       <div className="wizard-pression-info">
-        ⚡ Pression minimale recommandée pour irrigation gravitaire : <strong>0.057 bar</strong> (~57 cm d'eau)
+        ⚡ 1 mètre de dénivelé entre la cuve et la planche = <strong>0,0981 bar</strong>. La hauteur de la cuve permet de calculer la pression cuve pleine ; tu peux la renseigner plus tard.
       </div>
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>

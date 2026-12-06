@@ -93,6 +93,7 @@
 }
 .conn-dot.connecte { background: #3b82f6 }
 .conn-dot.autonome { background: #22c55e }
+.conn-dot.cuve      { background: #06b6d4 }
 .conn-dot.partiel  { background: #eab308 }
 .conn-dot.nonconn  { background: #ef4444 }
 
@@ -142,3 +143,12 @@
   font-size: 10px; color: var(--text-3);
   font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
 }
+
+/* Raccordement planche ← cuves */
+.editor-raccord { display: flex; flex-direction: column; gap: var(--s2) }
+.editor-sublabel { font-size: 11px; color: var(--text-2) }
+.raccord-cuve { display: flex; flex-direction: column; gap: 2px }
+.raccord-check { display: flex !important; flex-direction: row !important; align-items: center; gap: var(--s2) }
+.raccord-check input { width: auto; margin: 0 }
+.raccord-pression { font-size: 11px; color: var(--text-2); line-height: 1.4; padding-left: 22px }
+.pression-display small { font-weight: 400; color: var(--text-2) }

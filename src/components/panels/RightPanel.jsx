@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
+import { definirCuvesDePlanche, supprimerConnexionsDe } from '../../db/connexions'
+import { calculerPressionPlanche, decrirePression } from '../../hydraulique'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus
@@ -22,17 +24,28 @@ function Section({ title, icon: Icon, children, defaultOpen = true }) {
 }
 
 // ─── Éditeur Planche ─────────────────────────────────────────────────────────
-function PlancheEditor({ obj, onSave, onDelete }) {
+function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
   const [nom, setNom]       = useState(obj.nom || '')
+  const [niv, setNiv]       = useState(obj.niveauId || '')
+  const [cuveIds, setCuveIds] = useState(
+    () => connexions.filter(c => c.cibleType === 'planche' && c.cibleId === obj.id && c.sourceType === 'cuve').map(c => c.sourceId)
+  )
   const [larg, setLarg]     = useState(obj.largeurCm || 120)
   const [long, setLong]     = useState(obj.longueurCm || 300)
   const [conn, setConn]     = useState(obj.connexion || 'nonconn')
   const [tab, setTab]       = useState('dimensions')
 
   async function save() {
+    // Une planche raccordée à une cuve n'est plus « non connectée » ; sans cuve, l'état
+    // « raccordée à une cuve » retombe sur « non connecté »
+    let connexion = conn
+    if (cuveIds.length > 0 && conn === 'nonconn') connexion = 'cuve'
+    if (cuveIds.length === 0 && conn === 'cuve') connexion = 'nonconn'
     await db.planches.update(obj.id, {
-      nom, largeurCm: parseFloat(larg), longueurCm: parseFloat(long), connexion: conn
+      nom, largeurCm: parseFloat(larg), longueurCm: parseFloat(long), connexion,
+      niveauId: niv ? parseInt(niv) : null
     })
+    await definirCuvesDePlanche(obj.id, cuveIds)
     onSave()
   }
 
@@ -54,6 +67,12 @@ function PlancheEditor({ obj, onSave, onDelete }) {
         <div className="editor-fields">
           <label>Largeur (cm)<input type="number" value={larg} onChange={e => setLarg(e.target.value)}/></label>
           <label>Longueur (cm)<input type="number" value={long} onChange={e => setLong(e.target.value)}/></label>
+          <label>Niveau
+            <select value={niv} onChange={e => setNiv(e.target.value)}>
+              <option value="">— Non assigné</option>
+              {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
+            </select>
+          </label>
         </div>
       )}
       {tab === 'cultures' && (
@@ -65,12 +84,31 @@ function PlancheEditor({ obj, onSave, onDelete }) {
         <div className="editor-fields">
           <label>Connexion eau
             <select value={conn} onChange={e => setConn(e.target.value)}>
+              <option value="cuve">💧 Raccordée à une cuve</option>
               <option value="connecte">🔵 Connecté réseau</option>
               <option value="autonome">🟢 Autonome (pluie/manuel)</option>
               <option value="partiel">🟡 Connexion partielle</option>
               <option value="nonconn">🔴 Non connecté</option>
             </select>
           </label>
+          <div className="editor-raccord">
+            <span className="editor-sublabel">Cuves qui arrosent cette planche</span>
+            {cuves.length === 0 && <p className="editor-hint">Aucune cuve.</p>}
+            {cuves.map(c => {
+              const coche = cuveIds.includes(c.id)
+              const r = calculerPressionPlanche({ cuve: c, planche: { ...obj, niveauId: niv ? parseInt(niv) : null }, niveaux })
+              return (
+                <div key={c.id} className="raccord-cuve">
+                  <label className="raccord-check">
+                    <input type="checkbox" checked={coche}
+                      onChange={e => setCuveIds(prev => e.target.checked ? [...prev, c.id] : prev.filter(id => id !== c.id))} />
+                    {c.nom || 'Cuve'}
+                  </label>
+                  {coche && <small className="raccord-pression">{decrirePression(r)}</small>}
+                </div>
+              )
+            })}
+          </div>
         </div>
       )}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
@@ -114,15 +152,17 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
   const [nom, setNom]     = useState(obj.nom || '')
   const [cap, setCap]     = useState(obj.capaciteL || 1000)
   const [supp, setSupp]   = useState(obj.hauteurSupportCm || 0)
+  const [haut, setHaut]   = useState(obj.hauteurCuveCm ?? '')
   const [niv, setNiv]     = useState(obj.niveauId || '')
 
-  const altNiv = niveaux.find(n => n.id === parseInt(niv))?.altitudeCm || 0
-  const pressionBar = ((parseFloat(altNiv) + parseFloat(supp)) / 100 * 0.0981).toFixed(3)
+  const altNiv = niveaux.find(n => n.id === parseInt(niv))?.altitudeCm
+  const fondCm = altNiv === undefined ? null : altNiv + (parseFloat(supp) || 0)
 
   async function save() {
     await db.cuves.update(obj.id, {
       nom, capaciteL: parseFloat(cap),
-      hauteurSupportCm: parseFloat(supp), niveauId: niv ? parseInt(niv) : null
+      hauteurSupportCm: parseFloat(supp), niveauId: niv ? parseInt(niv) : null,
+      hauteurCuveCm: haut === '' ? null : parseFloat(haut)
     })
     onSave()
   }
@@ -143,9 +183,10 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
           </select>
         </label>
         <label>Hauteur support (cm)<input type="number" value={supp} onChange={e => setSupp(e.target.value)}/></label>
-        <div className={`pression-display ${parseFloat(pressionBar) >= 0.057 ? 'ok' : 'warn'}`}>
-          Pression : {pressionBar} bar
-          {parseFloat(pressionBar) < 0.057 && <span> ⚠ Insuffisante pour goutte-à-goutte</span>}
+        <label>Hauteur de la cuve (cm)<input type="number" min="0" value={haut} placeholder="à renseigner" onChange={e => setHaut(e.target.value)}/></label>
+        <div className="pression-display">
+          {fondCm === null ? 'Niveau non assigné' : `Fond de la cuve : ${fondCm} cm d'altitude`}
+          <br/><small>La pression se calcule par planche raccordée (onglet irrigation de la planche).</small>
         </div>
       </div>
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
@@ -257,15 +298,12 @@ function EauSection({ cuves }) {
         <span>Stockage total</span>
         <strong>{totalL.toLocaleString()} L</strong>
       </div>
-      {cuves.map(c => {
-        const p = ((c.altitudeCm || 0) + (c.hauteurSupportCm || 0)) / 100 * 0.0981
-        return (
-          <div key={c.id} className={`cuve-mini ${p >= 0.057 ? 'ok' : 'warn'}`}>
-            <span>{c.nom || 'IBC'}</span>
-            <span>{c.capaciteL}L · {p.toFixed(3)} bar</span>
-          </div>
-        )
-      })}
+      {cuves.map(c => (
+        <div key={c.id} className="cuve-mini ok">
+          <span>{c.nom || 'IBC'}</span>
+          <span>{c.capaciteL} L</span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -273,13 +311,14 @@ function EauSection({ cuves }) {
 // ─── Panneau principal ───────────────────────────────────────────────────────
 export default function RightPanel() {
   const {
-    terrain, niveaux, planches, arbres, cuves, poulailler,
+    terrain, niveaux, planches, arbres, cuves, poulailler, connexions,
     selectedObj, selectObject, reloadTerrain
   } = useApp()
 
   async function deleteSelected() {
     if (!selectedObj) return
     const { type, id } = selectedObj
+    if (type === 'planche' || type === 'cuve') await supprimerConnexionsDe(type, id)
     if (type === 'planche')    await db.planches.delete(id)
     else if (type === 'arbre') await db.arbres.delete(id)
     else if (type === 'cuve')  await db.cuves.delete(id)
@@ -300,7 +339,7 @@ export default function RightPanel() {
       {/* Éditeur contextuel si objet sélectionné */}
       {(selPlanche || selNiveau || selCuve || selArbre || selPoulailler) && (
         <div className="panel-selected-editor">
-          {selPlanche    && <PlancheEditor    obj={selPlanche}    onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selPlanche    && <PlancheEditor    key={selPlanche.id} obj={selPlanche} niveaux={niveaux} cuves={cuves} connexions={connexions} onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selNiveau     && <NiveauEditor     obj={selNiveau}     onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selCuve       && <CuveEditor       obj={selCuve} niveaux={niveaux} onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selArbre      && <ArbreEditor      obj={selArbre}      onSave={reloadTerrain} onDelete={deleteSelected} />}
