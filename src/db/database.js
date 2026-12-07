@@ -67,6 +67,11 @@ export const SCHEMAS = [
     version: 7,
     stores: { secteurs: '++id, type' },
   },
+  {
+    // Grainothèque (F2.7, #35) : nouvelle table, aucune donnée à transformer.
+    version: 8,
+    stores: { semences: '++id, planteId, annee' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

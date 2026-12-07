@@ -8,6 +8,7 @@ import AdminPage from './components/admin/AdminPage'
 import ArrosagePage from './components/arrosage/ArrosagePage'
 import CalendrierPage from './components/calendrier/CalendrierPage'
 import RecoltesPage from './components/recoltes/RecoltesPage'
+import SemencesPage from './components/semences/SemencesPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -43,6 +44,11 @@ function AppInner() {
         {page === 'recoltes' && (
           <div className="page-scroll">
             <RecoltesPage />
+          </div>
+        )}
+        {page === 'semences' && (
+          <div className="page-scroll">
+            <SemencesPage />
           </div>
         )}
         {page === 'arrosage' && (

@@ -31,3 +31,9 @@
 .a-faire label { display: flex; flex-direction: row; align-items: center; gap: var(--s2); align-self: flex-start; }
 .a-faire select { width: auto; }
 .a-faire ul { margin: 0; padding-left: 1.2em; }
+
+/* ── Grainothèque (F2.7) ── */
+.form-semence { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: flex-end; margin-bottom: var(--s3); }
+.form-semence label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.semence-derniere { color: var(--warn); }
+.semence-depassee { color: var(--danger); font-weight: 600; }

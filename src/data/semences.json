@@ -1,0 +1,11 @@
+{
+  "source": "csu-semences",
+  "annees": {
+    "aubergine": 4, "betterave": 4, "blette": 4, "brocoli": 3, "carotte": 3, "celeri": 3,
+    "chou": 4, "chou-de-bruxelles": 4, "chou-fleur": 4, "chou-frise": 4, "chou-rave": 3,
+    "concombre": 5, "courge-hiver": 4, "courgette": 4, "epinard": 3, "haricot-vert": 3,
+    "laitue": 1, "mais-doux": 2, "melon": 5, "navet": 4, "oignon": 1, "oignon-blanc": 1,
+    "panais": 1, "pasteque": 4, "persil": 1, "poireau": 2, "pois": 3, "poivron": 2,
+    "radis": 4, "tomate": 4
+  }
+}
