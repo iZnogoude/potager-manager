@@ -99,6 +99,17 @@
       "droits": "© Royal Horticultural Society. Seul le classement des légumes en groupes est repris, avec citation."
     },
     {
+      "id": "rhs-no-dig",
+      "court": "RHS, No-dig gardening",
+      "titre": "No-dig gardening",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/no-dig-gardening",
+      "consulteLe": "2026-12-06",
+      "niveau": "reconnu",
+      "utiliseePour": "Apport annuel d'environ 5 cm de compost en fin d'hiver (février - début mars, repère britannique).",
+      "droits": "© Royal Horticultural Society. Seuls des faits chiffrés sont repris, avec citation."
+    },
+    {
       "id": "hooks-2010",
       "court": "Hooks et al. 2010",
       "titre": "Using marigold (Tagetes spp.) as a cover crop to protect crops from plant-parasitic nematodes",

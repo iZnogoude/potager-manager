@@ -7,7 +7,7 @@ import { BORNES, lireNombre } from './saisie.js'
 
 export const TYPES = {
   semis: 'Semé', plantation: 'Planté', recolte: 'Récolté', arrosage: 'Arrosé',
-  paillage: 'Paillé', traitement: 'Traité', observation: 'Observation',
+  paillage: 'Paillé', compost: 'Composté', traitement: 'Traité', observation: 'Observation',
 }
 export const UNITES = { kg: 'kg', piece: 'pièce(s)' }
 const AVEC_PLANTE = ['semis', 'plantation', 'recolte']
