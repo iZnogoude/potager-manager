@@ -91,6 +91,8 @@ export function AppProvider({ children }) {
     }
     await setSetting('wizardDone', true)
     await reloadTerrain()
+    // L'assistant de départ est la première étape du parcours de création (F1.12)
+    setPage('creation')
     setWizardDone(true)
   }
 

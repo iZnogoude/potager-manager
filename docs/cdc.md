@@ -486,6 +486,25 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   courges, concombre : chute des fleurs sans chiffre (OSU) ; les autres plantes restent
   une lacune. Point d'accroche des alertes canicule (F2.3) : `conseilsChaleur({ tmaxC,
   plantes })` dans `src/chaleur.js`.
+- 07/12/2026 : assistant de création d'un potager (F1.12, #24), page « Créer mon potager »,
+  sans changement de schéma : tout se recalcule depuis les données du jardin. Sept étapes
+  (terrain et eau, observer, zones, sol, planches, plantes, liste de courses), chacune
+  avec son état lu dans les données et un renvoi vers l'outil qui la fait ; un jardinier
+  installé ne refait rien. L'assistant de démarrage en est la première étape et mène à la
+  page. **Nombre de plants** : l'espacement de CSU #720 est équidistant, d'où une grille
+  carrée ⌊longueur / e⌋ × ⌊largeur / e⌋ sur la planche entière (plante seule), ou
+  ⌊surface / e²⌋ pour une surface saisie ; fourchette tirée de l'espacement min et max ;
+  sans espacement, « non renseigné ». **Liste de courses** : compost de création,
+  mélange de bac et paillis repris de F1.8 (apport annuel exclu) ; carton = surface des
+  planches sans travail du sol et bois = périmètre × profondeur des bacs, **géométrie
+  seule** (aucune source lue pour un recouvrement, une épaisseur ou une essence) ; butte,
+  lasagne et planches sans type listées sans quantité. **Matériel d'arrosage** : par
+  dérogation à « les repères ne servent jamais au verdict », le matériel **à acheter**
+  est classé d'après la plage du modèle repère de chaque type (fonctionne cuve presque
+  vide, seulement cuve assez pleine, insuffisant, au-dessus du maximum, sans plage),
+  pression d'une planche = cuve vide la plus faible et cuve pleine la plus forte de ses
+  cuves ; chaque ligne renvoie à la fiche du modèle acheté, et le contrôle du matériel du
+  jardinier reste celui de F1.11.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
