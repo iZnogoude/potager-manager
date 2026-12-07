@@ -202,6 +202,30 @@ describe('page Récoltes', () => {
 })
 
 describe('page Arrosage', () => {
+  it('besoin en eau, autonomie et toiture (F1.5)', async () => {
+    await terrainPret()
+    const planche = await db.planches.toCollection().first()
+    const cuve = await db.cuves.toCollection().first()
+    await db.connexions.add({ sourceId: cuve.id, sourceType: 'cuve', cibleId: planche.id, cibleType: 'planche' })
+    const planteId = await db.plantes.add({ nom: 'Tomate essai', origine: 'jardinier', kc: { ini: 0.6, mid: 1.15, end: 0.8, source: 'jardinier' } })
+    await db.cultures.add({ plancheId: planche.id, planteId, saison: new Date().getFullYear(), surfaceM2: null })
+    const { container, u } = await ouvrir('Arrosage')
+    await u.type(await screen.findByLabelText(/^ET0/), '5')
+    await u.click(screen.getByRole('button', { name: "Enregistrer l'ET0" }))
+    await u.selectOptions(await screen.findByLabelText('Stade : Tomate essai, Planche 1'), 'pleine')
+    // 1,15 × 5 mm × 3,6 m² = 20,7 L ; 1000 L / 20,7 = 48 jours
+    expect(await screen.findByText(/20,7 L par jour/)).toBeTruthy()
+    expect(screen.getByText('48 jours')).toBeTruthy()
+
+    await u.type(screen.getByLabelText('Pluie (mm)'), '12')
+    await u.click(screen.getByRole('button', { name: 'Enregistrer la pluie' }))
+    await u.type(screen.getByLabelText('Toiture vers Cuve 1 (m² au sol)'), '30')
+    await u.click(screen.getByRole('button', { name: 'Enregistrer la toiture de Cuve 1' }))
+    expect(await screen.findByText('360 L')).toBeTruthy()
+    expect(screen.getByText(/coefficient de ruissellement/)).toBeTruthy()
+    expect((await db.cuves.get(cuve.id)).surfaceToitureM2).toBe(30)
+    await ok(container)
+  })
   it('vide', async () => {
     await terrainPret()
     const { container } = await ouvrir('Arrosage')

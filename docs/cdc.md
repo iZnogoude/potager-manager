@@ -438,6 +438,14 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   L'application avertit sous le minimum et au-dessus du maximum saisis. Les repères
   Bosta, FITT et FAO a1336e du 06/12/2026 ne sont pas repris (fiches non relues).
 
+- 07/12/2026 : besoin en eau et autonomie (F1.5, schéma 11, #21). Le jardinier choisit le
+  stade de chaque culture (les durées de stade de FAO-56 dépendent du climat : elles ne
+  sont pas reprises) ; en croissance et en fin de culture, le Kc donne un intervalle.
+  Une culture sans surface prend toute la planche seulement si elle y est seule. Les
+  cuves et planches reliées entre elles forment un réseau ; l'autonomie part de cuves
+  pleines, sans pluie. La surface de toiture se saisit par cuve ; le remplissage est un
+  maximum, pertes non déduites.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?

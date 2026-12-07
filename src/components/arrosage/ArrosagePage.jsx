@@ -5,6 +5,7 @@ import { calculerPressionPlanche, controlerMateriel, decrirePression, BAR_PAR_ME
 import { TYPES_MATERIEL, typeMateriel, formaterPlage } from '../../catalogue/materiel'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
 import SOURCES from '../../data/sources.json'
+import BesoinEau from './BesoinEau'
 import { Droplets, Plus, Zap, AlertTriangle, Check, Trash2, Save } from 'lucide-react'
 
 const nomType = cle => typeMateriel(cle)?.nom ?? cle ?? 'Autre'
@@ -282,6 +283,8 @@ export default function ArrosagePage() {
       </div>
 
       <ControlePlanches planches={planches} materiel={materiel} raccordements={raccordements} />
+
+      <BesoinEau />
 
       {/* Liste matériel */}
       <div className="materiel-section">
