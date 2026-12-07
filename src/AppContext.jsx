@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
 import { db, getSetting, setSetting, seedDefaultData } from './db/database'
 import { synchroniserCatalogue } from './catalogue/catalogue'
+import { synchroniserAssociations } from './catalogue/associations'
 import { completerNiveaux, positionnerNiveaux } from './plan/vue'
 
 const AppContext = createContext(null)
@@ -34,6 +35,7 @@ export function AppProvider({ children }) {
     async function init() {
       await seedDefaultData()
       await synchroniserCatalogue(db)
+      await synchroniserAssociations(db)
       const done = await getSetting('wizardDone')
       setWizardDone(!!done)
       if (done) await reloadTerrain()
@@ -92,6 +94,7 @@ export function AppProvider({ children }) {
   // l'assistant) et recadrer le plan sur le terrain importé
   async function rechargerDonnees() {
     await synchroniserCatalogue(db) // un fichier importé peut ne pas contenir tout le catalogue
+    await synchroniserAssociations(db)
     const done = await getSetting('wizardDone')
     setSelectedObj(null)
     setTransform(null)

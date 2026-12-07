@@ -20,10 +20,10 @@ const fiche = (extra = {}) => ({
 })
 
 describe('catalogue livré (src/data/plantes.json)', () => {
-  it('contient les 33 légumes de départ, tous valides', () => {
+  it('contient les 33 légumes de départ et 8 plantes compagnes, toutes valides', () => {
     const { plantes, refusees } = chargerCatalogue()
     expect(refusees).toEqual([])
-    expect(plantes).toHaveLength(33)
+    expect(plantes).toHaveLength(41)
   })
 
   it('a des identifiants uniques, en minuscules sans espace', () => {

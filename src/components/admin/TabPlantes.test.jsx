@@ -23,10 +23,10 @@ async function ouvrirFiche(u, nom) {
 }
 
 describe('liste du catalogue', () => {
-  it('liste les 33 plantes et filtre par nom', async () => {
+  it('liste les 41 plantes et filtre par nom', async () => {
     const u = userEvent.setup()
     const { container } = render(<TabPlantes />)
-    expect(await screen.findAllByRole('button', { name: /^Voir la fiche/ })).toHaveLength(33)
+    expect(await screen.findAllByRole('button', { name: /^Voir la fiche/ })).toHaveLength(41)
     await u.type(screen.getByLabelText('Chercher une plante'), 'chou')
     expect(screen.getAllByRole('button', { name: /^Voir la fiche/ }).map(b => b.textContent))
       .toEqual(['Chou de Bruxelles', 'Chou frisé (kale)', 'Chou pommé', 'Chou-fleur', 'Chou-rave'])

@@ -82,6 +82,11 @@ npm run lint        # ESLint (React, hooks)
   unités sont converties (cm, °C) ; les semaines de semis et de plantation se comptent
   par rapport à la dernière gelée (négatif = avant). Pour une nouvelle source : ajouter
   son entrée (titre, nom court, auteur, URL, date de lecture, niveau, droits).
+  Les associations vivent dans `src/data/associations.json` : deux groupes de plantes
+  (par leur `cle`), une relation, un mécanisme si la source en donne un, un niveau de
+  preuve, l'affirmation, ce que la source montre vraiment (`constat`) et la source. Une
+  association incomplète est refusée au chargement. Une tradition n'est jamais écrite
+  comme un fait : l'écran ajoute « Selon la tradition (non démontré) ».
 - **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.

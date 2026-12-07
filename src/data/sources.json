@@ -1,9 +1,21 @@
 {
   "niveaux": {
-    "prouve":    { "libelle": "Prouvé",    "sens": "Études contrôlées ou revue scientifique." },
-    "reconnu":   { "libelle": "Reconnu",   "sens": "Recommandation d'un organisme de référence (RHS, FAO, SNHF, extension universitaire)." },
-    "tradition": { "libelle": "Tradition", "sens": "Savoir de jardinier répandu, sans étude qui le confirme." },
-    "mythe":     { "libelle": "Mythe",     "sens": "Contredit par les études ou les organismes de référence." }
+    "prouve": {
+      "libelle": "Prouvé",
+      "sens": "Études contrôlées ou revue scientifique."
+    },
+    "reconnu": {
+      "libelle": "Reconnu",
+      "sens": "Recommandation d'un organisme de référence (RHS, FAO, SNHF, extension universitaire)."
+    },
+    "tradition": {
+      "libelle": "Tradition",
+      "sens": "Savoir de jardinier répandu, sans étude qui le confirme."
+    },
+    "mythe": {
+      "libelle": "Mythe",
+      "sens": "Contredit par les études ou les organismes de référence."
+    }
   },
   "sources": [
     {
@@ -85,6 +97,137 @@
       "niveau": "reconnu",
       "utiliseePour": "Groupes de rotation (choux, légumineuses, alliacées, solanacées, racines, hors rotation).",
       "droits": "© Royal Horticultural Society. Seul le classement des légumes en groupes est repris, avec citation."
+    },
+    {
+      "id": "hooks-2010",
+      "court": "Hooks et al. 2010",
+      "titre": "Using marigold (Tagetes spp.) as a cover crop to protect crops from plant-parasitic nematodes",
+      "auteur": "C. Hooks, K. Wang, A. Ploeg, R. McSorley — Applied Soil Ecology 46(3) : 307-320",
+      "annee": "2010",
+      "url": "https://doi.org/10.1016/j.apsoil.2010.09.005",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Œillet d'Inde en culture préalable contre les nématodes (revue de 125 publications).",
+      "droits": "© de l'éditeur, tous droits réservés. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "finch-collier-2003",
+      "court": "Finch & Collier 2003",
+      "titre": "Article de The Biologist 50(3), 2003, cité par l'article Wikipedia « Companion planting »",
+      "auteur": "Finch & Collier — The Biologist",
+      "annee": "2003",
+      "url": "https://en.wikipedia.org/wiki/Companion_planting",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Trèfle autour des choux contre la mouche du chou (effet visuel). Article sans DOI, lu à travers sa citation.",
+      "droits": "Seul le résultat chiffré est repris et cité."
+    },
+    {
+      "id": "balmer-2013",
+      "court": "Balmer et al. 2013",
+      "titre": "Noncrop flowering plants restore top-down herbivore control in agricultural fields",
+      "auteur": "O. Balmer, L. Pfiffner, J. Schied, M. Willareth, A. Leimgruber, H. Luka, M. Traugott — Ecology and Evolution 3(8) : 2634-2646",
+      "annee": "2013",
+      "url": "https://doi.org/10.1002/ece3.658",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Bleuet parmi les choux (parasitoïde de la noctuelle du chou).",
+      "droits": "Article en accès libre (licence CC BY). Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "saldanha-2019",
+      "court": "Saldanha et al. 2019",
+      "titre": "Companion planting enhances pest suppression despite reducing parasitoid emergence",
+      "auteur": "A. Saldanha, L. Gontijo, R. Carvalho, C. Vasconcelos, A. Corrêa, R. Gandra — Basic and Applied Ecology 41 : 45-55",
+      "annee": "2019",
+      "url": "https://doi.org/10.1016/j.baae.2019.10.002",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Persil parmi les choux (pucerons, parasitoïdes).",
+      "droits": "© de l'éditeur, tous droits réservés. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "rim-2020",
+      "court": "Rim, Hattori & Arimura 2020",
+      "titre": "Mint companion plants enhance the attraction of the generalist predator Nesidiocoris tenuis according to its experiences of conspecific mint volatiles",
+      "auteur": "H. Rim, S. Hattori, G. Arimura — Scientific Reports 10",
+      "annee": "2020",
+      "url": "https://doi.org/10.1038/s41598-020-58907-6",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Basilic et menthe qui attirent un prédateur (punaise Nesidiocoris tenuis).",
+      "droits": "Article en accès libre (licence CC BY). Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "conboy-2019",
+      "court": "Conboy et al. 2019",
+      "titre": "Companion planting with French marigolds protects tomato plants from glasshouse whiteflies through the emission of airborne limonene",
+      "auteur": "N. Conboy et al. — PLOS ONE 14(3) : e0213071",
+      "annee": "2019",
+      "url": "https://doi.org/10.1371/journal.pone.0213071",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Œillet d'Inde contre l'aleurode de la tomate, en serre.",
+      "droits": "Article en accès libre (licence CC BY). Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "holden-2012",
+      "court": "Holden et al. 2012",
+      "titre": "Designing an effective trap cropping strategy: the effects of attraction, retention and plant spatial distribution",
+      "auteur": "M. Holden, S. Ellner, D. Lee, J. Nyrop, J. Sanderson — Journal of Applied Ecology 49(3) : 715-722",
+      "annee": "2012",
+      "url": "https://doi.org/10.1111/j.1365-2664.2012.02137.x",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Plantes pièges : efficaces en petit essai, rarement à grande échelle.",
+      "droits": "© de l'éditeur, tous droits réservés. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "mount-pleasant-2006",
+      "court": "Mt. Pleasant 2006",
+      "titre": "The Science behind the Three Sisters Mound System",
+      "auteur": "J. Mt. Pleasant — dans Histories of Maize, p. 529-537",
+      "annee": "2006",
+      "url": "https://doi.org/10.1016/b978-012369364-8/50290-4",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Trois sœurs (maïs, haricot, courge) : système historique documenté.",
+      "droits": "© de l'éditeur, tous droits réservés. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "vdl-protection",
+      "court": "Ville de Luxembourg 2010 (protection)",
+      "titre": "Les plantes comme protection contre les nuisibles et des maladies",
+      "auteur": "Ville de Luxembourg",
+      "annee": "2010",
+      "url": "https://www.vdl.lu/sites/default/files/media/document/Les%2Bplantes%2Bcomme%2Bprotection%2Bcontre%2Bles%2Bnuisibles%2Bet%2Bdes%2Bmaladies.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "tradition",
+      "utiliseePour": "Plantes qui éloigneraient la piéride du chou, la mouche de la carotte et la mouche de l'oignon (sans étude citée).",
+      "droits": "© Ville de Luxembourg. Seules les paires parasite → plante sont reprises et citées."
+    },
+    {
+      "id": "fredon-auvergne",
+      "court": "FREDON Auvergne",
+      "titre": "Fiche conseil au potager",
+      "auteur": "FREDON Auvergne, programme Phyt'Eauvergne (non datée)",
+      "url": "https://fredon.fr/aura/sites/default/files/Publications/fiche-conseil_auvergne_potager_web.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "tradition",
+      "utiliseePour": "Oignon et mouche de la carotte, carotte et poireau, fabacées et liliacées (présentés sans étude).",
+      "droits": "© FREDON. Seules de courtes affirmations sont reprises et citées."
+    },
+    {
+      "id": "franck-vdl",
+      "court": "Franck, via Ville de Luxembourg 2010",
+      "titre": "Fertilisation par rotation et polyculture (tableau « Polyculture – bons voisins, mauvais voisins »)",
+      "auteur": "Ville de Luxembourg, d'après G. Franck, Gesunder Garten durch Mischkultur (1980)",
+      "annee": "2010",
+      "url": "https://www.vdl.lu/sites/default/files/media/document/Fertilisation%2Bpar%2Brotation%2Bet%2Bpolyculture.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "tradition",
+      "utiliseePour": "Bons et mauvais voisins entre légumes du catalogue (signes + et — du tableau, relus case par case).",
+      "droits": "© Ville de Luxembourg. Seuls les signes + et — du tableau sont repris et cités."
     }
   ]
 }

@@ -2429,6 +2429,103 @@
         "note": "Kc ini : valeur du groupe. Kc mid 1,20 si palissée haut.",
         "source": "fao-56"
       }
+    },
+    {
+      "cle": "oeillet-d-inde",
+      "nom": "Œillet d'Inde",
+      "nomScientifique": {
+        "valeur": "Tagetes patula",
+        "source": "gbif",
+        "note": "GBIF le range en synonyme de Tagetes erecta ; les études sur les nématodes distinguent les deux (T. patula plus efficace) : le nom des études est gardé."
+      },
+      "famille": {
+        "valeur": "Astéracées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "trefle",
+      "nom": "Trèfle",
+      "nomScientifique": {
+        "valeur": "Trifolium (genre)",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Fabacées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "bleuet",
+      "nom": "Bleuet",
+      "nomScientifique": {
+        "valeur": "Centaurea cyanus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Astéracées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "capucine",
+      "nom": "Capucine",
+      "nomScientifique": {
+        "valeur": "Tropaeolum majus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Tropaéolacées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "bourrache",
+      "nom": "Bourrache",
+      "nomScientifique": {
+        "valeur": "Borago officinalis",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Boraginacées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "sauge",
+      "nom": "Sauge officinale",
+      "nomScientifique": {
+        "valeur": "Salvia officinalis",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Lamiacées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "romarin",
+      "nom": "Romarin",
+      "nomScientifique": {
+        "valeur": "Salvia rosmarinus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Lamiacées",
+        "source": "gbif"
+      }
+    },
+    {
+      "cle": "fraisier",
+      "nom": "Fraisier",
+      "nomScientifique": {
+        "valeur": "Fragaria × ananassa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Rosacées",
+        "source": "gbif"
+      }
     }
   ]
 }

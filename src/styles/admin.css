@@ -140,3 +140,20 @@
 .fieldset-plante legend { font-size: 13px; font-weight: 600; color: var(--text-1); padding: 0 var(--s1) }
 .fieldset-plante .field-row { align-items: flex-end }
 .fieldset-plante .btn-icon { margin-bottom: 4px }
+
+/* Associations de plantes (F1.4, #10) */
+.liste-associations { display: flex; flex-direction: column; gap: var(--s3) }
+.fiche-association { border-left: 2px solid var(--border); padding-left: var(--s3); display: flex; flex-direction: column; gap: var(--s1) }
+.fiche-association h4 { font-size: 13px; color: var(--text-0); margin: 0 }
+.fiche-association p { margin: 0 }
+.fiche-association a { color: var(--blue-0) }
+.fiche-association a svg { margin-left: 3px; vertical-align: -1px }
+.badges-association { display: flex; gap: var(--s2); flex-wrap: wrap }
+.relation-badge {
+  display: inline-block; padding: 1px 6px; border-radius: var(--r1);
+  background: var(--bg-3); border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.relation-favorable          { color: var(--ok) }
+.relation-defavorable        { color: var(--warn) }
+.relation-culture-prealable  { color: var(--blue-0) }

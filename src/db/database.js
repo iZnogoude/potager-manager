@@ -1,5 +1,6 @@
 import Dexie from 'dexie'
 import { migrerPlanteV2 } from '../catalogue/catalogue.js'
+import { upgradeV3 } from '../catalogue/associations.js'
 
 // ─── schéma ──────────────────────────────────────────────────────────────────
 // Une entrée par version, jamais réécrite : un changement de schéma ajoute une version
@@ -33,6 +34,16 @@ export const SCHEMAS = [
     version: 2,
     stores: { plantes: '++id, cle, nom, origine' },
     upgrade: tx => tx.table('plantes').toCollection().modify((p, ref) => { ref.value = migrerPlanteV2(p) }),
+  },
+  {
+    // Associations sourcées (F1.4, #10) : plantes par identifiant (`plantes1Ids`,
+    // `plantes2Ids`, et `planteIds` qui les réunit, indexé), `cle` de l'entrée livrée,
+    // `origine`, relation, mécanisme, niveau de preuve et source. Les 6 associations de
+    // départ restées intactes sont supprimées (le jeu sourcé les remplace) ; les autres
+    // sont gardées comme associations du jardinier.
+    version: 3,
+    stores: { associations: '++id, cle, *planteIds, origine' },
+    upgrade: upgradeV3,
   },
 ]
 
@@ -83,15 +94,8 @@ export async function seedDefaultData() {
   // Les plantes viennent du catalogue sourcé (src/data/plantes.json), chargé par
   // synchroniserCatalogue (src/catalogue/catalogue.js) à chaque démarrage.
 
-  // Associations
-  await db.associations.bulkAdd([
-    { plante1: 'Tomate', plante2: 'Basilic', type: 'bonne', raison: 'Le basilic repousse les pucerons et améliore le goût des tomates' },
-    { plante1: 'Tomate', plante2: 'Carotte Chantenay', type: 'bonne', raison: 'La carotte allège le sol autour des tomates' },
-    { plante1: 'Tomate', plante2: 'Fenouil', type: 'mauvaise', raison: 'Le fenouil inhibe la croissance des tomates' },
-    { plante1: 'Haricot vert', plante2: 'Carotte Chantenay', type: 'bonne', raison: 'Association classique, se complètent bien' },
-    { plante1: 'Haricot vert', plante2: 'Oignon', type: 'mauvaise', raison: "L'oignon inhibe la croissance des haricots" },
-    { plante1: 'Laitue', plante2: 'Carotte Chantenay', type: 'bonne', raison: 'La laitue utilise l\'espace entre les carottes' },
-  ])
+  // Les associations viennent du jeu sourcé (src/data/associations.json), chargé par
+  // synchroniserAssociations (src/catalogue/associations.js) à chaque démarrage.
 
   await setSetting('seeded', true)
 }
