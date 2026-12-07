@@ -20,7 +20,8 @@ dimensionnement d'un arrosage gravitaire.
   cuves IBC, poulailler.
 - **Plan interactif** : zoom à la molette, déplacement (clic molette ou Ctrl + glisser),
   sélection et déplacement des objets, filtres par type.
-- **Arrosage** : stock d'eau total, pression gravitaire par cuve, inventaire du matériel.
+- **Arrosage** : stock d'eau total, pression gravitaire par planche, matériel et avertissement
+  quand la pression est sous son minimum.
 - **Administration** : terrasses, cuves, poulailler, base de plantes, races de poules.
 
 Ce qui vient ensuite (cultures par planche, calendrier cultural, associations de

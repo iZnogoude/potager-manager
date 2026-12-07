@@ -125,6 +125,7 @@
 .niveau-reconnu    { color: var(--green-0) }
 .niveau-tradition  { color: var(--amber-0) }
 .niveau-mythe      { color: var(--danger) }
+.niveau-fabricant  { color: var(--blue-0) }
 .niveau-non-source { color: var(--text-2) }
 .niveaux-preuve { display: flex; flex-direction: column; gap: var(--s2) }
 .niveaux-preuve > div { display: flex; gap: var(--s3); align-items: baseline }

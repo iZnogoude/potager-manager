@@ -16,6 +16,10 @@
     "mythe": {
       "libelle": "Mythe",
       "sens": "Contredit par les études ou les organismes de référence."
+    },
+    "fabricant": {
+      "libelle": "Fabricant",
+      "sens": "Chiffre annoncé par le fabricant pour son propre modèle, sans vérification indépendante."
     }
   },
   "sources": [
@@ -297,6 +301,83 @@
       "niveau": "reconnu",
       "utiliseePour": "Fiches ravageurs, maladies et auxiliaires : reconnaissance, protection, plantes touchées.",
       "droits": "© SNHF, tous droits réservés. Seuls des faits sont repris, reformulés pour le projet et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "dig-gf100",
+      "court": "DIG, notice GF100",
+      "titre": "Gravity Feed Drip Irrigation Kit, Model GF100, installation instructions (26-035)",
+      "auteur": "DIG Corporation",
+      "url": "https://www.digcorp.com/wp-content/uploads/2020/08/26-035_GF100_121919.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un goutte-à-goutte gravitaire.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "dig-autoregulant",
+      "court": "DIG, goutteur autorégulant",
+      "titre": "Pressure Compensating Dripper on Stake",
+      "auteur": "DIG Corporation",
+      "url": "https://www.digcorp.com/homeowner-drip-irrigation-products/pressure-compensating-dripper-on-stake/",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Plage de compensation d'un goutteur autorégulant.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "blusoak",
+      "court": "BluSoak, notice",
+      "titre": "BluSoak Instructions Guide",
+      "auteur": "Sustainable Village (distributeur Blumat aux États-Unis)",
+      "url": "https://cdn.shopify.com/s/files/1/0637/4722/7834/files/BluSoakPrintInstruct.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un tuyau poreux prévu pour la gravité.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "claber-poreux",
+      "court": "Claber, tuyau poreux 90350",
+      "titre": "Tubo poroso 1/2” 15 m (cod. 90350)",
+      "auteur": "Claber S.p.A.",
+      "url": "https://www.claber.com/it/prodotti/scheda/90350/Tubo%20poroso%201/2%E2%80%9D%2015%20m",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un tuyau poreux courant.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "dig-micro-asperseur",
+      "court": "DIG, micro-asperseur",
+      "titre": "Flow Regulated Micro Sprinkler (507-1B)",
+      "auteur": "DIG Corporation",
+      "url": "https://www.digcorp.com/homeowner-drip-irrigation-products/flow-regulated-micro-sprinkler/",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un micro-asperseur.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "rain-amico",
+      "court": "Rain, Amico D",
+      "titre": "AMICO D",
+      "auteur": "Rain S.p.A.",
+      "url": "https://www.rain.it/en/amico-d/",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un programmateur à électrovanne.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "rain-simplicita-zero",
+      "court": "Rain, Simplicita Zero",
+      "titre": "SIMPLICITA ZERO",
+      "auteur": "Rain S.p.A.",
+      "url": "https://www.rain.it/en/simplicita-zero/",
+      "consulteLe": "2026-12-07",
+      "niveau": "fabricant",
+      "utiliseePour": "Pression d'un programmateur à vanne à bille.",
+      "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
     }
   ]
 }

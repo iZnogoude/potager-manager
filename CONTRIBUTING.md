@@ -93,6 +93,9 @@ npm run lint        # ESLint (React, hooks)
   celles que la source désigne, `page` lue chez la source, et un niveau de preuve par
   méthode. Un remède que la source dit non démontré est une `tradition`. Pas de pesticide
   minéral (cuivre, soufre). Un auxiliaire cite les ravageurs qu'il combat (`contre`).
+  Les types de matériel d'arrosage vivent dans `src/data/materiel.json` : une plage est
+  le chiffre d'un modèle précis, en bar, avec le texte `annonce` et sa `source` (niveau
+  « fabricant »). Un type sans chiffre publié le dit (`sansPlage`).
 - **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.

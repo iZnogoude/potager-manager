@@ -146,7 +146,7 @@ export const REGLES_FUSION = {
   cuves:            { type: 'ajout', refs: { niveauId: 'niveaux' } },
   poulailler:       { type: 'singleton' },
   secteurs:         { type: 'ajout' },
-  materielArrosage: { type: 'ajout' },
+  materielArrosage: { type: 'ajout', refs: { plancheIds: 'planches' } },
   plantes:          { type: 'catalogue', cle: p => (p.cle ? `cle:${p.cle}` : `nom:${p.nom}`) },
   races:            { type: 'catalogue', cle: r => r.nom },
   associations:     { type: 'catalogue', cle: cleAssociation, refs: { plantes1Ids: 'plantes', plantes2Ids: 'plantes', planteIds: 'plantes' } },

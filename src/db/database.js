@@ -8,6 +8,8 @@ import { upgradeV3 } from '../catalogue/associations.js'
 // sert à la base de l'application et à la migration des fichiers de sauvegarde anciens
 // (src/db/sauvegarde.js) : une migration ne s'écrit qu'une fois.
 // Toute nouvelle table doit aussi recevoir sa règle de fusion dans sauvegarde.js.
+const TYPES_V10 = { 'Goutte-à-goutte': 'goutte-a-goutte', 'Tuyau poreux': 'tuyau-poreux', Filtre: 'filtre' }
+
 export const SCHEMAS = [
   {
     version: 1,
@@ -77,6 +79,17 @@ export const SCHEMAS = [
     // démarrage depuis les fiches livrées (src/data/ravageurs.json).
     version: 9,
     stores: { ravageurs: '++id, cle, categorie, *planteIds' },
+  },
+  {
+    // Matériel d'arrosage (F1.11, #20) : `materielArrosage` gagne `plancheIds` (indexé),
+    // `pressionMinBar`, `pressionMaxBar` et `source` ; `type` devient la clé d'un type du
+    // catalogue (src/data/materiel.json). Un ancien libellé sans équivalent sûr
+    // (« Programmateur », « Aspersion »…) est gardé : le jardinier le précisera.
+    version: 10,
+    stores: { materielArrosage: '++id, type, actif, *plancheIds' },
+    upgrade: tx => tx.table('materielArrosage').toCollection().modify(m => {
+      if (Object.hasOwn(TYPES_V10, m.type)) m.type = TYPES_V10[m.type]
+    }),
   },
 ]
 
