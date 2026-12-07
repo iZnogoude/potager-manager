@@ -6,9 +6,10 @@ import GardenCanvas from './components/canvas/GardenCanvas'
 import RightPanel from './components/panels/RightPanel'
 import AdminPage from './components/admin/AdminPage'
 import ArrosagePage from './components/arrosage/ArrosagePage'
+import CalendrierPage from './components/calendrier/CalendrierPage'
 
 function AppInner() {
-  const { wizardDone, page } = useApp()
+  const { wizardDone, page, setPage } = useApp()
 
   if (wizardDone === null) {
     return (
@@ -31,6 +32,12 @@ function AppInner() {
             <GardenCanvas />
             <RightPanel />
           </>
+        )}
+        {page === 'calendrier' && (
+          <div className="page-scroll">
+            {/* L'Administration s'ouvre sur l'onglet Terrain, où se saisit la date de gel */}
+            <CalendrierPage onSaisirGel={() => setPage('admin')} />
+          </div>
         )}
         {page === 'arrosage' && (
           <div className="page-scroll">

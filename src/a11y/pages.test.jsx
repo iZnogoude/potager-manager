@@ -105,6 +105,21 @@ describe('onglet Cultures d’une planche avec alerte', () => {
   })
 })
 
+describe('page Calendrier', () => {
+  it('sans puis avec date de gel', async () => {
+    await terrainPret()
+    const [planche] = await db.planches.toArray()
+    const planteId = await db.plantes.add({ nom: 'Radis', miseEnPlace: { options: [{ mode: 'semis', semaines: { min: -4, max: -4 } }] } })
+    await db.cultures.add({ plancheId: planche.id, planteId, saison: new Date().getFullYear() })
+    const { container } = await ouvrir('Calendrier')
+    await screen.findByRole('button', { name: 'Saisir ma date de gel' })
+    await ok(container)
+    await setSetting('gel', { derniere: { mediane: '04-15', quintile: null }, premiere: null, risque: 'mediane' })
+    await screen.findByRole('heading', { name: 'Radis — Planche 1' })
+    await ok(container)
+  })
+})
+
 describe('page Arrosage', () => {
   it('vide', async () => {
     await terrainPret()
