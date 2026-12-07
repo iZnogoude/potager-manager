@@ -395,6 +395,12 @@ jardinier, affichées « non sourcé ».
   (1 m par défaut, entre bords sur le plan) : c'est un réglage d'affichage, aucune
   source ne donnant de portée d'interaction. Un mythe n'alerte jamais ; une plante
   cultivée ne peut pas être supprimée.
+- 07/12/2026 : calendrier (F1.3, #13). Dates calculées depuis la gelée retenue et les
+  écarts du catalogue. Une mise en place liée à la température du sol ou au dégel n'est
+  **pas** calculée : l'écran le dit et le jardinier saisit sa date. Les dates saisies sur
+  la culture priment ; sinon un décalage en jours, gardé sur la culture, s'ajoute au
+  calcul et se répercute sur ce qui en découle. Sans culture, le filtre par plante montre
+  les repères du catalogue.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

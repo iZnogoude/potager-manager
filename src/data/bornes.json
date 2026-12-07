@@ -27,5 +27,6 @@
   "saison":              { "libelle": "Saison (année)", "min": 2000, "max": 2100, "unite": "" },
   "quantitePlants":      { "libelle": "Quantité", "min": 1, "max": 100000, "unite": "plants" },
   "surfaceCultureM2":    { "libelle": "Surface cultivée", "min": 0.01, "max": 100000, "unite": "m²" },
-  "voisinageCm":         { "libelle": "Distance de voisinage", "min": 0, "max": 2000, "unite": "cm" }
+  "voisinageCm":         { "libelle": "Distance de voisinage", "min": 0, "max": 2000, "unite": "cm" },
+  "decalageJours":       { "libelle": "Décalage", "min": -180, "max": 180, "unite": "jours" }
 }

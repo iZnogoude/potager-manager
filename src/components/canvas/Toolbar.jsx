@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -100,6 +100,15 @@ export default function Toolbar() {
           aria-current={page === 'canvas' ? 'page' : undefined}
         >
           <Map size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'calendrier' ? 'active' : ''}`}
+          onClick={() => setPage('calendrier')}
+          title="Calendrier"
+          aria-label="Calendrier"
+          aria-current={page === 'calendrier' ? 'page' : undefined}
+        >
+          <CalendarDays size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'arrosage' ? 'active' : ''}`}

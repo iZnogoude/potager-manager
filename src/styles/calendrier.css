@@ -1,0 +1,23 @@
+/* ═══════════════════════════════════════ CALENDRIER (F1.3) ═══ */
+.page-calendrier { max-width: 1000px; display: flex; flex-direction: column; gap: var(--s4); }
+.page-calendrier h2 { font-size: 18px; color: var(--text-0); }
+.filtres-calendrier { display: flex; flex-wrap: wrap; gap: var(--s4); }
+.filtres-calendrier label { min-width: 11rem; }
+.mois { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 11px; color: var(--text-3); padding: 0 var(--s3); }
+.ligne-calendrier {
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r2);
+  padding: var(--s3); display: flex; flex-direction: column; gap: var(--s2); align-items: flex-start;
+}
+.ligne-calendrier h3 { font-size: 13px; color: var(--text-0); }
+.frise {
+  position: relative; width: 100%; height: 18px; border-radius: var(--r1);
+  background: repeating-linear-gradient(90deg, var(--bg-0) 0 calc(100% / 12 - 1px), var(--border) calc(100% / 12 - 1px) calc(100% / 12));
+}
+.barre { position: absolute; top: 3px; height: 12px; border-radius: 3px; opacity: 0.9; }
+.barre-semis { background: var(--amber-0); }
+.barre-plantation { background: #5fb34a; }
+.barre-recolte { background: #e06c5a; }
+.repere-gel { position: absolute; top: 0; bottom: 0; width: 2px; background: #6cc4e8; }
+.etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 12px; }
+.pastille { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.ajustement { display: flex; flex-direction: column; gap: var(--s2); max-width: 20rem; }

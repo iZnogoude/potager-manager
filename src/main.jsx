@@ -7,6 +7,7 @@ import './styles/canvas.css'
 import './styles/panels.css'
 import './styles/admin.css'
 import './styles/arrosage.css'
+import './styles/calendrier.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
