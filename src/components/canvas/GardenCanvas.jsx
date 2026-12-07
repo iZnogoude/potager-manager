@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback, useState } from 'react'
+import { useRef, useEffect, useCallback, useState } from 'react'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
 import { cadrerTerrain, centreDeLaVue, ECHELLE_MIN, ECHELLE_MAX } from '../../plan/vue'
@@ -12,6 +12,17 @@ const C = {
   poulailler: { fill: 'rgba(210,180,140,0.3)', stroke: '#c8a96e', text: '#deb887' },
 }
 const BADGE = { cuve:'#06b6d4', connecte:'#3b82f6', autonome:'#22c55e', partiel:'#eab308', nonconn:'#ef4444' }
+
+const LISTES = { cuve: 'cuves', planche: 'planches', arbre: 'arbres', niveau: 'niveaux' }
+
+// Données du plan avec la position de l'objet en cours de déplacement
+function avecDeplacement(donnees, deplacement) {
+  if (!deplacement) return donnees
+  const { type, id, pos } = deplacement
+  if (type === 'poulailler') return { ...donnees, poulailler: { ...donnees.poulailler, ...pos } }
+  const liste = LISTES[type]
+  return { ...donnees, [liste]: donnees[liste].map(o => (o.id === id ? { ...o, ...pos } : o)) }
+}
 
 export default function GardenCanvas() {
   const canvasRef    = useRef(null)
@@ -43,7 +54,14 @@ export default function GardenCanvas() {
 
   // Refs pour les données — évite les closures périmées dans les handlers
   const dataRef = useRef({})
-  dataRef.current = { terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible }
+  // Objet en cours de déplacement : sa nouvelle position prime sur les données React, qui
+  // gardent l'ancienne jusqu'au rechargement. Sans cela, chaque réaffichage pendant le geste
+  // ou le rechargement redessinait l'objet à son ancienne place (clignotement).
+  const deplacement = useRef(null)
+  dataRef.current = avecDeplacement(
+    { terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible },
+    deplacement.current,
+  )
 
   // ─── Conversion coordonnées ───────────────────────────────────────────────────
   // canvas pixel → coordonnées terrain (cm, Y vers le haut, origine bas-gauche)
@@ -404,11 +422,15 @@ export default function GardenCanvas() {
     const hit = hitTest(xt, yt)
 
     if (hit) {
-      // Sélection + début de drag potentiel
-      selectObject(hit.type, hit.id)
+      // Sélection + début de drag potentiel. Un objet déjà sélectionné le reste : on ne
+      // sait qu'au relâchement s'il s'agit d'un clic simple (désélection) ou d'un glisser.
+      const { selectedObj } = dataRef.current
+      const dejaSelectionne = selectedObj?.type === hit.type && selectedObj.id === hit.id
+      if (!dejaSelectionne) selectObject(hit.type, hit.id)
       isDraggingObj.current = false
       dragObj.current = {
         ...hit,
+        dejaSelectionne,
         startMx: e.clientX, startMy: e.clientY,
         moved: false,
       }
@@ -459,12 +481,8 @@ export default function GardenCanvas() {
   function updateObjPositionImmediate(type, id, x, y) {
     const pos = { x: Math.round(x), y: Math.round(y) }
     // Mise à jour locale des refs de données pour le rendu immédiat
-    const d = dataRef.current
-    if (type === 'cuve')       d.cuves       = d.cuves.map(o => o.id === id ? {...o, ...pos} : o)
-    else if (type === 'planche')    d.planches    = d.planches.map(o => o.id === id ? {...o, ...pos} : o)
-    else if (type === 'arbre')      d.arbres      = d.arbres.map(o => o.id === id ? {...o, ...pos} : o)
-    else if (type === 'niveau')     d.niveaux     = d.niveaux.map(o => o.id === id ? {...o, ...pos} : o)
-    else if (type === 'poulailler') d.poulailler  = {...d.poulailler, ...pos}
+    deplacement.current = { type, id, pos }
+    dataRef.current = avecDeplacement(dataRef.current, deplacement.current)
     draw()
     // Persistance en base (débounce implicite — le dernier mouseup finira)
     if (type === 'cuve')       db.cuves.update(id, pos)
@@ -475,16 +493,23 @@ export default function GardenCanvas() {
   }
 
   const onMouseUp = useCallback(async (e) => {
-    if (isDraggingObj.current && dragObj.current) {
-      // Reload pour synchroniser le state React
-      await reloadTerrain()
-    }
+    const geste = dragObj.current
+    // Clic simple sur un objet déjà sélectionné : désélection (pas à la sortie du canevas)
+    if (e.type === 'mouseup' && geste?.dejaSelectionne && !geste.moved) selectObject(geste.type, geste.id)
+    const aDeplace = isDraggingObj.current
+    // Le geste se termine avant le rechargement : l'objet ne doit plus suivre la souris
     if (isPanning.current) publierVue()
     isPanning.current    = false
     isDraggingObj.current = false
     dragObj.current       = null
     if (canvasRef.current) canvasRef.current.style.cursor = 'crosshair'
-  }, [reloadTerrain, publierVue])
+    if (aDeplace) {
+      const pose = deplacement.current
+      // Reload pour synchroniser le state React
+      await reloadTerrain()
+      if (deplacement.current === pose) deplacement.current = null
+    }
+  }, [reloadTerrain, publierVue, selectObject])
 
   const onWheel = useCallback((e) => {
     e.preventDefault()

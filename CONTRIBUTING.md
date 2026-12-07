@@ -42,7 +42,7 @@ npm run lint        # ESLint (React, hooks)
 - Les tests vivent à côté du code (`*.test.js`). Une base IndexedDB simulée
   (`fake-indexeddb`, chargée par `src/test/setup.js`) est disponible : le code qui
   utilise Dexie se teste sans navigateur. Videz les tables au début de chaque test.
-- Le lint garde 34 avertissements hérités du code antérieur (imports et variables
+- Le lint garde 33 avertissements hérités du code antérieur (imports et variables
   inutilisés, apostrophes dans le JSX, trois règles des hooks dans `GardenCanvas.jsx`).
   `npm run lint` échoue s'ils deviennent plus nombreux : **ne l'augmentez pas**, et
   baissez le plafond (`--max-warnings` dans `package.json`) quand vous en corrigez.
