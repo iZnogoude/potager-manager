@@ -55,6 +55,12 @@ export const SCHEMAS = [
     version: 5,
     stores: { journal: '++id, plancheId, planteId, date' },
   },
+  {
+    // Type de planche (F1.8, #18) : `planches` gagne `type` et `profondeurCm` (bac),
+    // non indexés et facultatifs : une planche sans eux est « type non précisé ».
+    version: 6,
+    stores: {},
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

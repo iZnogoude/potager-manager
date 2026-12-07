@@ -2,7 +2,7 @@
 // Vérification axe-core de tous les écrans hors plan (CDC §5 Accessibilité, #37).
 // RÈGLE : tout écran ajouté à l'application doit être ajouté ici (voir CONTRIBUTING.md).
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { db, setSetting } from '../db/database'
@@ -79,6 +79,21 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
     await u.click(await screen.findByRole('button', { name: /Planche 1/ }))
     await ok(container)
     for (const t of container.querySelectorAll('.editor-tab')) { await u.click(t); await ok(container) }
+  })
+  it('éditeur de planche : bac trop large, quantités, enregistrement', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Planche 1/ }))
+    await u.selectOptions(screen.getByLabelText('Type de planche'), 'bac')
+    await u.type(screen.getByLabelText('Profondeur du bac (cm)'), '35')
+    const largeur = screen.getByLabelText('Largeur (cm)')
+    await u.clear(largeur)
+    await u.type(largeur, '160')
+    expect(container.querySelector('.conseil-planche [role=status]').textContent).toMatch(/1,5 m/)
+    expect(container.textContent).toMatch(/Mélange de remplissage/)
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: /Enregistrer/ }))
+    await waitFor(async () => expect((await db.planches.toArray())[0]).toMatchObject({ type: 'bac', profondeurCm: 35 }))
   })
   for (const [type, nom] of [['arbre', /Chêne/], ['cuve', /Cuve 1/], ['niveau', /Bas/]]) {
     it(`éditeur ${type}`, async () => {

@@ -307,6 +307,8 @@ jeu livré), `origine`, `relation` (favorable, défavorable, culture préalable)
 anciennes associations par nom gardées à la migration deviennent des associations du
 jardinier, affichées « non sourcé ».
 
+Schéma 6 (#18) : `planches` gagne `type` et `profondeurCm` (bac), facultatifs.
+
 ## 7. Architecture et stack
 - Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,
   vite-plugin-pwa 0.21. Déploiement : GitHub Actions → GitHub Pages (adresse en

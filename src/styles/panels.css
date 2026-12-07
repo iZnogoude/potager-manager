@@ -166,3 +166,8 @@
 .alerte-prouve, .alerte-reconnu { border-left-color: var(--danger); }
 .alerte-non-source { border-left-color: var(--text-3); }
 .historique-planche { font-size: 12px; display: flex; flex-direction: column; gap: var(--s2); }
+
+/* ── Conception d'une planche (F1.8) ── */
+.conseil-planche { display: flex; flex-direction: column; gap: var(--s2); font-size: 12px; }
+.conseil-planche p { margin: 0; }
+.conseil-planche ul { margin: 0; padding-left: 18px; line-height: 1.5; }
