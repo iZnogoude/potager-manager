@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { directive, hotesActifs } from './csp.mjs'
+import { informationsLicences } from './module-licences.mjs'
 
 // Noms de services de mesure d'audience, de suivi ou de rapport d'erreurs. Un nom de
 // paquet ou une chaîne de ce genre dans le build, ou dans package-lock.json, fait échouer.
@@ -48,6 +49,13 @@ export function adressesExternes(texte) {
 // seulement, jamais comme ressource du HTML ou du CSS.
 export function hotesCites({ sources }) {
   return [...new Set(sources.filter(s => s.url).map(s => new URL(s.url).hostname.toLowerCase()))]
+}
+
+// Même règle pour les adresses que citent les textes de licence et le lien vers le dépôt
+// (écran « À propos ») : du texte affiché, jamais appelé.
+export function citationsDuDepot(racine) {
+  const sources = JSON.parse(readFileSync(join(racine, 'src/data/sources.json'), 'utf8'))
+  return [...new Set([...hotesCites(sources), ...adressesExternes(JSON.stringify(informationsLicences(racine)))])]
 }
 
 export function verifierBuild({ dist, destinations, paquets, citations = [] }) {
@@ -101,7 +109,7 @@ function lancer() {
   const { destinations } = JSON.parse(readFileSync(join(racine, 'src/data/destinations-reseau.json'), 'utf8'))
   const verrou = JSON.parse(readFileSync(join(racine, 'package-lock.json'), 'utf8'))
   const paquets = Object.keys(verrou.packages ?? {}).filter(Boolean).map(c => c.replace(/^.*node_modules\//, ''))
-  const citations = hotesCites(JSON.parse(readFileSync(join(racine, 'src/data/sources.json'), 'utf8')))
+  const citations = citationsDuDepot(racine)
   const erreurs = verifierBuild({ dist: join(racine, 'dist'), destinations, paquets, citations })
   if (erreurs.length) {
     console.error('Confidentialité : le build n\'est pas conforme.\n- ' + erreurs.join('\n- '))

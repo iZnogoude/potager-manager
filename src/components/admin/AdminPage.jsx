@@ -5,14 +5,13 @@ import { db, setSetting } from '../../db/database'
 import TabSauvegarde from './TabSauvegarde'
 import TabAssociations from './TabAssociations'
 import TabPlantes from './TabPlantes'
-import TabSources from './TabSources'
 import SectionGel from '../gel/SectionGel'
 import SectionVoisinage from './SectionVoisinage'
 import SectionRotation from './SectionRotation'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
-  Plus, Trash2, Check, RefreshCw, Archive, BookOpen, Handshake
+  Plus, Trash2, Check, RefreshCw, Archive, Handshake
 } from 'lucide-react'
 
 // ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
@@ -344,7 +343,6 @@ const TABS = [
   { id: 'plantes',    label: 'Plantes',    icon: Sprout },
   { id: 'associations', label: 'Associations', icon: Handshake },
   { id: 'races',      label: 'Races',      icon: Bird },
-  { id: 'sources',    label: 'Sources et crédits', icon: BookOpen },
   { id: 'sauvegarde', label: 'Sauvegarde', icon: Archive },
 ]
 
@@ -377,7 +375,6 @@ export default function AdminPage() {
         {tab === 'plantes'    && <TabPlantes onSaisirGel={() => setTab('terrain')} />}
         {tab === 'associations' && <TabAssociations />}
         {tab === 'races'      && <TabRaces />}
-        {tab === 'sources'    && <TabSources />}
         {tab === 'sauvegarde' && <TabSauvegarde onImport={rechargerDonnees} />}
       </div>
     </div>

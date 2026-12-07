@@ -121,6 +121,27 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
   }
 })
 
+describe('à propos', () => {
+  it('licences, dépôt, données « à décider » et sources, passe axe', async () => {
+    await terrainPret()
+    const { container } = await ouvrir('À propos')
+    await screen.findByRole('heading', { name: 'À propos' })
+    expect(screen.getByRole('link', { name: /github\.com\/iZnogoude\/potager-manager/ })).toBeTruthy()
+    expect(container.textContent).toMatch(/dexie 4\.[\d.]+ — Apache-2\.0/)
+    expect(container.textContent).toMatch(/À décider/)
+    expect(screen.getByRole('heading', { name: 'Sources et crédits' })).toBeTruthy()
+    await ok(container)
+  })
+  it('accessible depuis l’assistant, avec retour', async () => {
+    const u = userEvent.setup()
+    const { container } = render(<App />)
+    await u.click(await screen.findByRole('button', { name: 'À propos et licences' }))
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: /Retour à l/ }))
+    expect(screen.getByRole('button', { name: 'À propos et licences' })).toBeTruthy()
+  })
+})
+
 describe('grainothèque', () => {
   it('ajout d’un lot, alerte de péremption, passe axe', async () => {
     await terrainPret()

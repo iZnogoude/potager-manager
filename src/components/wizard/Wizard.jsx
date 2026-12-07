@@ -5,6 +5,7 @@ import {
   Sprout, ChevronRight, ChevronLeft, MapPin, Layers,
   Droplets, Bird, Check, Globe, Ruler
 } from 'lucide-react'
+import AProposPage from '../apropos/AProposPage'
 
 const STEPS = [
   { id: 'welcome',    label: 'Bienvenue',    icon: Sprout },
@@ -444,6 +445,7 @@ function StepRecap({ wdata, onFinish, onBack, onGoTo }) {
 export default function Wizard() {
   const { completeWizard } = useApp()
   const [step, setStep] = useState(0)
+  const [aPropos, setAPropos] = useState(false)
   const [wdata, setWdata] = useState({
     terrain: {},
     gps: {},
@@ -475,6 +477,17 @@ export default function Wizard() {
     })
   }
 
+  if (aPropos) {
+    return (
+      <div className="wizard-overlay">
+        <main className="wizard-container wizard-apropos">
+          <button type="button" className="btn-primary small" onClick={() => setAPropos(false)}>Retour à l&apos;assistant</button>
+          <AProposPage />
+        </main>
+      </div>
+    )
+  }
+
   return (
     <div className="wizard-overlay">
       <div className="wizard-container">
@@ -486,6 +499,7 @@ export default function Wizard() {
         {step === 4 && <StepCuves data={wdata.cuves} niveaux={wdata.niveaux} onChange={updateCuves} onNext={next} onBack={back} />}
         {step === 5 && <StepPoulailler data={wdata.poulailler} onChange={updatePoulailler} onNext={next} onBack={back} />}
         {step === 6 && <StepRecap wdata={wdata} onFinish={finish} onBack={back} onGoTo={goTo} />}
+        <button type="button" className="lien-apropos" onClick={() => setAPropos(true)}>À propos et licences</button>
       </div>
     </div>
   )

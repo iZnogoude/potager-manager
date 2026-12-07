@@ -28,7 +28,8 @@ npm run dev
    le même travail.
 2. Créez une branche depuis `main` : `feat/export-json`, `fix/pression-cuve`…
 3. Une pull request = un seul sujet. Remplissez le modèle proposé.
-4. La CI doit passer : `npm ci`, `npm run lint`, `npm test` puis `npm run build`. Une
+4. La CI doit passer : `npm ci`, `npm run lint`, `npm test`, `npm run build`, puis
+   les contrôles `npm run verifier:confidentialite` et `npm run verifier:licences`. Une
    pull request dont l'un de ces contrôles échoue ne doit pas être fusionnée.
 
 ## Tests et lint
@@ -91,6 +92,8 @@ npm run lint        # ESLint (React, hooks)
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.
   Si une source de données exige un crédit, il doit apparaître dans l'application.
+  L'écran « À propos » tire la liste des licences livrées de `scripts/licences.mjs` ;
+  `npm run verifier:licences` (lancé par la CI après le build) échoue sinon.
 - **Garde-fous de saisie** : les bornes des champs numériques (dimensions, altitudes,
   capacités, hauteurs) sont dans `src/data/bornes.json`, pas dans le code. Pour les
   changer, modifiez `min` / `max` de la ligne concernée ; `npm test` vérifie leur cohérence.

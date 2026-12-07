@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Info
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -158,6 +158,15 @@ export default function Toolbar() {
           aria-current={page === 'admin' ? 'page' : undefined}
         >
           <Settings size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'apropos' ? 'active' : ''}`}
+          onClick={() => setPage('apropos')}
+          title="À propos"
+          aria-label="À propos"
+          aria-current={page === 'apropos' ? 'page' : undefined}
+        >
+          <Info size={18} />
         </button>
       </nav>
 

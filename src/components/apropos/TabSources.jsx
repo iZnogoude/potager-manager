@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react'
 import SOURCES from '../../data/sources.json'
 import { catalogue } from '../../catalogue/catalogue'
 
-// ─── Onglet Sources et crédits (CDC §5 Fiabilité, Licences ; #9) ───────────────
+// ─── Sources et crédits, partie de l'écran « À propos » (CDC §5 ; #9, #39) ─────
 // Les liens s'ouvrent seulement au clic, dans un nouvel onglet, sans transmettre la page
 // d'origine (docs/reseau.md, « Liens vers les sources »).
 export default function TabSources() {
@@ -27,7 +27,7 @@ export default function TabSources() {
         ))}
       </dl>
 
-      <h4>Sources du catalogue de plantes</h4>
+      <h4>Sources des données de jardinage</h4>
       <ul className="liste-sources">
         {SOURCES.sources.map(s => (
           <li key={s.id}>

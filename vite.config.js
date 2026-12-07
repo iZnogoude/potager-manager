@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readFileSync } from 'node:fs'
 import { construireCsp } from './scripts/csp.mjs'
+import { moduleLicences } from './scripts/module-licences.mjs'
 
 const { destinations } = JSON.parse(readFileSync(new URL('./src/data/destinations-reseau.json', import.meta.url), 'utf8'))
 
@@ -27,6 +28,7 @@ export default defineConfig({
   plugins: [
     react(),
     csp,
+    moduleLicences(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'],
