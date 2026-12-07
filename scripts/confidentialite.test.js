@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { construireCsp, directive } from './csp.mjs'
-import { verifierBuild, hotesCites } from './verifier-confidentialite.mjs'
+import { verifierBuild, hotesCites, citationsDuDepot } from './verifier-confidentialite.mjs'
 
 const lire = chemin => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'))
 const { destinations } = lire('../src/data/destinations-reseau.json')
@@ -115,6 +115,6 @@ describe('le vrai build (si présent)', () => {
   it.skipIf(!existsSync(join(dist, 'index.html')))('est conforme', () => {
     const verrou = lire('../package-lock.json')
     const paquets = Object.keys(verrou.packages).filter(Boolean).map(c => c.replace(/^.*node_modules\//, ''))
-    expect(verifierBuild({ dist, destinations, paquets, citations: hotesCites(lire('../src/data/sources.json')) })).toEqual([])
+    expect(verifierBuild({ dist, destinations, paquets, citations: citationsDuDepot(fileURLToPath(new URL('..', import.meta.url))) })).toEqual([])
   })
 })

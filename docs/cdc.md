@@ -268,7 +268,8 @@ v2 ; elles ont été **validées** le même jour (section 10).
   dans des fichiers de données séparés du code, pour qu'un jardinier puisse corriger une
   fiche par une simple pull request. Licence de ces données à décider (section 10).
 - **Licences** : uniquement des dépendances et des données compatibles avec l'AGPL-3.0,
-  crédits affichés dans l'application quand la licence l'exige.
+  crédits affichés dans l'application quand la licence l'exige. L'écran « À propos » les
+  réunit ; la CI refuse une dépendance livrée incompatible.
 
 ## 6. Modèle de données (état actuel)
 Base IndexedDB `PotagerManagerV2`, schéma version 1 :

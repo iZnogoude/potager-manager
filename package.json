@@ -2,6 +2,10 @@
   "name": "potager-manager-v2",
   "private": true,
   "version": "2.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iZnogoude/potager-manager"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint . --max-warnings 33",
-    "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs"
+    "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs",
+    "verifier:licences": "node scripts/licences.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
