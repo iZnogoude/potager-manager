@@ -86,3 +86,18 @@
 .table-chaleur { border-collapse: collapse; width: 100%; }
 .table-chaleur th, .table-chaleur td { border-bottom: 1px solid var(--border); padding: var(--s2); text-align: left; vertical-align: top; }
 .table-chaleur ul { padding-left: 1.2em; margin: 0; }
+
+/* Créer mon potager (F1.12, #24) */
+.page-creation a { color: var(--blue-0); }
+.etapes-creation { padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--s3); }
+.etape-creation section { border: 1px solid var(--border); border-radius: 6px; padding: var(--s2) var(--s3); }
+.etape-creation.fait section { border-color: var(--green-2); }
+.etape-creation h3 { display: flex; align-items: center; gap: var(--s2); margin: 0 0 4px; }
+.etape-etat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 400; color: var(--text-2); }
+.etape-etat.fait { color: var(--ok); }
+.etape-planches { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin: 4px 0; }
+.liste-courses { padding-left: 1.2em; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.courses-planche h5 { margin: var(--s2) 0 2px; font-size: 12px; }
+.table-creation { border-collapse: collapse; width: 100%; margin: var(--s2) 0; }
+.table-creation caption { text-align: left; font-weight: 600; font-size: 12px; }
+.table-creation th, .table-creation td { border-bottom: 1px solid var(--border); padding: var(--s2); text-align: left; vertical-align: top; }

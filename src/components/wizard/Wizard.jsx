@@ -431,6 +431,10 @@ function StepRecap({ wdata, onFinish, onBack, onGoTo }) {
       <p className="wizard-hint" style={{ marginTop: '1rem' }}>
         Clique sur une carte pour la modifier. Tout sera modifiable depuis Administration.
       </p>
+      <p className="wizard-hint">
+        Ensuite, la page « Créer mon potager » guide la suite : observer le terrain, placer
+        zones et planches, diagnostiquer le sol, choisir les plantes, liste de courses.
+      </p>
       <div className="wizard-nav">
         <button className="btn-ghost" onClick={onBack}><ChevronLeft size={16}/> Retour</button>
         <button className="btn-primary large" onClick={onFinish}>

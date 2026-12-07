@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -113,6 +113,15 @@ export default function Toolbar() {
           aria-current={page === 'canvas' ? 'page' : undefined}
         >
           <Map size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'creation' ? 'active' : ''}`}
+          onClick={() => setPage('creation')}
+          title="Créer mon potager"
+          aria-label="Créer mon potager"
+          aria-current={page === 'creation' ? 'page' : undefined}
+        >
+          <ListChecks size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'calendrier' ? 'active' : ''}`}

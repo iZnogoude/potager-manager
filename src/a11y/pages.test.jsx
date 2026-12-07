@@ -343,6 +343,48 @@ describe('page Plan de rotation', () => {
   })
 })
 
+describe('page Créer mon potager', () => {
+  it('étapes, plants, liste de courses et matériel passent axe ; une planche s’ouvre sur le plan', async () => {
+    await terrainPret()
+    const an = new Date().getFullYear()
+    const [planche] = await db.planches.toArray()
+    const [cuve] = await db.cuves.toArray()
+    // Cuve posée au même niveau que la planche, support 50 cm, haute de 100 cm
+    await db.cuves.update(cuve.id, { hauteurSupportCm: 50, hauteurCuveCm: 100 })
+    await db.planches.update(planche.id, { type: 'pleine-terre' })
+    await db.connexions.add({ sourceType: 'cuve', sourceId: cuve.id, cibleType: 'planche', cibleId: planche.id })
+    const planteId = await db.plantes.add({ nom: 'Ma laitue', origine: 'jardinier', espacementCm: { min: 18, max: 23, source: 'csu-720' } })
+    await db.cultures.add({ plancheId: planche.id, planteId, saison: an })
+    await db.planches.add({ nom: 'Planche 2', largeurCm: 100, longueurCm: 100, x: 400, y: 10 })
+    const { container, u } = await ouvrir('Créer mon potager')
+    await screen.findByRole('heading', { name: 'Créer mon potager' })
+    expect(screen.getByRole('heading', { name: /Terrain et eau.*Fait/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Observer le terrain.*À faire/ })).toBeTruthy()
+    // 120 × 300 cm, laitue 18 à 23 cm : 65 à 96 plants
+    const table = await screen.findByRole('table', { name: `Nombre de plants par planche (${an})` })
+    expect(table.textContent).toMatch(/65 à 96/)
+    expect(screen.getByText(/Carton :/).textContent).toMatch(/3,6 m²/)
+    expect(screen.getByText(/Planche 2 \(type de planche à choisir\)/)).toBeTruthy()
+    expect(screen.getByText(/aucune cuve raccordée/)).toBeTruthy()
+    expect(screen.getByText(/0,049 bar cuve presque vide, 0,147 bar cuve pleine/)).toBeTruthy()
+    await ok(container)
+    await u.click(screen.getAllByRole('button', { name: 'Planche 2' })[0])
+    await screen.findByDisplayValue('Planche 2')
+  })
+
+  it('l’assistant de départ mène au parcours', async () => {
+    const u = userEvent.setup()
+    render(<App />)
+    await u.click(await screen.findByRole('button', { name: /Commencer/ }))
+    await u.type(screen.getByLabelText(/Nom de la propriété/), 'Test')
+    await u.type(screen.getByLabelText(/Longueur/), '20')
+    await u.type(screen.getByLabelText(/Largeur/), '10')
+    for (let i = 0; i < 5; i++) await u.click(screen.getByRole('button', { name: /Suivant/ }))
+    await u.click(screen.getByRole('button', { name: /Démarrer mon potager/ }))
+    await screen.findByRole('heading', { name: 'Créer mon potager' })
+  })
+})
+
 describe('onglet Sauvegarde : import et confirmation', () => {
   it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
     await terrainPret()

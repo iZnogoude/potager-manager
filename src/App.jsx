@@ -14,6 +14,7 @@ import AProposPage from './components/apropos/AProposPage'
 import RotationPage from './components/rotation/RotationPage'
 import SolPage from './components/sol/SolPage'
 import ChaleurPage from './components/chaleur/ChaleurPage'
+import CreationPage from './components/creation/CreationPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -39,6 +40,11 @@ function AppInner() {
             <GardenCanvas />
             <RightPanel />
           </>
+        )}
+        {page === 'creation' && (
+          <div className="page-scroll">
+            <CreationPage />
+          </div>
         )}
         {page === 'calendrier' && (
           <div className="page-scroll">
