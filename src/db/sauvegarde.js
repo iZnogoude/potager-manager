@@ -128,13 +128,14 @@ export async function migrerSauvegarde(fichier, schemas = SCHEMAS) {
 //   unique    : ligne ignorée si sa clé existe déjà (réglages) ;
 //   singleton : ligne ignorée si la table a déjà une ligne (poulailler).
 // `refs` : champ → table référencée ; l'identifiant est traduit, ou mis à null s'il ne
-// correspond à aucune ligne. `refsTypees` : couples [champ id, champ type] (table
-// `connexions`) ; une ligne dont une référence ne se traduit pas est écartée.
+// correspond à aucune ligne (dans une liste d'identifiants, il est retiré).
+// `refsTypees` : couples [champ id, champ type] (table `connexions`) ; une ligne dont
+// une référence ne se traduit pas est écartée.
 // Toute nouvelle table du schéma doit recevoir sa règle ici (un test le vérifie).
-const cleAssociation = a => [
-  [String(a.plante1Id ?? a.plante1), String(a.plante2Id ?? a.plante2)].sort().join('|'),
+const cleAssociation = a => (a.cle ? `cle:${a.cle}` : [
+  [String(a.plantes1Ids ?? a.plante1Id ?? a.plante1), String(a.plantes2Ids ?? a.plante2Id ?? a.plante2)].sort().join('|'),
   a.type,
-].join('|')
+].join('|'))
 
 export const REGLES_FUSION = {
   settings:         { type: 'unique', cle: s => s.key },
@@ -146,7 +147,7 @@ export const REGLES_FUSION = {
   materielArrosage: { type: 'ajout' },
   plantes:          { type: 'catalogue', cle: p => (p.cle ? `cle:${p.cle}` : `nom:${p.nom}`) },
   races:            { type: 'catalogue', cle: r => r.nom },
-  associations:     { type: 'catalogue', cle: cleAssociation, refs: { plante1Id: 'plantes', plante2Id: 'plantes' } },
+  associations:     { type: 'catalogue', cle: cleAssociation, refs: { plantes1Ids: 'plantes', plantes2Ids: 'plantes', planteIds: 'plantes' } },
   connexions:       { type: 'ajout', refsTypees: [['sourceId', 'sourceType'], ['cibleId', 'cibleType']] },
 }
 
@@ -176,8 +177,10 @@ async function fusionner(base, donnees) {
 
     for (const { id, ...ligne } of donnees[nom] ?? []) {
       for (const [champ, cible] of Object.entries(regle.refs ?? {})) {
+        const traduire = v => correspondances[cible]?.get(v) ?? null
         if (ligne[champ] === undefined || ligne[champ] === null) continue
-        ligne[champ] = correspondances[cible]?.get(ligne[champ]) ?? null
+        if (Array.isArray(ligne[champ])) ligne[champ] = ligne[champ].map(traduire).filter(v => v !== null)
+        else ligne[champ] = traduire(ligne[champ])
       }
       let ecartee = false
       for (const [champId, champType] of regle.refsTypees ?? []) {

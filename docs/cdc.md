@@ -283,7 +283,7 @@ Base IndexedDB `PotagerManagerV2`, schéma version 1 :
 | `poulailler` | Occupants (race, nombre, ponte) | utilisée |
 | `materielArrosage` | Inventaire du matériel | utilisée |
 | `plantes` | Catalogue | utilisée (admin seulement) |
-| `associations` | Paires de plantes bonne/mauvaise + raison | chargée, jamais affichée |
+| `associations` | Associations sourcées entre groupes de plantes (schéma 3) | utilisée (onglet Associations) |
 | `races` | Races de poules | utilisée |
 | `connexions` | Liens source → cible | déclarée, jamais utilisée |
 
@@ -299,8 +299,13 @@ Schéma 2 (#9) : `plantes` gagne `cle` (identifiant de la fiche du catalogue), `
 chaque valeur de jardinage y est un objet portant sa `source`. Les anciennes plantes de
 départ qui ont une fiche sourcée sont remplacées sur place (même identifiant).
 
-Point à corriger : `associations` référence les plantes **par leur nom** alors que le
-schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
+Schéma 3 (#10) : `associations` désigne les plantes par identifiant — `plantes1Ids`,
+`plantes2Ids` (une entrée relie deux groupes, par exemple « les choux » et « le trèfle »)
+et `planteIds`, leur réunion indexée pour filtrer par plante — et porte `cle` (entrée du
+jeu livré), `origine`, `relation` (favorable, défavorable, culture préalable),
+`mecanisme`, `niveau`, `affirmation`, `constat`, `mythe`, `note` et `source`. Les
+anciennes associations par nom gardées à la migration deviennent des associations du
+jardinier, affichées « non sourcé ».
 
 ## 7. Architecture et stack
 - Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,
@@ -367,6 +372,18 @@ schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
   dont une valeur n'a pas de source connue est refusée au chargement ; une valeur que les
   sources ne donnent pas reste vide (lacune affichée, jamais devinée). « Frileuse » suit
   le classement de rusticité de CSU (la page UNH ne classe pas les légumes).
+- 07/12/2026 : associations de plantes (F1.4, #10). Jeu de départ dans
+  `src/data/associations.json` : études (Hooks 2010, Finch & Collier 2003, Balmer 2013,
+  Saldanha 2019, Rim 2020, Conboy 2019, Holden 2012) et trois sœurs (Mt. Pleasant 2006)
+  d'abord ; puis, comme **tradition**, la matrice de G. Franck (1980) relue case par case
+  dans la fiche de la Ville de Luxembourg (2010), et les fiches Ville de Luxembourg
+  *Les plantes comme protection* et FREDON Auvergne. Les colonnes de Franck absentes du
+  catalogue (ail, sarriette, aneth, chicorée, menthe, mâche) sont écartées ; « sortes de
+  chou » couvre les choux du catalogue sauf le chou-rave, qui a sa colonne. Huit plantes
+  compagnes rejoignent le catalogue en fiches minimales (nom et famille, GBIF). Les six
+  anciennes associations de départ, sans source, sont supprimées à la migration si elles
+  sont restées intactes. L'écran formule toute tradition « Selon la tradition (non
+  démontré) : … » et chaque mythe « Mythe : … ».
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

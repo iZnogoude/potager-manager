@@ -1,0 +1,1504 @@
+{
+  "version": 1,
+  "associations": [
+    {
+      "cle": "oeillet-nematodes",
+      "plantes1": [
+        "oeillet-d-inde"
+      ],
+      "plantes2": [
+        "pomme-de-terre",
+        "fraisier"
+      ],
+      "relation": "culture-prealable",
+      "mecanisme": "nematodes",
+      "niveau": "prouve",
+      "affirmation": "Cultivé une saison avant la culture, l'œillet d'Inde réduit les nématodes à galles (Meloidogyne) et les nématodes des lésions (Pratylenchus).",
+      "constat": "Revue de 125 publications : effet démontré en culture préalable, notamment avant fraisier et pomme de terre. Planté entre les légumes, l'effet est variable. Aucun effet établi sur les autres nématodes ; une simple jachère fait parfois aussi bien.",
+      "mythe": "L'œillet d'Inde protège de tous les nématodes, ou éloigne tous les ravageurs.",
+      "source": "hooks-2010"
+    },
+    {
+      "cle": "trefle-mouche-chou",
+      "plantes1": [
+        "trefle"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise",
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "mecanisme": "couvre-sol",
+      "niveau": "prouve",
+      "affirmation": "Entourer les choux de trèfle réduit les pontes de la mouche du chou.",
+      "constat": "36 % des œufs pondus sur sol nu contre 7 % dans le trèfle. L'effet est visuel : des leurres en carton vert marchent aussi. Le trèfle concurrence le chou : l'effet sur la récolte n'est pas établi.",
+      "mythe": "Le trèfle protège les choux en masquant leur odeur.",
+      "source": "finch-collier-2003"
+    },
+    {
+      "cle": "bleuet-choux",
+      "plantes1": [
+        "bleuet"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise",
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "mecanisme": "auxiliaires",
+      "niveau": "prouve",
+      "affirmation": "Le bleuet semé parmi les choux favorise une guêpe parasitoïde de la noctuelle du chou.",
+      "source": "balmer-2013"
+    },
+    {
+      "cle": "persil-choux",
+      "plantes1": [
+        "persil"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise",
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "mecanisme": "auxiliaires",
+      "niveau": "prouve",
+      "affirmation": "Le persil cultivé parmi les choux réduit les pucerons.",
+      "constat": "Effet mixte : moins de pucerons, mais aussi moins de parasitoïdes qui émergent.",
+      "source": "saldanha-2019"
+    },
+    {
+      "cle": "basilic-tomate",
+      "plantes1": [
+        "basilic"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "mecanisme": "auxiliaires",
+      "niveau": "tradition",
+      "affirmation": "Le basilic et la tomate se protègent l'un l'autre.",
+      "constat": "Démontré en essai : le basilic, comme la menthe, attire des prédateurs (punaise Nesidiocoris tenuis). La protection de la tomate au jardin n'est pas démontrée.",
+      "source": "rim-2020"
+    },
+    {
+      "cle": "oeillet-aleurode-tomate",
+      "plantes1": [
+        "oeillet-d-inde"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "mecanisme": "odeur",
+      "niveau": "prouve",
+      "affirmation": "L'œillet d'Inde protège la tomate des aleurodes, en serre.",
+      "constat": "Démontré en serre, par le limonène qu'émet l'œillet d'Inde. Non démontré en plein air.",
+      "source": "conboy-2019"
+    },
+    {
+      "cle": "capucine-choux",
+      "plantes1": [
+        "capucine"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise",
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "mecanisme": "piege",
+      "niveau": "tradition",
+      "affirmation": "La capucine protège les choux en attirant sur elle leurs chenilles.",
+      "constat": "Les plantes pièges détournent souvent les ravageurs en petit essai, mais peu réduisent les dégâts à grande échelle.",
+      "source": "holden-2012"
+    },
+    {
+      "cle": "trois-soeurs-support",
+      "plantes1": [
+        "mais-doux"
+      ],
+      "plantes2": [
+        "haricot-vert"
+      ],
+      "relation": "favorable",
+      "mecanisme": "support",
+      "niveau": "reconnu",
+      "affirmation": "Trois sœurs : le maïs sert de tuteur au haricot grimpant.",
+      "constat": "Système amérindien documenté (maïs, haricot, courge). Pas d'essai contrôlé de rendement au potager familial dans les sources lues.",
+      "note": "Le haricot vert du catalogue est nain : il faut une variété à rames pour que le maïs lui serve de tuteur.",
+      "source": "mount-pleasant-2006"
+    },
+    {
+      "cle": "trois-soeurs-couvre-sol",
+      "plantes1": [
+        "courge-hiver"
+      ],
+      "plantes2": [
+        "mais-doux",
+        "haricot-vert"
+      ],
+      "relation": "favorable",
+      "mecanisme": "couvre-sol",
+      "niveau": "reconnu",
+      "affirmation": "Trois sœurs : la courge couvre le sol au pied du maïs et du haricot.",
+      "constat": "Système amérindien documenté (maïs, haricot, courge). Pas d'essai contrôlé de rendement au potager familial dans les sources lues.",
+      "source": "mount-pleasant-2006"
+    },
+    {
+      "cle": "vdl-pieride",
+      "plantes1": [
+        "sauge",
+        "romarin",
+        "tomate",
+        "celeri"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise",
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La sauge, le romarin, la tomate et le céleri éloignent la piéride du chou.",
+      "source": "vdl-protection"
+    },
+    {
+      "cle": "vdl-mouches-oignon-carotte",
+      "plantes1": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "L'oignon éloigne la mouche de la carotte, et la carotte la mouche de l'oignon.",
+      "note": "Contre la mouche de la carotte, le filet anti-insectes est la protection recommandée.",
+      "source": "vdl-protection"
+    },
+    {
+      "cle": "vdl-sauge-carotte",
+      "plantes1": [
+        "sauge"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La sauge éloigne la mouche de la carotte.",
+      "source": "vdl-protection"
+    },
+    {
+      "cle": "fredon-oignon-carotte",
+      "plantes1": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "L'oignon éloignerait la mouche de la carotte (la fiche écrit « il semblerait »).",
+      "source": "fredon-auvergne"
+    },
+    {
+      "cle": "fredon-carotte-poireau",
+      "plantes1": [
+        "carotte"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La carotte et le poireau s'associent contre la mouche de la carotte et la teigne du poireau.",
+      "source": "fredon-auvergne"
+    },
+    {
+      "cle": "fredon-fabacees-liliacees",
+      "plantes1": [
+        "haricot-vert",
+        "pois"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc",
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Les fabacées (haricot, pois) et les liliacées (oignon, poireau) « ne font pas bon ménage ».",
+      "source": "fredon-auvergne"
+    },
+    {
+      "cle": "franck-haricots-petits-pois",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "pois"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le pois sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-fraises",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "fraisier"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le fraisier sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-concombres",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "concombre"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le concombre sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-pommes-de-terre",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "pomme-de-terre"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et la pomme de terre sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-choux",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et les choux sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-chou-rave",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le chou-rave sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-salade-verte",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-poireau",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le poireau sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-radis",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-betterave-rouge",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et la betterave rouge sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-celeri",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et le céleri sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-tomates",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-haricots-oignons",
+      "plantes1": [
+        "haricot-vert"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le haricot et l'oignon sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-concombres",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "concombre"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et le concombre sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-pommes-de-terre",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "pomme-de-terre"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et la pomme de terre sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-choux",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et les choux sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-chou-rave",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et le chou-rave sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-salade-verte",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-poireau",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et le poireau sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-carottes",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et la carotte sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-radis",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-tomates",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et la tomate sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-courgettes",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "courgette"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et la courgette sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-petits-pois-oignons",
+      "plantes1": [
+        "pois"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le pois et l'oignon sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-choux",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et les choux sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-salade-verte",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-poireau",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et le poireau sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-radis",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-epinard",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "epinard"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et l'épinard sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-fraises-oignons",
+      "plantes1": [
+        "fraisier"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le fraisier et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-pommes-de-terre",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "pomme-de-terre"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et la pomme de terre sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-choux",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et les choux sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-chou-rave",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et le chou-rave sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-salade-verte",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-poireau",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et le poireau sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-radis",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et le radis sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-betterave-rouge",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et la betterave rouge sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-celeri",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et le céleri sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-tomates",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et la tomate sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-concombres-oignons",
+      "plantes1": [
+        "concombre"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le concombre et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-capucines-pommes-de-terre",
+      "plantes1": [
+        "capucine"
+      ],
+      "plantes2": [
+        "pomme-de-terre"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La capucine et la pomme de terre sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-capucines-radis",
+      "plantes1": [
+        "capucine"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La capucine et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-capucines-tomates",
+      "plantes1": [
+        "capucine"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La capucine et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-capucines-courgettes",
+      "plantes1": [
+        "capucine"
+      ],
+      "plantes2": [
+        "courgette"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La capucine et la courgette sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-pommes-de-terre-chou-rave",
+      "plantes1": [
+        "pomme-de-terre"
+      ],
+      "plantes2": [
+        "chou-rave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La pomme de terre et le chou-rave sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-pommes-de-terre-betterave-rouge",
+      "plantes1": [
+        "pomme-de-terre"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "La pomme de terre et la betterave rouge sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-pommes-de-terre-celeri",
+      "plantes1": [
+        "pomme-de-terre"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "La pomme de terre et le céleri sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-pommes-de-terre-epinard",
+      "plantes1": [
+        "pomme-de-terre"
+      ],
+      "plantes2": [
+        "epinard"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La pomme de terre et l'épinard sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-pommes-de-terre-tomates",
+      "plantes1": [
+        "pomme-de-terre"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "La pomme de terre et la tomate sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-salade-verte",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-poireau",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et le poireau sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-radis",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-betterave-rouge",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et la betterave rouge sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-celeri",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et le céleri sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-epinard",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "epinard"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et l'épinard sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-tomates",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-choux-oignons",
+      "plantes1": [
+        "chou",
+        "brocoli",
+        "chou-fleur",
+        "chou-de-bruxelles",
+        "chou-frise"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Les choux et l'oignon sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-salade-verte",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "laitue"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et la salade sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-poireau",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et le poireau sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-radis",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-betterave-rouge",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et la betterave rouge sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-celeri",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et le céleri sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-epinard",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "epinard"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et l'épinard sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-tomates",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-chou-rave-oignons",
+      "plantes1": [
+        "chou-rave"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le chou-rave et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-poireau",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "poireau"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et le poireau sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-carottes",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et la carotte sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-radis",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-betterave-rouge",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et la betterave rouge sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-celeri",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et le céleri sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-tomates",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-salade-verte-oignons",
+      "plantes1": [
+        "laitue"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La salade et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-poireau-carottes",
+      "plantes1": [
+        "poireau"
+      ],
+      "plantes2": [
+        "carotte"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le poireau et la carotte sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-poireau-betterave-rouge",
+      "plantes1": [
+        "poireau"
+      ],
+      "plantes2": [
+        "betterave"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le poireau et la betterave rouge sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-poireau-celeri",
+      "plantes1": [
+        "poireau"
+      ],
+      "plantes2": [
+        "celeri"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le poireau et le céleri sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-poireau-tomates",
+      "plantes1": [
+        "poireau"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le poireau et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-poireau-oignons",
+      "plantes1": [
+        "poireau"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le poireau et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-carottes-radis",
+      "plantes1": [
+        "carotte"
+      ],
+      "plantes2": [
+        "radis"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La carotte et le radis sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-carottes-tomates",
+      "plantes1": [
+        "carotte"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La carotte et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-carottes-oignons",
+      "plantes1": [
+        "carotte"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La carotte et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-radis-epinard",
+      "plantes1": [
+        "radis"
+      ],
+      "plantes2": [
+        "epinard"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le radis et l'épinard sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-radis-tomates",
+      "plantes1": [
+        "radis"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le radis et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-radis-oignons",
+      "plantes1": [
+        "radis"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "defavorable",
+      "niveau": "tradition",
+      "affirmation": "Le radis et l'oignon sont de mauvais voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-betterave-rouge-tomates",
+      "plantes1": [
+        "betterave"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La betterave rouge et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-betterave-rouge-oignons",
+      "plantes1": [
+        "betterave"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La betterave rouge et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-celeri-tomates",
+      "plantes1": [
+        "celeri"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "Le céleri et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-epinard-tomates",
+      "plantes1": [
+        "epinard"
+      ],
+      "plantes2": [
+        "tomate"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "L'épinard et la tomate sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-tomates-courgettes",
+      "plantes1": [
+        "tomate"
+      ],
+      "plantes2": [
+        "courgette"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La tomate et la courgette sont de bons voisins.",
+      "note": "Indiqué dans un seul sens du tableau (ligne des tomates) ; la ligne des courgettes laisse la case vide.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-tomates-oignons",
+      "plantes1": [
+        "tomate"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La tomate et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    },
+    {
+      "cle": "franck-courgettes-oignons",
+      "plantes1": [
+        "courgette"
+      ],
+      "plantes2": [
+        "oignon",
+        "oignon-bulbilles",
+        "oignon-blanc"
+      ],
+      "relation": "favorable",
+      "niveau": "tradition",
+      "affirmation": "La courgette et l'oignon sont de bons voisins.",
+      "source": "franck-vdl"
+    }
+  ]
+}

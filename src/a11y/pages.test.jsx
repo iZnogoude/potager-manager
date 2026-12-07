@@ -131,6 +131,18 @@ describe('onglet Plantes : fiche et formulaire de correction', () => {
   })
 })
 
+describe('onglet Associations : consultation filtrée', () => {
+  it('liste et filtre par plante passent axe', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Administration')
+    await u.click(await screen.findByRole('button', { name: /Associations/ }))
+    await screen.findAllByRole('article')
+    await ok(container)
+    await u.selectOptions(screen.getByLabelText('Filtrer par plante'), 'Tomate')
+    await ok(container)
+  })
+})
+
 describe('onglet Sauvegarde : import et confirmation', () => {
   it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
     await terrainPret()

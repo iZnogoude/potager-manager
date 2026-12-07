@@ -3,12 +3,13 @@ import { useApp } from '../../AppContext'
 import { supprimerConnexionsDe } from '../../db/connexions'
 import { db, setSetting } from '../../db/database'
 import TabSauvegarde from './TabSauvegarde'
+import TabAssociations from './TabAssociations'
 import TabPlantes from './TabPlantes'
 import TabSources from './TabSources'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
-  Plus, Trash2, Check, RefreshCw, Archive, BookOpen
+  Plus, Trash2, Check, RefreshCw, Archive, BookOpen, Handshake
 } from 'lucide-react'
 
 // ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
@@ -335,6 +336,7 @@ const TABS = [
   { id: 'cuves',      label: 'Cuves',      icon: Settings },
   { id: 'poulailler', label: 'Poulailler', icon: Bird },
   { id: 'plantes',    label: 'Plantes',    icon: Sprout },
+  { id: 'associations', label: 'Associations', icon: Handshake },
   { id: 'races',      label: 'Races',      icon: Bird },
   { id: 'sources',    label: 'Sources et crédits', icon: BookOpen },
   { id: 'sauvegarde', label: 'Sauvegarde', icon: Archive },
@@ -367,6 +369,7 @@ export default function AdminPage() {
         {tab === 'cuves'      && <TabCuves cuves={cuves} niveaux={niveaux} onUpdate={reloadTerrain} />}
         {tab === 'poulailler' && <TabPoulailler poulailler={poulailler} onUpdate={reloadTerrain} />}
         {tab === 'plantes'    && <TabPlantes />}
+        {tab === 'associations' && <TabAssociations />}
         {tab === 'races'      && <TabRaces />}
         {tab === 'sources'    && <TabSources />}
         {tab === 'sauvegarde' && <TabSauvegarde onImport={rechargerDonnees} />}

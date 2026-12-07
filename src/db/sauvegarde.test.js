@@ -294,6 +294,28 @@ describe('import en mode fusionner', () => {
     expect([bilan.ajoutes.plantes, bilan.ignores.plantes]).toEqual([1, 1])
   })
 
+  it('traduit les plantes d\'une association et la reconnaît à sa clé', async () => {
+    const fichier = await fichierDu(async b => {
+      const [basilic, tomate, feve] = await b.plantes.bulkAdd([
+        { cle: 'basilic', nom: 'Basilic', origine: 'catalogue' },
+        { cle: 'tomate', nom: 'Tomate', origine: 'catalogue' },
+        { nom: 'Fève', origine: 'jardinier' },
+      ], { allKeys: true })
+      await b.associations.bulkAdd([
+        { cle: 'basilic-tomate', origine: 'catalogue', plantes1Ids: [basilic], plantes2Ids: [tomate], planteIds: [basilic, tomate], niveau: 'tradition' },
+        { origine: 'jardinier', plantes1Ids: [feve], plantes2Ids: [tomate], planteIds: [feve, tomate], type: 'bonne', raison: 'à moi' },
+      ])
+    })
+    const cible = nouvelleBase()
+    const tomateLocale = await cible.plantes.add({ cle: 'tomate', nom: 'Tomate', origine: 'catalogue' })
+    await cible.associations.add({ cle: 'basilic-tomate', origine: 'catalogue', plantes1Ids: [], plantes2Ids: [tomateLocale], planteIds: [tomateLocale] })
+    const bilan = await importerDonnees(fichier, 'fusionner', cible)
+    expect([bilan.ajoutes.associations, bilan.ignores.associations]).toEqual([1, 1])
+    const feve = (await cible.plantes.where('nom').equals('Fève').first()).id
+    const perso = await cible.associations.where('origine').equals('jardinier').first()
+    expect([perso.plantes1Ids, perso.plantes2Ids, perso.planteIds]).toEqual([[feve], [tomateLocale], [feve, tomateLocale]])
+  })
+
   it('a une règle de fusion pour chaque table du schéma actuel', () => {
     expect(Object.keys(REGLES_FUSION).sort()).toEqual([...tablesDuSchema(SCHEMAS.at(-1).version)].sort())
   })
