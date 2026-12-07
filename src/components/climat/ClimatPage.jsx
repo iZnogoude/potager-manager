@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { getSetting } from '../../db/database'
 import {
-  arrondirPosition, periodeParDefaut, requeteOpenMeteo, analyserClimat, telechargerJson,
+  arrondirPosition, periodeParDefaut, requeteOpenMeteo, requeteMeteoFrance, analyserClimat,
   enregistrerAnalyse, derniereAnalyse, gelPropose, lireClimatActive, activerClimat,
-  ATTRIBUTION_OPEN_METEO, ANNEES_GEL_MIN,
+  lireChoixClimat, enregistrerChoixClimat, ATTRIBUTIONS, ANNEES_GEL_MIN, DEPARTEMENTS_METEO_FRANCE,
 } from '../../climat'
 import { formaterJourMois, lireGelEnregistre, enregistrerGel, dateGelRetenue, RISQUES } from '../../gel'
 
-// ─── Climat du terrain, 1 : gelées d'après 30 ans d'historique Open-Meteo (F2.5, #26) ───
+// ─── Climat du terrain : gelées d'après 30 ans d'historique (F2.5) ────────────
+// 1 : Open-Meteo (#26) ; 2 : station Météo-France la plus proche (#27).
 
 // « 1er juillet 1996 », « 7 décembre 2026 » (le jour 1 s'écrit « 1er »)
 const formaterDateIso = iso => {
@@ -19,7 +20,7 @@ const formaterPeriode = p => `du ${formaterDateIso(p.debut)} au ${formaterDateIs
 const virgule = n => String(n).replace('.', ',')
 
 /** Écran d'information : ce qui part, vers qui, avant tout envoi. */
-function Envoi({ position, periode }) {
+function Envoi({ position, periode, choix }) {
   const arrondie = arrondirPosition(position)
   if (!arrondie) {
     return (
@@ -27,6 +28,22 @@ function Envoi({ position, periode }) {
         Position du terrain non renseignée : saisissez sa latitude et sa longitude dans
         Administration › Terrain pour lancer l&apos;analyse.
       </p>
+    )
+  }
+  if (choix.source === 'meteo-france') {
+    if (!choix.departement) return <p className="info-badge small">Choisissez le département où chercher la station.</p>
+    const { hote } = requeteMeteoFrance(choix.departement)
+    return (
+      <div className="info-badge small">
+        <p><strong>Ce qui part sur le réseau quand vous lancez l&apos;analyse</strong> (liste puis fichiers du département) :</p>
+        <ul>
+          <li>Destinataire : Météo-France (fichiers publiés sur data.gouv.fr), <code>{hote}</code></li>
+          <li>Le numéro du département : {choix.departement}. Aucune coordonnée : la station la plus proche est choisie sur votre appareil.</li>
+          <li>Téléchargement des fichiers du département couvrant la période (plusieurs mégaoctets)</li>
+          <li>Comme pour toute page web : votre adresse IP et le nom de votre navigateur</li>
+        </ul>
+        <p>Rien d&apos;autre : ni le nom du jardin, ni le plan, ni les cultures.</p>
+      </div>
     )
   }
   const { hote } = requeteOpenMeteo(arrondie, periode)
@@ -47,8 +64,8 @@ function Envoi({ position, periode }) {
   )
 }
 
-function Attribution() {
-  const a = ATTRIBUTION_OPEN_METEO
+function Attribution({ source }) {
+  const a = ATTRIBUTIONS[source] ?? ATTRIBUTIONS['open-meteo']
   return (
     <p className="small muted">
       <a href={a.url} target="_blank" rel="noopener noreferrer">{a.texte}</a>, licence{' '}
@@ -59,18 +76,47 @@ function Attribution() {
 
 const valeur = d => (d ? formaterJourMois(d) : '—')
 
+function ecartAltitude(m) {
+  if (m === null || m === undefined) return 'altitude du terrain non renseignée (Administration › Terrain)'
+  if (m === 0) return 'même altitude que le terrain'
+  return `${Math.abs(m)} m plus ${m > 0 ? 'haut' : 'bas'} que le terrain`
+}
+
+/** Station Météo-France retenue : distance et écart d'altitude avec le terrain. */
+function Station({ analyse }) {
+  const { station, stationsEcartees = [] } = analyse
+  return (
+    <div className="info-badge small">
+      <p>
+        <strong>Station Météo-France : {station.nom}</strong> ({station.num}), à {virgule(station.distanceKm)} km
+        du terrain, altitude {station.altitude ?? 'non publiée'} m : {ecartAltitude(station.ecartAltitudeM)}.
+      </p>
+      {stationsEcartees.length > 0 && (
+        <p>Stations plus proches écartées, série incomplète sur la période : {stationsEcartees.join(', ')}.</p>
+      )}
+      <p>
+        <strong>Estimation régionale, pas la vérité de votre jardin.</strong> Une station loin du terrain ou
+        à une autre altitude peut avoir un tout autre climat : il fait en général plus froid plus haut, et
+        une station en ville gèle moins qu&apos;un jardin à la campagne. Corrigez si vous observez autre chose.
+      </p>
+    </div>
+  )
+}
+
 function Resultats({ analyse }) {
-  const { gel, cellule, periode, calculeLe } = analyse
+  const { gel, cellule, station, periode, calculeLe, source } = analyse
   const peu = gel.derniere.anneesAvecGel < ANNEES_GEL_MIN || gel.premiere.anneesAvecGel < ANNEES_GEL_MIN
   return (
     <section aria-labelledby="climat-resultats">
       <h3 id="climat-resultats">Gelées : estimation régionale</h3>
-      <p className="info-badge small">
-        <strong>Estimation régionale, pas la vérité de votre jardin.</strong> Ces chiffres viennent
-        d&apos;une grille d&apos;environ 10 km qui lisse les extrêmes : elle manque souvent les gelées les
-        plus tardives. En ville, il gèle plus tôt en saison et moins tard au printemps ; dans un creux ou
-        un fond de vallée, c&apos;est l&apos;inverse. Corrigez si vous observez autre chose.
-      </p>
+      {station ? <Station analyse={analyse} /> : (
+        <p className="info-badge small">
+          <strong>Estimation régionale, pas la vérité de votre jardin.</strong> Ces chiffres viennent
+          d&apos;une grille d&apos;environ 10 km qui lisse les extrêmes : elle manque souvent les gelées les
+          plus tardives. En ville, il gèle plus tôt en saison et moins tard au printemps ; dans un creux ou
+          un fond de vallée, c&apos;est l&apos;inverse. Corrigez si vous observez autre chose.
+        </p>
+      )}
       <table className="table-creation table-climat">
         <caption>Dates de gelée (gel : température minimale de 0 °C ou moins)</caption>
         <thead>
@@ -116,10 +162,10 @@ function Resultats({ analyse }) {
       <p className="small muted">
         Période : {formaterPeriode(periode)}
         {gel.saisonsIncompletes > 0 && `, dont ${gel.saisonsIncompletes} saison(s) incomplète(s) écartée(s)`}.
-        Point de grille Open-Meteo : latitude {virgule(cellule.lat.toFixed(2))}, longitude {virgule(cellule.lon.toFixed(2))},
-        altitude {cellule.altitude} m. Calculé le {formaterDateIso(calculeLe)}.
+        {cellule && ` Point de grille Open-Meteo : latitude ${virgule(cellule.lat.toFixed(2))}, longitude ${virgule(cellule.lon.toFixed(2))}, altitude ${cellule.altitude} m.`}
+        {' '}Calculé le {formaterDateIso(calculeLe)}.
       </p>
-      <Attribution />
+      <Attribution source={source} />
     </section>
   )
 }
@@ -160,23 +206,27 @@ function Reprise({ analyse, onCorriger }) {
   )
 }
 
-export default function ClimatPage({ onCorrigerGel, telecharger = telechargerJson }) {
+export default function ClimatPage({ onCorrigerGel, telecharger = url => fetch(url), periode: periodeImposee }) {
   const terrain = useLiveQuery(() => getSetting('terrain'), [], false)
   const active = useLiveQuery(lireClimatActive, [], null)
   const analyse = useLiveQuery(derniereAnalyse, [], false)
+  const choix = useLiveQuery(lireChoixClimat, [], null)
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState('')
-  const [periode] = useState(() => periodeParDefaut())
+  const [periode] = useState(() => periodeImposee ?? periodeParDefaut())
 
-  if (terrain === false || active === null || analyse === false) return <p className="muted">Chargement…</p>
+  if (terrain === false || active === null || analyse === false || choix === null) return <p className="muted">Chargement…</p>
   const position = { lat: terrain?.lat, lon: terrain?.lon }
-  const possible = active && arrondirPosition(position) && !enCours
+  const possible = active && arrondirPosition(position) && !enCours && (choix.source !== 'meteo-france' || choix.departement)
+  const choisir = modif => enregistrerChoixClimat({ ...choix, ...modif })
 
   async function lancer() {
     setErreur('')
     setEnCours(true)
     try {
-      await enregistrerAnalyse(await analyserClimat({ position, periode, telecharger }))
+      await enregistrerAnalyse(await analyserClimat({
+        source: choix.source, departement: choix.departement, altitude: terrain?.altitude ?? null, position, periode, telecharger,
+      }))
     } catch (e) {
       setErreur(`Analyse impossible : ${e.message}`)
     } finally {
@@ -188,25 +238,46 @@ export default function ClimatPage({ onCorrigerGel, telecharger = telechargerJso
     <div className="calendrier-page page-climat">
       <h2>Climat du terrain</h2>
       <p className="muted small">
-        Dates de gelée estimées d&apos;après 30 ans d&apos;historique météo de votre région (réanalyse
-        ERA5, Copernicus, servie par Open-Meteo). La date de dernière gelée commande le calendrier des
-        semis : l&apos;application vous la propose, vous la gardez ou la corrigez.
+        Dates de gelée estimées d&apos;après 30 ans d&apos;historique météo de votre région : réanalyse
+        ERA5 (Copernicus) servie par Open-Meteo, ou mesures de la station Météo-France la plus proche.
+        La date de dernière gelée commande le calendrier des semis : l&apos;application vous la propose,
+        vous la gardez ou la corrigez.
       </p>
 
       <section aria-labelledby="climat-analyse">
         <h3 id="climat-analyse">Analyse en ligne (facultative)</h3>
         <label className="toggle-label">
           <input type="checkbox" checked={active} onChange={e => activerClimat(e.target.checked)} />
-          Autoriser la connexion à Open-Meteo pour analyser le climat du terrain
+          Autoriser la connexion à un service météo en ligne pour analyser le climat du terrain
         </label>
         <p className="small muted">Désactivée par défaut. Sans elle, l&apos;application reste complète : les dates de gel se saisissent à la main.</p>
-        <Envoi position={position} periode={periode} />
+        <fieldset className="champ-gel">
+          <legend>Source des données</legend>
+          <label className="toggle-label">
+            <input type="radio" name="source-climat" checked={choix.source !== 'meteo-france'} onChange={() => choisir({ source: 'open-meteo' })} />
+            Open-Meteo (réanalyse, grille d&apos;environ 10 km) : par défaut
+          </label>
+          <label className="toggle-label">
+            <input type="radio" name="source-climat" checked={choix.source === 'meteo-france'} onChange={() => choisir({ source: 'meteo-france' })} />
+            Station Météo-France la plus proche (mesures)
+          </label>
+          {choix.source === 'meteo-france' && (
+            <label className="small">
+              Département de la station{' '}
+              <select value={choix.departement} onChange={e => choisir({ departement: e.target.value })}>
+                <option value="">Choisir</option>
+                {DEPARTEMENTS_METEO_FRANCE.map(d => <option key={d.code} value={d.code}>{d.code} · {d.nom}</option>)}
+              </select>
+            </label>
+          )}
+        </fieldset>
+        <Envoi position={position} periode={periode} choix={choix} />
         <div className="admin-actions">
           <button type="button" className="btn-primary small" onClick={lancer} disabled={!possible}>
             {enCours ? 'Analyse en cours…' : analyse ? "Relancer l'analyse" : "Lancer l'analyse"}
           </button>
         </div>
-        {enCours && <p className="small" role="status">Téléchargement de 30 ans de températures…</p>}
+        {enCours && <p className="small" role="status">Téléchargement et lecture de 30 ans de températures…</p>}
         {erreur && <p className="field-error" role="alert">{erreur}</p>}
       </section>
 

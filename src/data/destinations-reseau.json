@@ -42,13 +42,22 @@
     },
     {
       "id": "climat-meteo-france",
-      "fonction": "Station Météo-France et projections (data.gouv.fr)",
+      "fonction": "Climat du terrain (station Météo-France) et projections",
       "cdc": "F2.5",
-      "service": "Météo-France via data.gouv.fr",
+      "service": "Météo-France, fichiers publiés sur data.gouv.fr (stockage meteofrance.s3.sbg.io.cloud.ovh.net)",
       "directive": "connect-src",
-      "hotes": [],
-      "envoye": "Le numéro de la station choisie ou le découpage géographique demandé ; aucune coordonnée précise.",
-      "statut": "prevu"
+      "hotes": [
+        "https://meteofrance.s3.sbg.io.cloud.ovh.net"
+      ],
+      "envoye": "Le numéro du département choisi (listage de ses fichiers, puis téléchargement des fichiers de la période), plus l'adresse IP et l'agent navigateur comme pour toute requête web ; aucune coordonnée. La station la plus proche est choisie sur l'appareil.",
+      "statut": "actif",
+      "documentation": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes",
+      "credit": {
+        "texte": "Données météo : Météo-France, données climatologiques de base quotidiennes (data.gouv.fr)",
+        "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes",
+        "licence": "Licence Ouverte 2.0",
+        "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+      }
     },
     {
       "id": "restrictions-eau",

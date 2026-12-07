@@ -532,6 +532,23 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   06/12/2026 comptait les jours depuis le 1er janvier, ce qui décalait d'un jour les
   dates des années bissextiles (la gelée la plus tardive Open-Meteo est le 28/04/2016,
   pas le 29/04) ; références recalculées ci-dessous.
+- 07/12/2026 : climat du terrain, station Météo-France (F2.5, #27), source au choix sur
+  la page « Climat du terrain » (Open-Meteo reste la source par défaut), sans changement
+  de schéma (l'analyse va dans la table `climat`, avec la station retenue). Le jardinier
+  choisit le **département** : c'est la seule information envoyée (listage des fichiers
+  du département sur `meteofrance.s3.sbg.io.cloud.ovh.net`, puis téléchargement des
+  fichiers qui couvrent la période, trouvés d'après leurs noms, rien de codé en dur).
+  Fichiers CSV compressés lus en flux, décompression native du navigateur. La station
+  retenue est la plus proche du terrain (distance de haversine, calculée sur l'appareil)
+  dont la série de températures minimales est **complète** sur la période : aucun jour
+  manquant, une valeur au code qualité 2 (« douteuse ») comptant comme manquante ; les
+  stations plus proches écartées sont nommées. L'écran affiche la distance et l'écart
+  d'altitude avec le terrain (sinon « altitude du terrain non renseignée ») et le crédit
+  « Météo-France, Licence Ouverte 2.0 ». Liste des départements : codes publiés par
+  Météo-France (la Corse y porte le code 20), noms de l'API Découpage administratif
+  (geo.api.gouv.fr) ; les codes 975, 984 à 988 et 99, absents de cette API, ne sont pas
+  proposés faute de nom sourcé. Contrôle sur l'extrait enregistré : Trappes 1995-2024,
+  médiane 07/04, 1 année sur 5 au 17/04, extrême 07/05, 30 années de gel.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
