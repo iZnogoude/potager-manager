@@ -1,0 +1,67 @@
+{
+  "_lu": "Chaleur et sécheresse (CDC F1.13, #25). Sources lues le 2026-12-07, validées par le mainteneur le 2026-12-07. Textes réécrits pour le projet ; seuls les faits viennent des sources.",
+  "seuilOmbrage": { "valeur": 32, "texte": "32 °C (90 °F) durables ou prévus", "source": "ucmg-sonoma" },
+  "conseils": [
+    { "cle": "arroser-matin", "theme": "arrosage", "niveau": "reconnu", "sources": ["rhs-arrosage"],
+      "texte": "Arroser tôt le matin : c'est le meilleur moment, l'évaporation est la plus faible. Le soir reste possible, mais un feuillage humide toute la nuit favorise ravageurs et maladies." },
+    { "cle": "pas-midi", "theme": "arrosage", "niveau": "reconnu", "sources": ["rhs-arrosage", "rhs-canicule"],
+      "texte": "Éviter d'arroser en pleine chaleur : une bonne part de l'eau s'évapore avant d'atteindre les racines." },
+    { "cle": "au-pied", "theme": "arrosage", "niveau": "reconnu", "sources": ["rhs-arrosage", "rhs-canicule", "ucipm-tomate"],
+      "texte": "Arroser au pied des plantes, pas sur le feuillage : moins d'évaporation et moins de maladies." },
+    { "cle": "a-fond", "theme": "arrosage", "niveau": "reconnu", "sources": ["rhs-arrosage"],
+      "texte": "Arroser à fond et moins souvent : humidifier la terre sur environ 15 cm (zone des racines), puis laisser sécher la surface avant le prochain arrosage." },
+    { "cle": "fanee", "theme": "arrosage", "niveau": "reconnu", "sources": ["osu-chaleur"],
+      "texte": "Une plante fanée s'arrose dès que possible, sans attendre le lendemain matin." },
+    { "cle": "priorites", "theme": "arrosage", "niveau": "reconnu", "sources": ["rhs-canicule", "rhs-arrosage"],
+      "texte": "Si l'eau manque, la garder pour les légumes, les petits fruits et les plantations récentes. Les pots sèchent le plus vite. Eau de pluie stockée d'abord, eau du réseau en dernier recours ; la RHS réserve les eaux grises aux plantes ornementales." },
+    { "cle": "gouttes-brulure", "theme": "arrosage", "niveau": "mythe", "sources": ["egri-2010"],
+      "texte": "« Des gouttes d'eau au soleil brûlent les feuilles » : faux sur une feuille lisse. La brûlure n'arrive que sur une feuille velue qui retient les gouttes au-dessus de sa surface. La vraie raison d'éviter l'arrosage de midi est l'évaporation.",
+      "nuance": "Étude lue via son résumé et le commentaire publié dans la même revue." },
+    { "cle": "voile-30-40", "theme": "ombrage", "niveau": "reconnu", "sources": ["ucmg-ombrage"],
+      "texte": "Poser un voile d'ombrage de 30 à 40 % au-dessus des légumes. Un voile plus dense (jusqu'à 90 %) laisse passer trop peu de lumière pour les plantes.",
+      "nuance": "Article de vulgarisation d'un programme universitaire ; aucun gain chiffré (°C, fruits protégés) n'a pu être lu." },
+    { "cle": "voile-pose", "theme": "ombrage", "niveau": "reconnu", "sources": ["ucmg-ombrage", "ucmg-sonoma"],
+      "texte": "Tendre le voile sur des arceaux ou un cadre, au-dessus des plants et sans les toucher (l'air doit circuler), bien fixé contre le vent. Ombrer au moins le côté ouest des plants." },
+    { "cle": "voile-quand", "theme": "ombrage", "niveau": "reconnu", "sources": ["ucmg-sonoma", "osu-chaleur"],
+      "texte": "Ombrer quand il fait 32 °C ou plus de façon durable, ou quand c'est prévu. Au-delà de 32 °C maintenus, la croissance de la plupart des plantes ralentit ; au-delà de 40 °C, les signes de stress se multiplient." },
+    { "cle": "pots-ombre", "theme": "ombrage", "niveau": "reconnu", "sources": ["rhs-canicule-jardins"],
+      "texte": "Déplacer les pots à l'ombre ou sur l'herbe, loin des surfaces dures et chaudes, et les grouper : l'eau qui s'écoule n'est pas perdue et l'air reste plus frais." },
+    { "cle": "paillis", "theme": "paillage", "niveau": "reconnu", "sources": ["rhs-canicule-jardins", "osu-chaleur", "rhs-paillage"],
+      "texte": "Un paillis organique (5 cm au moins, 7,5 cm idéal) réduit l'évaporation et limite les écarts de température du sol." },
+    { "cle": "paillis-sol-humide", "theme": "paillage", "niveau": "reconnu", "sources": ["rhs-canicule-jardins", "rhs-canicule"],
+      "texte": "Pailler sur une terre humide, juste après un arrosage. Jamais sur une terre sèche : le paillis retarderait l'entrée de la pluie quand elle reviendra." },
+    { "cle": "pas-engrais-taille", "theme": "gestes", "niveau": "reconnu", "sources": ["rhs-canicule-jardins", "osu-chaleur"],
+      "texte": "Ni engrais ni taille forte pendant la chaleur : ils font pousser de jeunes pousses qui demandent encore plus d'eau." },
+    { "cle": "reporter-plantations", "theme": "gestes", "niveau": "reconnu", "sources": ["osu-chaleur", "rhs-canicule"],
+      "texte": "Reporter semis et repiquages jusqu'au retour de températures plus douces : une terre trop chaude peut tuer les jeunes plants, et les salades démarrent mal en sécheresse." },
+    { "cle": "recolter-tot", "theme": "gestes", "niveau": "reconnu", "sources": ["rhs-canicule-jardins", "osu-chaleur"],
+      "texte": "Récolter tôt le matin. Quand une vague de chaleur est annoncée, récolter d'abord les légumes de saison fraîche (salade, épinard, coriandre, brocoli), qui montent vite en graines." },
+    { "cle": "feuillage", "theme": "gestes", "niveau": "reconnu", "sources": ["ucipm-coup-de-soleil", "ucipm-tomate"],
+      "texte": "Garder assez de feuillage sur les plants pour ombrer les fruits et éviter les coups de soleil. Une tomate conduite sur deux tiges ou plus protège mieux ses fruits qu'une tomate taillée sur une seule tige." }
+  ],
+  "tolerance": [
+    {
+      "plante": "tomate",
+      "seuilC": { "valeur": 30, "source": "ahdb-nouaison" },
+      "valeurs": [
+        { "texte": "Vers 30 °C, la nouaison baisse chez la plupart des variétés.", "niveau": "prouve", "source": "ahdb-nouaison" },
+        { "texte": "30 et 34 °C pendant 1 à 4 jours réduisent la viabilité du pollen.", "niveau": "prouve", "source": "zepeda-2026" },
+        { "texte": "32 °C le jour et 26 °C la nuit réduisent le nombre et la viabilité des grains de pollen.", "niveau": "prouve", "source": "pressman-2002" },
+        { "texte": "Le bouton floral est sensible 7 à 15 jours avant d'ouvrir : une chaleur passée peut faire couler des fleurs une à deux semaines plus tard.", "niveau": "prouve", "source": "ahdb-nouaison" },
+        { "texte": "Pas de nouaison à 38 °C ; il faut au moins 10 à 13 °C la nuit pour nouer.", "niveau": "reconnu", "source": "ucipm-tomate" }
+      ],
+      "nuance": "Mesures en serre et en chambre climatique ; le seuil varie selon la variété."
+    },
+    { "plante": "poivron", "valeurs": [ { "texte": "Chute des fleurs et des fruits si la chaleur dure ; aucun seuil chiffré.", "niveau": "reconnu", "source": "osu-chaleur" } ] },
+    { "plante": "courgette", "valeurs": [ { "texte": "Chute des fleurs et des fruits si la chaleur dure ; aucun seuil chiffré.", "niveau": "reconnu", "source": "osu-chaleur" } ] },
+    { "plante": "courge-hiver", "valeurs": [ { "texte": "Chute des fleurs et des fruits si la chaleur dure ; aucun seuil chiffré.", "niveau": "reconnu", "source": "osu-chaleur" } ] },
+    { "plante": "concombre", "valeurs": [ { "texte": "Chute des fleurs et des fruits si la chaleur dure ; aucun seuil chiffré.", "niveau": "reconnu", "source": "osu-chaleur" } ] }
+  ],
+  "lacunes": [
+    "Seuils de chaleur chiffrés pour les légumes autres que la tomate (poivron, haricot, courges, salades…).",
+    "Gain chiffré d'un voile d'ombrage (°C, coups de soleil évités) : études de terrain non lues (accès payant).",
+    "Effet chiffré du paillis sur la température du sol et l'évaporation : revues non lues (accès payant).",
+    "Aucune source française de premier rang trouvée ; les sources sont britanniques et américaines.",
+    "Seuil de canicule de votre département (Météo-France) : viendra avec la météo à venir."
+  ]
+}

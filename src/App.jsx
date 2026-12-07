@@ -13,6 +13,7 @@ import RavageursPage from './components/sante/RavageursPage'
 import AProposPage from './components/apropos/AProposPage'
 import RotationPage from './components/rotation/RotationPage'
 import SolPage from './components/sol/SolPage'
+import ChaleurPage from './components/chaleur/ChaleurPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -58,6 +59,11 @@ function AppInner() {
         {page === 'sol' && (
           <div className="page-scroll">
             <SolPage />
+          </div>
+        )}
+        {page === 'chaleur' && (
+          <div className="page-scroll">
+            <ChaleurPage />
           </div>
         )}
         {page === 'semences' && (
