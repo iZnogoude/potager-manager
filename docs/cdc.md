@@ -299,6 +299,10 @@ champs du catalogue (F1.2), `materielArrosage.pressionMin`, `.pressionMax`, `.so
 et lien matériel → planche (F1.11), `planRotation` (F1.6), `sol` (diagnostic, F1.12).
 Pour P2 : `climat` (F2.5), `semences` (F2.7).
 
+Schéma 14 (#26) : table `climat` (analyses du climat du terrain : source, position
+arrondie, point de grille, période, date du calcul, indicateurs de gelée), indexée par
+`source` et `calculeLe`.
+
 Schéma 9 (#19) : table `ravageurs` (fiches ravageurs, maladies et auxiliaires, remplie
 depuis `src/data/ravageurs.json`, liée aux plantes).
 
@@ -505,6 +509,29 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   pression d'une planche = cuve vide la plus faible et cuve pleine la plus forte de ses
   cuves ; chaque ligne renvoie à la fiche du modèle acheté, et le contrôle du matériel du
   jardinier reste celui de F1.11.
+- 07/12/2026 : climat du terrain, gelées par Open-Meteo (F2.5, #26), page « Climat du
+  terrain ». **Schéma 14** : table `climat` (une ligne par analyse : source, position
+  arrondie, point de grille, période, date du calcul, indicateurs ; jamais les données
+  brutes), incluse dans l'export. Fonction désactivée par défaut (réglage
+  `climatActive`), écran d'information avant envoi, une requête vers
+  `archive-api.open-meteo.com` (destination `climat-open-meteo` active, crédit CC BY 4.0
+  près des résultats et dans « À propos »). Module `src/climat/` à entrée publique unique
+  (`index.js`), accès réseau injecté. **Méthode des gelées** (validée par le
+  mainteneur) : gel = Tmin ≤ 0 °C, saison du 1er juillet au 30 juin, dates comparées en
+  jour/mois avec le 29 février compté comme le 28 ; médiane = moyenne des deux dates du
+  milieu arrondie vers la date prudente (plus tard au printemps, plus tôt en automne) ;
+  « 1 année sur 5 » = rang ⌈n/5⌉ depuis les plus tardives (printemps) ou les plus
+  précoces (automne) ; pas de médiane ni de quintile avec 15 années de gel ou moins ;
+  saison incomplète écartée ; saison sans gel = jours strictement entre la dernière gelée
+  et la première de la saison suivante, médiane arrondie vers le bas ; jours de gel par
+  an = moyenne. Période par défaut : les 30 dernières saisons complètes (une saison
+  finie le 30 juin n'est prise qu'à partir du 1er août). La date proposée reprend
+  médiane et « 1 année sur 5 » de la dernière gelée et la médiane de la première gelée
+  d'automne dans la date de gel du terrain (F1.7), risque déjà choisi gardé ; le
+  jardinier la corrige ensuite. **Correction des références de §11** : le test du
+  06/12/2026 comptait les jours depuis le 1er janvier, ce qui décalait d'un jour les
+  dates des années bissextiles (la gelée la plus tardive Open-Meteo est le 28/04/2016,
+  pas le 29/04) ; références recalculées ci-dessous.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
@@ -537,17 +564,21 @@ connaître ; avec 30 ans d'historique, l'application peut les estimer pour son l
 | Limite | Lisse les extrêmes et les microclimats | Station parfois loin ou à une autre altitude que le jardin |
 
 **Test de cohérence** (années 1995-2024, gel = Tmin ≤ 0 °C, dernière gelée entre le
-1er janvier et le 30 juin) :
+1er janvier et le 30 juin ; dates recalculées le 07/12/2026 avec la méthode de §10, sans
+décalage des années bissextiles) :
 
 | Lieu | Médiane | 1 année sur 5 plus tard que | Plus tardive |
 |---|---|---|---|
-| Trappes (78), station rurale, 167 m | 07/04 | 18/04 | 07/05 |
-| Même point, Open-Meteo (3 modèles) | 09 à 11/04 | 18 à 20/04 | 29/04 |
+| Trappes (78), station rurale, 167 m | 07/04 | 17/04 | 07/05 |
+| Même point arrondi à 0,1° (48,8 / 2,0), Open-Meteo, modèle par défaut | 09/04 | 17/04 | 28/04 |
+| Même point non arrondi, Open-Meteo (3 modèles, test du 06/12/2026) | 09 à 11/04 | 18 à 20/04 | 29/04 |
 | Paris-Montsouris, station en ville | 22/02 | 14/03 | 08/04 |
 | Cellule Open-Meteo du nord-est parisien | 01/04 | 16/04 | 29/04 |
 
 Lecture : en terrain dégagé, la réanalyse tombe à 2-4 jours de la station sur la
-médiane et le quintile, mais **manque les gelées extrêmes** (29/04 au lieu du 07/05).
+médiane et le quintile, mais **manque les gelées extrêmes** (28/04 au lieu du 07/05).
+Les lignes du 06/12/2026 (Paris, 3 modèles) n'ont pas été recalculées : elles gardent le
+décalage d'un jour possible sur les années bissextiles.
 En ville, l'îlot de chaleur avance la dernière gelée de plus de 5 semaines : la grille
 ne le voit pas. Un fond de vallée ferait l'inverse. D'où les règles ci-dessous.
 

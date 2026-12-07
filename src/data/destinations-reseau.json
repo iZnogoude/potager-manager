@@ -13,12 +13,31 @@
     },
     {
       "id": "climat-open-meteo",
-      "fonction": "Climat du terrain et météo à venir (Open-Meteo)",
-      "cdc": "F2.5, F2.3",
-      "service": "Open-Meteo",
+      "fonction": "Climat du terrain (Open-Meteo, historique)",
+      "cdc": "F2.5",
+      "service": "Open-Meteo, API historique (réanalyse ERA5 / Copernicus)",
+      "directive": "connect-src",
+      "hotes": [
+        "https://archive-api.open-meteo.com"
+      ],
+      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée, plus l'adresse IP et l'agent navigateur comme pour toute requête web. Une requête par analyse, lancée par le jardinier.",
+      "statut": "actif",
+      "documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+      "credit": {
+        "texte": "Données météo : Open-Meteo.com, réanalyse ERA5 / Copernicus",
+        "url": "https://open-meteo.com/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "id": "meteo-open-meteo",
+      "fonction": "Météo à venir (Open-Meteo, prévisions)",
+      "cdc": "F2.3",
+      "service": "Open-Meteo, API de prévisions",
       "directive": "connect-src",
       "hotes": [],
-      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée.",
+      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km).",
       "statut": "prevu"
     },
     {

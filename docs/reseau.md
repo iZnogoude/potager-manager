@@ -21,16 +21,23 @@ cadrage.
 
 ## Destinations réseau possibles
 
-Aucune n'est active aujourd'hui : l'application est complète et entièrement hors ligne.
-Chaque fonction ci-dessous est **facultative, désactivée par défaut**, et dit à l'écran
-ce qui part et vers qui avant d'agir.
+Une seule est active : l'historique Open-Meteo du climat du terrain. Sans elle,
+l'application reste complète et entièrement hors ligne. Chaque fonction ci-dessous est
+**facultative, désactivée par défaut**, et dit à l'écran ce qui part et vers qui avant
+d'agir.
 
 | Identifiant | Fonction (CDC) | Service | Ce qui est envoyé | Statut |
 |---|---|---|---|---|
 | `carte-osm` | Carte (F2.1) | OpenStreetMap, tuiles de carte | Les tuiles de la zone regardée, plus l'adresse IP et l'agent navigateur comme pour toute image web | prévu |
-| `climat-open-meteo` | Climat du terrain et météo à venir (F2.5, F2.3) | Open-Meteo | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée | prévu |
+| `climat-open-meteo` | Climat du terrain (F2.5) | Open-Meteo, API historique, `https://archive-api.open-meteo.com` | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée, plus l'adresse IP et l'agent navigateur comme pour toute requête web ; une requête par analyse lancée par le jardinier | **actif** |
+| `meteo-open-meteo` | Météo à venir (F2.3) | Open-Meteo, API de prévisions | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) | prévu |
 | `climat-meteo-france` | Station Météo-France et projections (F2.5) | Météo-France via data.gouv.fr | Le numéro de la station choisie ou le découpage géographique demandé ; aucune coordonnée précise | prévu |
 | `restrictions-eau` | Restrictions d'eau (F2.8) | VigiEau (État) | Le code commune ou les coordonnées du terrain | prévu |
+
+« Actif » : l'hôte est ouvert dans la CSP, et seulement lui. La fonction reste désactivée
+tant que le jardinier ne l'a pas autorisée à l'écran (« Climat du terrain »). Open-Meteo
+exige un crédit (licence CC BY 4.0) : il est affiché près des résultats et dans
+« À propos ».
 
 « Prévu » : la fonction n'existe pas encore, son nom d'hôte exact n'est pas fixé et la
 CSP ne l'ouvre pas. Il sera relevé dans la documentation officielle du service par la
@@ -50,7 +57,9 @@ contribution qui ajoute la fonction.
   sont de simples liens : rien n'est chargé tant que le jardinier ne clique pas, et le
   lien s'ouvre sans transmettre la page d'origine (`rel="noopener noreferrer"`). Le
   contrôle du build admet ces adresses (lues dans `src/data/sources.json`) dans le
-  JavaScript seulement, jamais comme ressource du HTML ou du CSS.
+  JavaScript seulement, jamais comme ressource du HTML ou du CSS. Même règle pour le lien
+  de crédit, de licence et de documentation d'une destination
+  (`credit`, `documentation` dans `destinations-reseau.json`).
 - **Hébergement** : GitHub Pages voit, comme tout hébergeur, l'adresse IP de qui charge
   l'application. Aucune donnée du jardin n'est concernée : elles restent dans le navigateur.
 

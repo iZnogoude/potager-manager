@@ -130,6 +130,7 @@ describe('à propos', () => {
     expect(container.textContent).toMatch(/dexie 4\.[\d.]+ — Apache-2\.0/)
     expect(container.textContent).toMatch(/À décider/)
     expect(screen.getByRole('heading', { name: 'Sources et crédits' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Données météo : Open-Meteo\.com/ }).getAttribute('href')).toBe('https://open-meteo.com/')
     await ok(container)
   })
   it('accessible depuis l’assistant, avec retour', async () => {
@@ -339,6 +340,28 @@ describe('page Plan de rotation', () => {
     const choix = screen.getByLabelText(new RegExp(`Entre ${an} \\(Choux\\)`))
     expect([...choix.options].map(o => o.textContent).join()).not.toMatch(/Moutarde/)
     await u.selectOptions(choix, 'phacelie')
+    await ok(container)
+  })
+})
+
+describe('page Climat du terrain', () => {
+  it('sans analyse, puis avec une analyse enregistrée', async () => {
+    await terrainPret()
+    const { container } = await ouvrir('Climat du terrain')
+    await screen.findByRole('heading', { name: 'Climat du terrain' })
+    await ok(container)
+    await db.climat.add({
+      source: 'open-meteo', position: { lat: 48.8, lon: 2 }, cellule: { lat: 48.82, lon: 1.98, altitude: 180 },
+      periode: { debut: '1994-07-01', fin: '2024-06-30', saisons: 30 }, calculeLe: '2026-12-07T10:00:00.000Z',
+      gel: {
+        saisons: 30, saisonsIncompletes: 0, joursDeGelParAn: 45.6, saisonSansGel: { medianeJours: 224, annees: 29 },
+        derniere: { mediane: '04-09', quintile: '04-17', extreme: '04-28', anneesAvecGel: 30 },
+        premiere: { mediane: null, quintile: null, extreme: '10-21', anneesAvecGel: 12 },
+      },
+    })
+    await screen.findByRole('table', { name: /Dates de gelée/ })
+    await screen.findByRole('button', { name: 'Reprendre ces dates' })
+    expect(screen.getByText(/15 années de gel ou moins/)).toBeTruthy()
     await ok(container)
   })
 })

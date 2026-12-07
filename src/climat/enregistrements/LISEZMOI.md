@@ -1,0 +1,13 @@
+# Réponses enregistrées pour les tests du module climat
+
+Les tests rejouent de vraies réponses, sans réseau.
+
+## `open-meteo-48.8-2.0-1994-2024.json`
+
+- Requête, enregistrée le 2026-12-07, telle que l'application l'envoie :
+  `https://archive-api.open-meteo.com/v1/archive?latitude=48.8&longitude=2&start_date=1994-07-01&end_date=2024-06-30&daily=temperature_2m_min&timezone=auto`
+- Point : coordonnées de la station Météo-France de Trappes (78), arrondies à 0,1°, comme
+  le fait l'application. C'est le point de référence du CDC §11.
+- Réponse non modifiée.
+- Données : Open-Meteo.com (https://open-meteo.com/), réanalyse ERA5 / Copernicus,
+  licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

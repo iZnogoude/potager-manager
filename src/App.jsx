@@ -14,6 +14,7 @@ import AProposPage from './components/apropos/AProposPage'
 import RotationPage from './components/rotation/RotationPage'
 import SolPage from './components/sol/SolPage'
 import ChaleurPage from './components/chaleur/ChaleurPage'
+import ClimatPage from './components/climat/ClimatPage'
 import CreationPage from './components/creation/CreationPage'
 
 function AppInner() {
@@ -65,6 +66,12 @@ function AppInner() {
         {page === 'sol' && (
           <div className="page-scroll">
             <SolPage />
+          </div>
+        )}
+        {page === 'climat' && (
+          <div className="page-scroll">
+            {/* L'Administration s'ouvre sur l'onglet Terrain, où se corrigent les dates de gel */}
+            <ClimatPage onCorrigerGel={() => setPage('admin')} />
           </div>
         )}
         {page === 'chaleur' && (
