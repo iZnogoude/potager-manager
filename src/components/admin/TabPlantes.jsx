@@ -82,6 +82,12 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
     if (retiree) onRetour()
   }
   async function supprimer() {
+    // Une plante notée au journal ne se supprime pas : le bilan des récoltes perdrait son nom
+    if (await db.journal.where('planteId').equals(plante.id).count()) {
+      setRefus('Cette plante figure dans le journal d\'une planche : retirez-la plutôt de la liste.')
+      setConfirmer(null)
+      return
+    }
     // Une plante cultivée ne se supprime pas : ses cultures perdraient leur nom
     if (await db.cultures.where('planteId').equals(plante.id).count()) {
       setRefus('Cette plante est cultivée dans une planche : retirez d\'abord ces cultures.')

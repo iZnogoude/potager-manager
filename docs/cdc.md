@@ -401,6 +401,10 @@ jardinier, affichées « non sourcé ».
   la culture priment ; sinon un décalage en jours, gardé sur la culture, s'ajoute au
   calcul et se répercute sur ce qui en découle. Sans culture, le filtre par plante montre
   les repères du catalogue.
+- Journal (F1.10, schéma 5, #14) : table `journal` (planche, action, date, plante, quantité
+  et unité, note). Une récolte se compte en **kg ou en pièces**, jamais additionnées entre
+  elles ; la saison du bilan est l'année de la date notée. Pas de date à venir. Retirer une
+  planche **garde** ses entrées : le bilan des récoltes reste juste.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

@@ -73,7 +73,7 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
     await u.click(screen.getByRole('button', { name: /Filtres/ }))
     await ok(container)
   })
-  it('éditeur de planche (4 onglets)', async () => {
+  it('éditeur de planche (tous les onglets)', async () => {
     await terrainPret()
     const { container, u } = await ouvrir()
     await u.click(await screen.findByRole('button', { name: /Planche 1/ }))
@@ -116,6 +116,20 @@ describe('page Calendrier', () => {
     await ok(container)
     await setSetting('gel', { derniere: { mediane: '04-15', quintile: null }, premiere: null, risque: 'mediane' })
     await screen.findByRole('heading', { name: 'Radis — Planche 1' })
+    await ok(container)
+  })
+})
+
+describe('page Récoltes', () => {
+  it('vide puis avec une récolte', async () => {
+    await terrainPret()
+    const [planche] = await db.planches.toArray()
+    const { container } = await ouvrir('Récoltes')
+    await screen.findByText(/Aucune récolte notée/)
+    await ok(container)
+    const planteId = await db.plantes.add({ nom: 'Radis' })
+    await db.journal.add({ plancheId: planche.id, planteId, type: 'recolte', date: '2027-05-01', quantite: 1, unite: 'kg', note: '' })
+    await screen.findByRole('table')
     await ok(container)
   })
 })

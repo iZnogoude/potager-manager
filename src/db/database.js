@@ -50,6 +50,11 @@ export const SCHEMAS = [
     version: 4,
     stores: { cultures: '++id, plancheId, planteId, saison' },
   },
+  {
+    // Journal daté par planche (F1.10, #14) : nouvelle table, aucune donnée à transformer.
+    version: 5,
+    stores: { journal: '++id, plancheId, planteId, date' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

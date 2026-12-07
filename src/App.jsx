@@ -7,6 +7,7 @@ import RightPanel from './components/panels/RightPanel'
 import AdminPage from './components/admin/AdminPage'
 import ArrosagePage from './components/arrosage/ArrosagePage'
 import CalendrierPage from './components/calendrier/CalendrierPage'
+import RecoltesPage from './components/recoltes/RecoltesPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -37,6 +38,11 @@ function AppInner() {
           <div className="page-scroll">
             {/* L'Administration s'ouvre sur l'onglet Terrain, où se saisit la date de gel */}
             <CalendrierPage onSaisirGel={() => setPage('admin')} />
+          </div>
+        )}
+        {page === 'recoltes' && (
+          <div className="page-scroll">
+            <RecoltesPage />
           </div>
         )}
         {page === 'arrosage' && (
