@@ -405,6 +405,12 @@ jardinier, affichées « non sourcé ».
   et unité, note). Une récolte se compte en **kg ou en pièces**, jamais additionnées entre
   elles ; la saison du bilan est l'année de la date notée. Pas de date à venir. Retirer une
   planche **garde** ses entrées : le bilan des récoltes reste juste.
+- Tâches à venir (F1.10, #15), en tête de la page Calendrier, sur 2, 4 (défaut) ou
+  8 semaines. Une entrée du journal (même planche, même plante, même année) solde **une**
+  tâche ; un repiquage noté vaut aussi pour le semis. Compost de fin d'hiver proposé sur
+  chaque planche du **1er février au 10 mars** (RHS, *No-dig gardening* : environ 5 cm,
+  février - début mars, repère britannique), soldé par l'action « Composté » ajoutée au
+  journal.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

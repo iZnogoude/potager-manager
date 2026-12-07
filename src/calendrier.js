@@ -6,6 +6,7 @@
 // `decalages` { semisAbri, miseEnPlace, recolte } décale les dates calculées, en jours ;
 // `mode` retient la façon de mettre en place quand le catalogue en propose plusieurs.
 import { dateGelRetenue } from './gel.js'
+import TACHES from './data/taches.json'
 
 export function ajouterJours(iso, jours) {
   const d = new Date(`${iso}T00:00:00Z`)
@@ -83,4 +84,52 @@ export function calendrierCulture({ plante, culture = {}, gel, annee }) {
     ouvert: depart.ouvert,
   })
   return { modes, mode, etapes, manques }
+}
+
+// ─── tâches à venir (CDC F1.10) ──────────────────────────────────────────────
+
+export const COMPOST = TACHES.compost
+// Action du journal qui solde chaque étape du calendrier
+const ACTIONS = { semisAbri: 'semis', semis: 'semis', repiquage: 'plantation', plantation: 'plantation', recolte: 'recolte' }
+
+const dansLAnnee = (date, t) => date >= `${t.debut.slice(0, 4)}-01-01` && date <= `${t.fin.slice(0, 4)}-12-31`
+
+/**
+ * Ce qui reste à faire entre `jour` et les `semaines` suivantes, d'après le calendrier
+ * des cultures et le compost de fin d'hiver, moins ce que le journal montre fait :
+ * [{ cle, type, plancheId, planteId, debut, fin, ouvert }], par date de début.
+ */
+export function tachesAVenir({ cultures, plantes, planches, journal, gel, jour, semaines = 4 }) {
+  const plante = new Map(plantes.map(p => [p.id, p]))
+  const ids = new Set(planches.map(p => p.id))
+  const etapes = cultures
+    .filter(c => ids.has(c.plancheId) && plante.has(c.planteId))
+    .flatMap(c => calendrierCulture({ plante: plante.get(c.planteId), culture: c, gel, annee: c.saison }).etapes
+      .map(e => ({
+        cle: `${c.id}-${e.cle}`, culture: c.id, etape: e.cle, type: e.type,
+        plancheId: c.plancheId, planteId: c.planteId, debut: e.debut, fin: e.fin, ouvert: Boolean(e.ouvert),
+      })))
+  const composts = [0, 1].map(n => Number(jour.slice(0, 4)) + n).flatMap(annee => planches.map(p => ({
+    cle: `compost-${p.id}-${annee}`, type: 'compost', plancheId: p.id, planteId: null,
+    debut: `${annee}-${COMPOST.debut}`, fin: `${annee}-${COMPOST.fin}`, ouvert: false,
+  })))
+  const toutes = [...etapes, ...composts].sort((a, b) => a.debut.localeCompare(b.debut))
+
+  // Une entrée du journal ne solde qu'une tâche, la plus ancienne : deux semis
+  // successifs d'une même plante demandent deux entrées.
+  const libres = new Set(journal)
+  const faites = new Set()
+  for (const t of toutes) {
+    const action = t.type === 'compost' ? 'compost' : ACTIONS[t.type]
+    const entree = [...libres].find(e => e.type === action && e.plancheId === t.plancheId &&
+      (t.planteId === null || e.planteId === t.planteId) && dansLAnnee(e.date, t))
+    if (entree) { libres.delete(entree); faites.add(t.cle) }
+  }
+  // Ce qui est repiqué n'est plus à semer
+  for (const t of etapes) if (t.etape === 'miseEnPlace' && faites.has(t.cle)) faites.add(`${t.culture}-semisAbri`)
+
+  const horizon = ajouterJours(jour, semaines * 7)
+  return toutes
+    .filter(t => !faites.has(t.cle) && t.debut <= horizon && (t.ouvert ? dansLAnnee(jour, t) : t.fin >= jour))
+    .map(({ cle, type, plancheId, planteId, debut, fin, ouvert }) => ({ cle, type, plancheId, planteId, debut, fin, ouvert }))
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
-import { calendrierCulture } from '../../calendrier'
+import { calendrierCulture, tachesAVenir, COMPOST } from '../../calendrier'
+import { aujourdhui } from '../../journal'
 import { sourceDe } from '../../catalogue/catalogue'
 import { dateGelRetenue, formaterJourMois, lireGelEnregistre } from '../../gel'
 import { BORNES, lireNombre } from '../../saisie'
@@ -135,12 +136,58 @@ function Ligne({ titre, plante, culture, gel, annee }) {
   )
 }
 
+const VERBES = {
+  semisAbri: 'Semer sous abri', semis: 'Semer en place', repiquage: 'Repiquer',
+  plantation: 'Planter', recolte: 'Récolter', compost: 'Apporter du compost',
+}
+
+// Ce qui reste à faire ces prochaines semaines (CDC F1.10, #15)
+function AFaire({ donnees }) {
+  const [semaines, setSemaines] = useState(4)
+  const jour = aujourdhui()
+  const annee = Number(jour.slice(0, 4))
+  const taches = tachesAVenir({ ...donnees, jour, semaines })
+  const nomPlante = new Map(donnees.plantes.map(p => [p.id, p.nom]))
+  const nomPlanche = new Map(donnees.planches.map(p => [p.id, p.nom || 'Planche']))
+
+  return (
+    <section className="a-faire" aria-labelledby="titre-a-faire">
+      <h3 id="titre-a-faire">À faire</h3>
+      <label>Sur les
+        <select value={semaines} onChange={e => setSemaines(Number(e.target.value))}>
+          {[2, 4, 8].map(n => <option key={n} value={n}>{n} prochaines semaines</option>)}
+        </select>
+      </label>
+      {taches.length === 0
+        ? <p className="muted small">Rien à faire sur cette période, d&apos;après vos cultures et votre journal.</p>
+        : (
+          <ul>
+            {taches.map(t => (
+              <li key={t.cle}>
+                <strong>{VERBES[t.type]}</strong>
+                {t.planteId && ` : ${nomPlante.get(t.planteId)}`} — {nomPlanche.get(t.plancheId)}, {periode(t, annee)}
+              </li>
+            ))}
+          </ul>
+        )}
+      {taches.some(t => t.type === 'compost') && (
+        <p className="muted small">
+          Compost : environ {COMPOST.epaisseurCm} cm en surface en fin d&apos;hiver (repère britannique,{' '}
+          {sourceDe(COMPOST.source).court}).
+        </p>
+      )}
+      <p className="muted small">Notez-le dans le journal de la planche : la tâche disparaît.</p>
+    </section>
+  )
+}
+
 export default function CalendrierPage({ onSaisirGel }) {
   const donnees = useLiveQuery(async () => ({
     cultures: await db.cultures.toArray(),
     plantes: await db.plantes.toArray(),
     planches: await db.planches.toArray(),
     gel: await lireGelEnregistre(),
+    journal: await db.journal.toArray(),
   }), [])
   const [annee, setAnnee] = useState(() => new Date().getFullYear())
   const [plancheId, setPlancheId] = useState('')
@@ -172,6 +219,7 @@ export default function CalendrierPage({ onSaisirGel }) {
     <div className="page-calendrier">
       <h2>Calendrier</h2>
       <RappelGel onSaisir={onSaisirGel} />
+      <AFaire donnees={donnees} />
       {dateGelRetenue(gel) && (
         <>
           <div className="filtres-calendrier">

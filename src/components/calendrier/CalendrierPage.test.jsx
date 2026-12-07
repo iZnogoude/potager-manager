@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 // Écran Calendrier (F1.3, #13) : invitation sans date de gel, filtres, décalage conservé.
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen, cleanup, within } from '@testing-library/react'
+import { render, screen, cleanup, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import CalendrierPage from './CalendrierPage'
 import { db } from '../../db/database'
 import { enregistrerGel } from '../../gel'
 import { violations } from '../../a11y/axe'
+import { aujourdhui } from '../../journal'
 
 const ok = async c => expect(await violations(c)).toEqual([])
 const annee = new Date().getFullYear()
@@ -31,7 +32,8 @@ beforeEach(async () => {
 afterEach(cleanup)
 
 const rendre = (onSaisirGel = () => {}) => render(<CalendrierPage onSaisirGel={onSaisirGel} />)
-const titres = () => screen.queryAllByRole('heading', { level: 3 }).map(h => h.textContent)
+// titres des lignes de la frise (le titre « À faire » n'en est pas une)
+const titres = () => screen.queryAllByRole('article').map(a => within(a).getByRole('heading', { level: 3 }).textContent)
 const fiche = async () => (await screen.findByRole('heading', { name: 'Tomate — Planche A' })).closest('article')
 
 describe('écran Calendrier', () => {
@@ -86,5 +88,20 @@ describe('écran Calendrier', () => {
     await u.click(within(await fiche()).getByRole('button', { name: /Ajuster les dates/ }))
     await u.click(screen.getByRole('button', { name: 'Revenir aux dates calculées' }))
     await within(await fiche()).findByText(/du 22 avril au 29 avril/)
+  })
+})
+
+describe('à faire', () => {
+  it('une tâche disparaît dès qu\'elle est notée au journal', async () => {
+    const jour = aujourdhui()
+    const plancheId = await db.planches.add({ nom: 'Carré' })
+    const planteId = await db.plantes.add({ nom: 'Mâche', miseEnPlace: { options: [{ mode: 'semis' }] } })
+    await db.cultures.add({ plancheId, planteId, saison: Number(jour.slice(0, 4)), dateSemis: jour })
+    await db.settings.add({ key: 'gel', value: { derniere: { mediane: '04-15', quintile: null }, premiere: null, risque: 'mediane' } })
+    render(<CalendrierPage />)
+    const section = await screen.findByRole('region', { name: 'À faire' })
+    expect(section.textContent).toMatch(/Semer en place : Mâche — Carré/)
+    await db.journal.add({ plancheId, planteId, type: 'semis', date: jour })
+    await waitFor(() => expect(section.textContent).not.toMatch(/Mâche/))
   })
 })

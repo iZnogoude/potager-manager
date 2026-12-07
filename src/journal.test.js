@@ -35,6 +35,12 @@ describe('saisie d\'une entrée de journal', () => {
   })
 })
 
+describe('compost', () => {
+  it('se note sans plante', () => {
+    expect(lire({ type: 'compost', planteId: '' }).ok).toBe(true)
+  })
+})
+
 describe('bilan des récoltes', () => {
   const r = (date, planteId, quantite, unite = 'kg') => ({ type: 'recolte', date, planteId, quantite, unite })
 
