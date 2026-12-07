@@ -3,8 +3,9 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
-  arrondirPosition, periodeParDefaut, requeteOpenMeteo, analyserClimat,
+  arrondirPosition, periodeParDefaut, requeteOpenMeteo, requeteMeteoFrance, analyserClimat,
   enregistrerAnalyse, derniereAnalyse, gelPropose, lireClimatActive, activerClimat,
+  lireChoixClimat, enregistrerChoixClimat, DEPARTEMENTS_METEO_FRANCE,
 } from './index.js'
 import { db } from '../db/database.js'
 import { exporterDonnees } from '../db/sauvegarde.js'
@@ -39,7 +40,7 @@ describe('ce qui part sur le réseau', () => {
 describe('analyse sur la réponse enregistrée (référence CDC §11, point arrondi 48,8 / 2,0)', () => {
   const telecharger = async url => {
     expect(url).toBe(requeteOpenMeteo({ lat: 48.8, lon: 2 }, PERIODE_CDC).url)
-    return enregistrement
+    return Response.json(enregistrement)
   }
 
   it('retrouve les gelées de référence et calcule les autres indicateurs', async () => {
@@ -67,16 +68,67 @@ describe('analyse sur la réponse enregistrée (référence CDC §11, point arro
   })
 
   it('rend lisible une erreur de l’API ou une réponse inattendue', async () => {
-    await expect(analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => ({ error: true, reason: 'Parameter invalid' }) }))
+    await expect(analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => Response.json({ error: true, reason: 'Parameter invalid' }, { status: 400 }) }))
       .rejects.toThrow(/Open-Meteo.*Parameter invalid/)
-    await expect(analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => ({ daily: {} }) }))
+    await expect(analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => Response.json({ daily: {} }) }))
       .rejects.toThrow(/réponse inattendue/)
+  })
+})
+
+describe('source Météo-France (#27) : station la plus proche, sur l’extrait enregistré des Yvelines', () => {
+  const liste = readFileSync(new URL('./enregistrements/meteo-france-liste-Q_78.xml', import.meta.url))
+  const extrait = readFileSync(new URL('./enregistrements/meteo-france-Q_78-extrait.csv.gz', import.meta.url))
+  const appels = []
+  const telecharger = async url => {
+    appels.push(url)
+    if (url === requeteMeteoFrance('78').url) return new Response(liste)
+    if (url.endsWith('/Q_78_previous-1950-2024_RR-T-Vent.csv.gz')) return new Response(extrait)
+    return new Response('', { status: 404 })
+  }
+
+  it('n’envoie que le numéro du département ; retrouve Trappes et la référence du CDC', async () => {
+    appels.length = 0
+    const a = await analyserClimat({ source: 'meteo-france', departement: '78', position: TRAPPES, altitude: 150, periode: PERIODE_CDC, telecharger })
+    expect(appels).toEqual([
+      'https://meteofrance.s3.sbg.io.cloud.ovh.net/?list-type=2&prefix=data/synchro_ftp/BASE/QUOT/Q_78_',
+      'https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_78_previous-1950-2024_RR-T-Vent.csv.gz',
+    ])
+    expect(appels.join()).not.toMatch(/48\.|2\.0/)
+    expect(a.source).toBe('meteo-france')
+    expect(a.departement).toBe('78')
+    expect(a.station).toEqual({ num: '78621001', nom: 'TRAPPES', lat: 48.774333, lon: 2.009833, altitude: 167, distanceKm: 0, ecartAltitudeM: 17 })
+    expect(a.stationsEcartees).toEqual([])
+    expect(a.gel.derniere).toEqual({ mediane: '04-07', quintile: '04-17', extreme: '05-07', anneesAvecGel: 30 })
+  })
+
+  it('sans altitude du terrain : écart d’altitude non calculé', async () => {
+    const a = await analyserClimat({ source: 'meteo-france', departement: '78', position: TRAPPES, periode: PERIODE_CDC, telecharger })
+    expect(a.station.ecartAltitudeM).toBeNull()
+  })
+
+  it('refuse un département inconnu sans rien envoyer, et rend lisible un fichier introuvable', async () => {
+    appels.length = 0
+    await expect(analyserClimat({ source: 'meteo-france', departement: '', position: TRAPPES, telecharger })).rejects.toThrow(/département/)
+    expect(appels).toEqual([])
+    await expect(analyserClimat({ source: 'meteo-france', departement: '78', position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => new Response('', { status: 404 }) }))
+      .rejects.toThrow(/404/)
+  })
+
+  it('liste des départements sourcée, Corse au code 20', () => {
+    expect(DEPARTEMENTS_METEO_FRANCE.find(d => d.code === '78').nom).toBe('Yvelines')
+    expect(DEPARTEMENTS_METEO_FRANCE.find(d => d.code === '20').nom).toMatch(/Corse/)
+  })
+
+  it('choix de la source gardé : Open-Meteo par défaut', async () => {
+    expect(await lireChoixClimat()).toEqual({ source: 'open-meteo', departement: '' })
+    await enregistrerChoixClimat({ source: 'meteo-france', departement: '78' })
+    expect(await lireChoixClimat()).toEqual({ source: 'meteo-france', departement: '78' })
   })
 })
 
 describe('résultats gardés hors ligne', () => {
   it('table `climat` : la dernière analyse se relit et part dans l’export', async () => {
-    const a = await analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => enregistrement })
+    const a = await analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => Response.json(enregistrement) })
     await enregistrerAnalyse(a)
     expect(await derniereAnalyse()).toMatchObject({ source: 'open-meteo', gel: a.gel })
     const fichier = await exporterDonnees()

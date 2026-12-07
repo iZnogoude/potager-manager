@@ -11,3 +11,23 @@ Les tests rejouent de vraies réponses, sans réseau.
 - Réponse non modifiée.
 - Données : Open-Meteo.com (https://open-meteo.com/), réanalyse ERA5 / Copernicus,
   licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+## `meteo-france-liste-Q_78.xml`
+
+- Listage des fichiers quotidiens des Yvelines, enregistré le 2026-12-07, tel que
+  l'application le demande :
+  `https://meteofrance.s3.sbg.io.cloud.ovh.net/?list-type=2&prefix=data/synchro_ftp/BASE/QUOT/Q_78_`
+- Réponse non modifiée.
+
+## `meteo-france-Q_78-extrait.csv.gz`
+
+- Extrait de `Q_78_previous-1950-2024_RR-T-Vent.csv.gz`, téléchargé le 2026-12-07 depuis
+  le jeu « Données climatologiques de base - quotidiennes »
+  (https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes).
+- Lignes recopiées sans modification : la ligne d'en-tête, Trappes (78621001) du
+  1994-07-01 au 2024-06-30 (référence du CDC §11), et trois autres stations du
+  2018-07-01 au 2024-06-30 pour le choix de la station : Versailles-INRAE (78646002, un
+  jour sans température minimale), Toussus-le-Noble (78620001, complète) et Le Perray
+  (78486002, incomplète). Recompressé en gzip.
+- Données : Météo-France, Licence Ouverte 2.0
+  (https://www.data.gouv.fr/pages/legal/licences/etalab-2-0).

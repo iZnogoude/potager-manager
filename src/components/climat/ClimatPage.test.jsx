@@ -6,7 +6,9 @@ import userEvent from '@testing-library/user-event'
 import ClimatPage from './ClimatPage'
 import { db, setSetting, getSetting } from '../../db/database'
 import { violations } from '../../a11y/axe'
+const ok = async c => expect(await violations(c)).toEqual([])
 import enregistrement from '../../climat/enregistrements/open-meteo-48.8-2.0-1994-2024.json'
+import listeQ78 from '../../climat/enregistrements/meteo-france-liste-Q_78.xml?raw'
 
 
 beforeEach(async () => {
@@ -19,8 +21,8 @@ describe('page Climat du terrain', () => {
   it('désactivée par défaut : rien ne part, le bouton reste inactif', async () => {
     await setSetting('terrain', { nom: 'Essai', lat: 48.774333, lon: 2.009833 })
     const appels = []
-    const { container } = render(<ClimatPage telecharger={async url => { appels.push(url); return enregistrement }} />)
-    const case_ = await screen.findByRole('checkbox', { name: /Autoriser la connexion à Open-Meteo/ })
+    const { container } = render(<ClimatPage telecharger={async url => { appels.push(url); return Response.json(enregistrement) }} />)
+    const case_ = await screen.findByRole('checkbox', { name: /Autoriser la connexion à un service météo/ })
     expect(case_.checked).toBe(false)
     expect(screen.getByRole('button', { name: "Lancer l'analyse" }).disabled).toBe(true)
     expect(screen.getByText('Aucune analyse enregistrée.')).toBeTruthy()
@@ -40,7 +42,7 @@ describe('page Climat du terrain', () => {
     await setSetting('terrain', { nom: 'Essai', lat: 48.774333, lon: 2.009833 })
     await setSetting('gel', { derniere: { mediane: '04-15', quintile: null }, premiere: null, risque: 'mediane' })
     const appels = []
-    const { container } = render(<ClimatPage telecharger={async url => { appels.push(url); return enregistrement }} />)
+    const { container } = render(<ClimatPage telecharger={async url => { appels.push(url); return Response.json(enregistrement) }} />)
 
     await user.click(await screen.findByRole('checkbox', { name: /Autoriser la connexion/ }))
     // écran d'information avant envoi
@@ -68,11 +70,45 @@ describe('page Climat du terrain', () => {
     expect(await violations(container)).toEqual([])
   })
 
+  it('station Météo-France : département, ce qui part (aucune coordonnée), station, distance et écart d’altitude', async () => {
+    const user = userEvent.setup()
+    await setSetting('terrain', { nom: 'Essai', lat: 48.774333, lon: 2.009833, altitude: 150 })
+    await setSetting('climatActive', true)
+    const { readFile } = await import('node:fs/promises')
+    const extrait = await readFile(`${process.cwd()}/src/climat/enregistrements/meteo-france-Q_78-extrait.csv.gz`)
+    const appels = []
+    const telecharger = async url => {
+      appels.push(url)
+      if (url.includes('list-type=2')) return new Response(listeQ78)
+      return new Response(extrait)
+    }
+    const { container } = render(<ClimatPage telecharger={telecharger} periode={{ debut: '1994-07-01', fin: '2024-06-30', saisons: 30 }} />)
+    await user.click(await screen.findByRole('radio', { name: /Station Météo-France la plus proche/ }))
+    const dep = await screen.findByRole('combobox', { name: /Département de la station/ })
+    expect(screen.getByRole('button', { name: "Lancer l'analyse" }).disabled).toBe(true)
+    await user.selectOptions(dep, '78')
+    expect(await screen.findByText(/Le numéro du département : 78\. Aucune coordonnée/)).toBeTruthy()
+    expect(screen.getByText('meteofrance.s3.sbg.io.cloud.ovh.net')).toBeTruthy()
+    expect(appels).toEqual([])
+    await ok(container)
+
+    await user.click(screen.getByRole('button', { name: "Lancer l'analyse" }))
+    const table = await screen.findByRole('table', { name: /Dates de gelée/ }, { timeout: 5000 })
+    expect(appels).toHaveLength(2)
+    expect(appels.join()).not.toMatch(/48\.7|2\.00/)
+    expect(screen.getByText(/Station Météo-France : TRAPPES/).closest('p').textContent).toMatch(/à 0 km du terrain, altitude 167 m : 17 m plus haut que le terrain/)
+    const ligne = within(table).getByRole('rowheader', { name: 'Dernière gelée de printemps' }).closest('tr')
+    expect(ligne.textContent).toMatch(/7 avril.*17 avril.*7 mai.*30 sur 30/)
+    expect(screen.getByRole('link', { name: /Météo-France, données climatologiques/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Licence Ouverte 2.0' })).toBeTruthy()
+    await ok(container)
+  })
+
   it('affiche une erreur lisible si le service échoue, sans rien enregistrer', async () => {
     const user = userEvent.setup()
     await setSetting('terrain', { lat: 48.77, lon: 2.01 })
     await setSetting('climatActive', true)
-    render(<ClimatPage telecharger={async () => ({ error: true, reason: 'Too many requests' })} />)
+    render(<ClimatPage telecharger={async () => Response.json({ error: true, reason: 'Too many requests' }, { status: 429 })} />)
     await user.click(await screen.findByRole('button', { name: "Lancer l'analyse" }))
     expect((await screen.findByRole('alert')).textContent).toMatch(/Analyse impossible.*Too many requests/)
     expect(await db.climat.count()).toBe(0)
