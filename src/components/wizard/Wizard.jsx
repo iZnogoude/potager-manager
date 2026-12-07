@@ -152,14 +152,14 @@ function StepGPS({ data, onChange, onNext, onBack }) {
         {gpsError && <p className="field-error">{gpsError}</p>}
         <div className="field-row">
           <label>Latitude
-            <input type="number" step="0.000001" value={lat} onChange={e => setLat(e.target.value)} placeholder="43.524" />
+            <input type="number" step="0.000001" value={lat} onChange={e => setLat(e.target.value)} placeholder="48.853" />
           </label>
           <label>Longitude
-            <input type="number" step="0.000001" value={lon} onChange={e => setLon(e.target.value)} placeholder="1.082" />
+            <input type="number" step="0.000001" value={lon} onChange={e => setLon(e.target.value)} placeholder="2.349" />
           </label>
         </div>
         <label>Altitude (m)
-          <input type="number" value={alt} onChange={e => setAlt(e.target.value)} placeholder="280" />
+          <input type="number" value={alt} onChange={e => setAlt(e.target.value)} placeholder="35" />
         </label>
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
