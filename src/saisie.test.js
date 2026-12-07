@@ -86,7 +86,7 @@ describe('BORNES', () => {
 
 describe('texteSaisie', () => {
   it('reprend un nombre enregistré, et vide un champ absent ou corrompu (NaN hérité)', () => {
-    expect(texteSaisie(43.5)).toBe(43.5)
+    expect(texteSaisie(48.8)).toBe(48.8)
     expect(texteSaisie(0)).toBe(0)
     for (const v of [undefined, null, NaN, Infinity, '']) expect(texteSaisie(v)).toBe('')
   })
@@ -99,10 +99,10 @@ describe('formaterGps', () => {
     }
   })
   it('affiche latitude, longitude et altitude quand elles existent', () => {
-    expect(formaterGps({ lat: 43.5241, lon: 1.0823, altitude: 280 })).toBe('43.5241, 1.0823 · 280 m')
+    expect(formaterGps({ lat: 48.8534, lon: 2.3488, altitude: 35 })).toBe('48.8534, 2.3488 · 35 m')
   })
   it("omet l'altitude absente", () => {
-    expect(formaterGps({ lat: 43.5, lon: 1, altitude: null })).toBe('43.5000, 1.0000')
+    expect(formaterGps({ lat: 48.8, lon: 2, altitude: null })).toBe('48.8000, 2.0000')
   })
 })
 
@@ -111,11 +111,11 @@ describe('lireGps', () => {
     expect(lireGps('', '', '')).toEqual({ ok: true, valeurs: { lat: null, lon: null, altitude: null } })
   })
   it('accepte latitude et longitude, altitude facultative', () => {
-    expect(lireGps('43.5', '1,08', '')).toEqual({ ok: true, valeurs: { lat: 43.5, lon: 1.08, altitude: null } })
-    expect(lireGps('43.5', '1.08', '280').valeurs.altitude).toBe(280)
+    expect(lireGps('48.8', '2,35', '')).toEqual({ ok: true, valeurs: { lat: 48.8, lon: 2.35, altitude: null } })
+    expect(lireGps('48.8', '2.35', '35').valeurs.altitude).toBe(35)
   })
   it('refuse une latitude sans longitude, et inversement', () => {
-    for (const [a, o] of [['43.5', ''], ['', '1.08']]) {
+    for (const [a, o] of [['48.8', ''], ['', '2.35']]) {
       const r = lireGps(a, o, '')
       expect(r.ok).toBe(false)
       expect(r.message).toMatch(/latitude et la longitude/i)
