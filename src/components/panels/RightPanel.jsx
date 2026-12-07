@@ -8,10 +8,13 @@ import { supprimerCulturesDe } from '../../cultures'
 import CulturesPlanche from './CulturesPlanche'
 import JournalPlanche from './JournalPlanche'
 import ConseilPlanche from './ConseilPlanche'
+import ChoixZone from './ChoixZone'
+import SecteurEditor from './SecteurEditor'
+import { nomSecteur, decrireSecteur } from '../../zones'
 import { TYPES_PLANCHE } from '../../planches'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
-  Trees, Layers, Bird, Waves, Trash2, Save, Plus
+  Trees, Layers, Bird, Waves, Trash2, Save, Plus, Wind
 } from 'lucide-react'
 
 // ─── Section escamotable ─────────────────────────────────────────────────────
@@ -42,6 +45,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
   const [prof, setProf]     = useState(obj.profondeurCm ?? '')
   const [conn, setConn]     = useState(obj.connexion || 'nonconn')
   const [tab, setTab]       = useState('dimensions')
+  const [zone, setZone]     = useState(obj.zone ?? null)
   const [erreur, setErreur] = useState('')
 
   async function save() {
@@ -59,7 +63,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
     if (cuveIds.length > 0 && conn === 'nonconn') connexion = 'cuve'
     if (cuveIds.length === 0 && conn === 'cuve') connexion = 'nonconn'
     await db.planches.update(obj.id, {
-      nom, ...r.valeurs, connexion, type: type || null,
+      nom, ...r.valeurs, connexion, type: type || null, zone,
       niveauId: niv ? parseInt(niv) : null
     })
     await definirCuvesDePlanche(obj.id, cuveIds)
@@ -97,6 +101,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
               {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
             </select>
           </label>
+          <ChoixZone valeur={zone} onChange={setZone} />
           <ConseilPlanche type={type} largeurCm={larg} longueurCm={long} profondeurCm={prof} />
         </div>
       )}
@@ -146,6 +151,7 @@ function NiveauEditor({ obj, onSave, onDelete }) {
   const [alt, setAlt] = useState(obj.altitudeCm || 0)
   const [w, setW]     = useState(obj.w || 500)
   const [h, setH]     = useState(obj.h || 300)
+  const [zone, setZone] = useState(obj.zone ?? null)
   const [erreur, setErreur] = useState('')
 
   async function save() {
@@ -156,7 +162,7 @@ function NiveauEditor({ obj, onSave, onDelete }) {
     })
     if (!r.ok) { setErreur(r.message); return }
     setErreur('')
-    await db.niveaux.update(obj.id, { nom, ...r.valeurs })
+    await db.niveaux.update(obj.id, { nom, ...r.valeurs, zone })
     onSave()
   }
 
@@ -171,6 +177,7 @@ function NiveauEditor({ obj, onSave, onDelete }) {
         <label>Altitude (cm)<input type="number" value={alt} onChange={e => setAlt(e.target.value)}/></label>
         <label>Largeur canvas (cm)<input type="number" value={w} onChange={e => setW(e.target.value)}/></label>
         <label>Hauteur canvas (cm)<input type="number" value={h} onChange={e => setH(e.target.value)}/></label>
+        <ChoixZone valeur={zone} onChange={setZone} />
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
@@ -185,6 +192,7 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
   const [supp, setSupp]   = useState(obj.hauteurSupportCm || 0)
   const [haut, setHaut]   = useState(obj.hauteurCuveCm ?? '')
   const [niv, setNiv]     = useState(obj.niveauId || '')
+  const [zone, setZone]   = useState(obj.zone ?? null)
   const [erreur, setErreur] = useState('')
 
   const altNiv = niveaux.find(n => n.id === parseInt(niv))?.altitudeCm
@@ -198,7 +206,7 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
     })
     if (!r.ok) { setErreur(r.message); return }
     setErreur('')
-    await db.cuves.update(obj.id, { nom, ...r.valeurs, niveauId: niv ? parseInt(niv) : null })
+    await db.cuves.update(obj.id, { nom, ...r.valeurs, zone, niveauId: niv ? parseInt(niv) : null })
     onSave()
   }
 
@@ -219,6 +227,7 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
         </label>
         <label>Hauteur support (cm)<input type="number" value={supp} onChange={e => setSupp(e.target.value)}/></label>
         <label>Hauteur de la cuve (cm)<input type="number" min="0" value={haut} placeholder="à renseigner" onChange={e => setHaut(e.target.value)}/></label>
+        <ChoixZone valeur={zone} onChange={setZone} />
         <div className="pression-display">
           {fondCm === null ? 'Niveau non assigné' : `Fond de la cuve : ${fondCm} cm d'altitude`}
           <br/><small>La pression se calcule par planche raccordée (onglet irrigation de la planche).</small>
@@ -235,6 +244,7 @@ function ArbreEditor({ obj, onSave, onDelete }) {
   const [essence, setEssence] = useState(obj.essence || '')
   const [haut, setHaut]       = useState(obj.hauteurCm || 500)
   const [rayon, setRayon]     = useState(obj.rayonCouronneM || 2)
+  const [zone, setZone]       = useState(obj.zone ?? null)
   const [erreur, setErreur]   = useState('')
 
   async function save() {
@@ -244,7 +254,7 @@ function ArbreEditor({ obj, onSave, onDelete }) {
     })
     if (!r.ok) { setErreur(r.message); return }
     setErreur('')
-    await db.arbres.update(obj.id, { essence, ...r.valeurs })
+    await db.arbres.update(obj.id, { essence, ...r.valeurs, zone })
     onSave()
   }
 
@@ -261,6 +271,7 @@ function ArbreEditor({ obj, onSave, onDelete }) {
         </label>
         <label>Hauteur estimée (cm)<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
         <label>Rayon couronne (m)<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
+        <ChoixZone valeur={zone} onChange={setZone} />
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
@@ -273,6 +284,7 @@ function PoulaillerEditor({ obj, onSave }) {
   const [cap, setCap]    = useState(obj.capaciteMax || 6)
   const [surf, setSurf]  = useState(obj.surfaceInterieurM2 || 4)
   const [parc, setParc]  = useState(obj.surfaceParcours || 20)
+  const [zone, setZone]  = useState(obj.zone ?? null)
   const [erreur, setErreur] = useState('')
 
   const ponteEstimee = (obj.occupants || []).reduce((s, o) => s + (o.ponteJour || 0), 0)
@@ -285,7 +297,7 @@ function PoulaillerEditor({ obj, onSave }) {
     })
     if (!r.ok) { setErreur(r.message); return }
     setErreur('')
-    await db.poulailler.update(obj.id, r.valeurs)
+    await db.poulailler.update(obj.id, { ...r.valeurs, zone })
     onSave()
   }
 
@@ -299,6 +311,7 @@ function PoulaillerEditor({ obj, onSave }) {
         <label>Capacité max (poules)<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
         <label>Surface intérieure (m²)<input type="number" step="0.5" value={surf} onChange={e => setSurf(e.target.value)}/></label>
         <label>Surface parcours (m²)<input type="number" value={parc} onChange={e => setParc(e.target.value)}/></label>
+        <ChoixZone valeur={zone} onChange={setZone} />
         {ponteEstimee > 0 && (
           <div className="info-badge">🥚 Ponte estimée : ~{ponteEstimee.toFixed(1)} œufs/jour</div>
         )}
@@ -358,7 +371,7 @@ function EauSection({ cuves }) {
 // ─── Panneau principal ───────────────────────────────────────────────────────
 export default function RightPanel() {
   const {
-    terrain, niveaux, planches, arbres, cuves, poulailler, connexions,
+    terrain, niveaux, planches, arbres, cuves, poulailler, connexions, secteurs,
     selectedObj, selectObject, reloadTerrain
   } = useApp()
 
@@ -370,6 +383,7 @@ export default function RightPanel() {
     else if (type === 'arbre') await db.arbres.delete(id)
     else if (type === 'cuve')  await db.cuves.delete(id)
     else if (type === 'niveau') await db.niveaux.delete(id)
+    else if (type === 'secteur') await db.secteurs.delete(id)
     selectObject(null, null)
     await reloadTerrain()
   }
@@ -380,16 +394,18 @@ export default function RightPanel() {
   const selCuve       = selectedObj?.type === 'cuve'       ? cuves.find(c => c.id === selectedObj.id)    : null
   const selArbre      = selectedObj?.type === 'arbre'      ? arbres.find(a => a.id === selectedObj.id)   : null
   const selPoulailler = selectedObj?.type === 'poulailler' ? poulailler : null
+  const selSecteur    = selectedObj?.type === 'secteur'    ? secteurs.find(s => s.id === selectedObj.id) : null
 
   return (
     <div className="right-panel">
       {/* Éditeur contextuel si objet sélectionné */}
-      {(selPlanche || selNiveau || selCuve || selArbre || selPoulailler) && (
+      {(selPlanche || selNiveau || selCuve || selArbre || selPoulailler || selSecteur) && (
         <div className="panel-selected-editor">
           {selPlanche    && <PlancheEditor    key={selPlanche.id} obj={selPlanche} planches={planches} niveaux={niveaux} cuves={cuves} connexions={connexions} onSave={reloadTerrain} onDelete={deleteSelected} />}
-          {selNiveau     && <NiveauEditor     obj={selNiveau}     onSave={reloadTerrain} onDelete={deleteSelected} />}
-          {selCuve       && <CuveEditor       obj={selCuve} niveaux={niveaux} onSave={reloadTerrain} onDelete={deleteSelected} />}
-          {selArbre      && <ArbreEditor      obj={selArbre}      onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selNiveau     && <NiveauEditor key={selNiveau.id} obj={selNiveau}     onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selCuve       && <CuveEditor key={selCuve.id} obj={selCuve} niveaux={niveaux} onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selArbre      && <ArbreEditor key={selArbre.id} obj={selArbre}      onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selSecteur    && <SecteurEditor    key={selSecteur.id} obj={selSecteur} onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selPoulailler && <PoulaillerEditor obj={selPoulailler} onSave={reloadTerrain} />}
         </div>
       )}
@@ -408,12 +424,29 @@ export default function RightPanel() {
           : planches.map(p => (
             <button
               key={p.id}
-              className={`panel-list-item ${selectedObj?.id === p.id ? 'selected' : ''}`}
+              className={`panel-list-item ${selectedObj?.type === 'planche' && selectedObj.id === p.id ? 'selected' : ''}`}
               onClick={() => selectObject('planche', p.id)}
             >
               <LayoutGrid size={12}/>
               <span>{p.nom}</span>
               <div className={`conn-dot ${p.connexion || 'nonconn'}`} />
+            </button>
+          ))
+        }
+      </Section>
+
+      <Section title="SECTEURS" icon={Wind}>
+        {secteurs.length === 0
+          ? <p className="panel-empty">Aucun secteur. Ajoutez vent, soleil, eau ou gel avec le bouton +.</p>
+          : secteurs.map(s => (
+            <button
+              key={s.id}
+              className={`panel-list-item ${selectedObj?.type === 'secteur' && selectedObj.id === s.id ? 'selected' : ''}`}
+              onClick={() => selectObject('secteur', s.id)}
+            >
+              <Wind size={11}/>
+              <span>{nomSecteur(s)}</span>
+              <span className="muted">{decrireSecteur(s)}</span>
             </button>
           ))
         }
@@ -426,7 +459,7 @@ export default function RightPanel() {
             <span className="env-sublabel"><Layers size={11}/> Niveaux</span>
             {niveaux.map(n => (
               <button key={n.id}
-                className={`panel-list-item ${selectedObj?.id === n.id ? 'selected' : ''}`}
+                className={`panel-list-item ${selectedObj?.type === 'niveau' && selectedObj.id === n.id ? 'selected' : ''}`}
                 onClick={() => selectObject('niveau', n.id)}
               >
                 <Layers size={11}/>
@@ -442,7 +475,7 @@ export default function RightPanel() {
             <span className="env-sublabel"><Trees size={11}/> Arbres</span>
             {arbres.map(a => (
               <button key={a.id}
-                className={`panel-list-item ${selectedObj?.id === a.id ? 'selected' : ''}`}
+                className={`panel-list-item ${selectedObj?.type === 'arbre' && selectedObj.id === a.id ? 'selected' : ''}`}
                 onClick={() => selectObject('arbre', a.id)}
               >
                 <Trees size={11}/>
@@ -471,7 +504,7 @@ export default function RightPanel() {
             <span className="env-sublabel"><Waves size={11}/> Cuves IBC</span>
             {cuves.map(c => (
               <button key={c.id}
-                className={`panel-list-item ${selectedObj?.id === c.id ? 'selected' : ''}`}
+                className={`panel-list-item ${selectedObj?.type === 'cuve' && selectedObj.id === c.id ? 'selected' : ''}`}
                 onClick={() => selectObject('cuve', c.id)}
               >
                 <Waves size={11}/>

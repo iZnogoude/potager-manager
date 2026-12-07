@@ -95,6 +95,22 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
     await u.click(screen.getByRole('button', { name: /Enregistrer/ }))
     await waitFor(async () => expect((await db.planches.toArray())[0]).toMatchObject({ type: 'bac', profondeurCm: 35 }))
   })
+  it('secteurs : ajout, saisie, zone d’un élément', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Ajouter un objet/ }))
+    await u.click(screen.getByRole('button', { name: /Secteur : vent/ }))
+    await u.click(await screen.findByRole('button', { name: /Vent dominant/ }))
+    await u.selectOptions(screen.getByLabelText('Le vent vient de'), 'Nord-ouest')
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: /Enregistrer/ }))
+    await waitFor(async () => expect((await db.secteurs.toArray())[0]).toMatchObject({ type: 'vent', direction: 315 }))
+    await u.click(screen.getByRole('button', { name: /Chêne/ }))
+    await u.selectOptions(screen.getByLabelText(/Zone \(fréquence de visite\)/), '3')
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: /Enregistrer/ }))
+    await waitFor(async () => expect((await db.arbres.toArray())[0].zone).toBe(3))
+  })
   for (const [type, nom] of [['arbre', /Chêne/], ['cuve', /Cuve 1/], ['niveau', /Bas/]]) {
     it(`éditeur ${type}`, async () => {
       await terrainPret()

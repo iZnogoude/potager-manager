@@ -64,7 +64,7 @@
   display: flex; align-items: center; gap: var(--s2);
   width: 100%; padding: var(--s2) var(--s3);
   background: none; border: none; cursor: pointer;
-  color: var(--text-1); font-size: 13px;
+  color: var(--text-1); font-size: 13px; white-space: nowrap; text-align: left;
   transition: background 0.1s;
 }
 .toolbar-dropdown button:hover { background: var(--bg-3); color: var(--text-0) }
