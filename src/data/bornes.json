@@ -23,5 +23,9 @@
   "profondeurSemisCm":   { "libelle": "Profondeur de semis", "min": 0, "max": 100, "unite": "cm" },
   "dureeLeveeJours":     { "libelle": "Durée de levée", "min": 1, "max": 365, "unite": "jours" },
   "dureeRecolteJours":   { "libelle": "Durée jusqu'à la récolte", "min": 1, "max": 730, "unite": "jours" },
-  "coefficientCultural": { "libelle": "Coefficient cultural (Kc)", "min": 0, "max": 2, "unite": "" }
+  "coefficientCultural": { "libelle": "Coefficient cultural (Kc)", "min": 0, "max": 2, "unite": "" },
+  "saison":              { "libelle": "Saison (année)", "min": 2000, "max": 2100, "unite": "" },
+  "quantitePlants":      { "libelle": "Quantité", "min": 1, "max": 100000, "unite": "plants" },
+  "surfaceCultureM2":    { "libelle": "Surface cultivée", "min": 0.01, "max": 100000, "unite": "m²" },
+  "voisinageCm":         { "libelle": "Distance de voisinage", "min": 0, "max": 2000, "unite": "cm" }
 }

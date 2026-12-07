@@ -73,6 +73,7 @@ function LigneFiche({ plante, champ, libelle, rendu }) {
 
 function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
   const [confirmer, setConfirmer] = useState(null) // 'retrait' | 'suppression'
+  const [refus, setRefus] = useState('')
   const anciennes = Object.entries(plante).filter(([k, v]) => !CHAMPS_CONNUS.has(k) && v !== null && v !== undefined)
 
   async function retirer(retiree) {
@@ -81,6 +82,12 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
     if (retiree) onRetour()
   }
   async function supprimer() {
+    // Une plante cultivée ne se supprime pas : ses cultures perdraient leur nom
+    if (await db.cultures.where('planteId').equals(plante.id).count()) {
+      setRefus('Cette plante est cultivée dans une planche : retirez d\'abord ces cultures.')
+      setConfirmer(null)
+      return
+    }
     await db.plantes.delete(plante.id)
     onRetour()
   }
@@ -130,6 +137,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
           <button className="btn-ghost" onClick={() => setConfirmer('suppression')}><Trash2 size={14} aria-hidden="true"/> Supprimer la plante</button>
         )}
       </div>
+      {refus && <p className="field-error" role="alert">{refus}</p>}
       {confirmer && (
         <div className="sauvegarde-confirmation" role="group" aria-label="Confirmation">
           <p className="warn-text small">

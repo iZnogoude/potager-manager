@@ -45,6 +45,11 @@ export const SCHEMAS = [
     stores: { associations: '++id, cle, *planteIds, origine' },
     upgrade: upgradeV3,
   },
+  {
+    // Cultures par planche (F1.1, #12) : nouvelle table, aucune donnée à transformer.
+    version: 4,
+    stores: { cultures: '++id, plancheId, planteId, saison' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

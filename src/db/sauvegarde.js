@@ -131,6 +131,7 @@ export async function migrerSauvegarde(fichier, schemas = SCHEMAS) {
 // correspond à aucune ligne (dans une liste d'identifiants, il est retiré).
 // `refsTypees` : couples [champ id, champ type] (table `connexions`) ; une ligne dont
 // une référence ne se traduit pas est écartée.
+// `requis` : références sans lesquelles la ligne n'a pas de sens ; elle est alors écartée.
 // Toute nouvelle table du schéma doit recevoir sa règle ici (un test le vérifie).
 const cleAssociation = a => (a.cle ? `cle:${a.cle}` : [
   [String(a.plantes1Ids ?? a.plante1Id ?? a.plante1), String(a.plantes2Ids ?? a.plante2Id ?? a.plante2)].sort().join('|'),
@@ -148,6 +149,7 @@ export const REGLES_FUSION = {
   plantes:          { type: 'catalogue', cle: p => (p.cle ? `cle:${p.cle}` : `nom:${p.nom}`) },
   races:            { type: 'catalogue', cle: r => r.nom },
   associations:     { type: 'catalogue', cle: cleAssociation, refs: { plantes1Ids: 'plantes', plantes2Ids: 'plantes', planteIds: 'plantes' } },
+  cultures:         { type: 'ajout', refs: { plancheId: 'planches', planteId: 'plantes' }, requis: ['plancheId', 'planteId'] },
   connexions:       { type: 'ajout', refsTypees: [['sourceId', 'sourceType'], ['cibleId', 'cibleType']] },
 }
 
@@ -182,7 +184,7 @@ async function fusionner(base, donnees) {
         if (Array.isArray(ligne[champ])) ligne[champ] = ligne[champ].map(traduire).filter(v => v !== null)
         else ligne[champ] = traduire(ligne[champ])
       }
-      let ecartee = false
+      let ecartee = (regle.requis ?? []).some(champ => ligne[champ] === null || ligne[champ] === undefined)
       for (const [champId, champType] of regle.refsTypees ?? []) {
         const nouvel = correspondances[TABLE_DU_TYPE[ligne[champType]]]?.get(ligne[champId])
         if (nouvel === undefined) ecartee = true
@@ -251,6 +253,7 @@ const LIBELLES = [
   ['plantes', 'plante', 'plantes'],
   ['races', 'race de poule', 'races de poules'],
   ['associations', 'association', 'associations'],
+  ['cultures', 'culture', 'cultures'],
 ]
 
 /** Résumé lisible du contenu d'un fichier (« 2 niveaux, 5 planches… »). */

@@ -152,3 +152,16 @@
 .raccord-check input { width: auto; margin: 0 }
 .raccord-pression { font-size: 11px; color: var(--text-2); line-height: 1.4; padding-left: 22px }
 .pression-display small { font-weight: 400; color: var(--text-2) }
+
+/* ── Cultures d'une planche (F1.1) et alertes d'association (F1.4) ── */
+.liste-cultures { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); font-size: 12px; }
+.culture-ligne { display: flex; align-items: center; gap: var(--s2); }
+.culture-ligne span { flex: 1; }
+.alertes-association { display: flex; flex-direction: column; gap: var(--s2); }
+.alerte-association {
+  border: 1px solid var(--border); border-left: 3px solid var(--amber-0);
+  border-radius: var(--r1); padding: var(--s2); font-size: 11px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.alerte-prouve, .alerte-reconnu { border-left-color: var(--danger); }
+.alerte-non-source { border-left-color: var(--text-3); }

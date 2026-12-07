@@ -4,6 +4,8 @@ import { db } from '../../db/database'
 import { definirCuvesDePlanche, supprimerConnexionsDe } from '../../db/connexions'
 import { calculerPressionPlanche, decrirePression } from '../../hydraulique'
 import { BORNES, lireChamps } from '../../saisie'
+import { supprimerCulturesDe } from '../../cultures'
+import CulturesPlanche from './CulturesPlanche'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus
@@ -25,7 +27,7 @@ function Section({ title, icon: Icon, children, defaultOpen = true }) {
 }
 
 // ─── Éditeur Planche ─────────────────────────────────────────────────────────
-function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
+function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDelete }) {
   const [nom, setNom]       = useState(obj.nom || '')
   const [niv, setNiv]       = useState(obj.niveauId || '')
   const [cuveIds, setCuveIds] = useState(
@@ -83,11 +85,7 @@ function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
           </label>
         </div>
       )}
-      {tab === 'cultures' && (
-        <div className="editor-fields">
-          <p className="editor-hint">Cultures disponibles dans la prochaine version.</p>
-        </div>
-      )}
+      {tab === 'cultures' && <CulturesPlanche planche={obj} planches={planches} />}
       {tab === 'irrigation' && (
         <div className="editor-fields">
           <label>Connexion eau
@@ -120,7 +118,8 @@ function PlancheEditor({ obj, niveaux, cuves, connexions, onSave, onDelete }) {
         </div>
       )}
       {erreur && <p className="field-error">{erreur}</p>}
-      <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      {/* Les cultures s'enregistrent une à une, avec leur propre bouton */}
+      {tab !== 'cultures' && <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>}
     </div>
   )
 }
@@ -351,7 +350,7 @@ export default function RightPanel() {
     if (!selectedObj) return
     const { type, id } = selectedObj
     if (type === 'planche' || type === 'cuve') await supprimerConnexionsDe(type, id)
-    if (type === 'planche')    await db.planches.delete(id)
+    if (type === 'planche')    { await supprimerCulturesDe(id); await db.planches.delete(id) }
     else if (type === 'arbre') await db.arbres.delete(id)
     else if (type === 'cuve')  await db.cuves.delete(id)
     else if (type === 'niveau') await db.niveaux.delete(id)
@@ -371,7 +370,7 @@ export default function RightPanel() {
       {/* Éditeur contextuel si objet sélectionné */}
       {(selPlanche || selNiveau || selCuve || selArbre || selPoulailler) && (
         <div className="panel-selected-editor">
-          {selPlanche    && <PlancheEditor    key={selPlanche.id} obj={selPlanche} niveaux={niveaux} cuves={cuves} connexions={connexions} onSave={reloadTerrain} onDelete={deleteSelected} />}
+          {selPlanche    && <PlancheEditor    key={selPlanche.id} obj={selPlanche} planches={planches} niveaux={niveaux} cuves={cuves} connexions={connexions} onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selNiveau     && <NiveauEditor     obj={selNiveau}     onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selCuve       && <CuveEditor       obj={selCuve} niveaux={niveaux} onSave={reloadTerrain} onDelete={deleteSelected} />}
           {selArbre      && <ArbreEditor      obj={selArbre}      onSave={reloadTerrain} onDelete={deleteSelected} />}
