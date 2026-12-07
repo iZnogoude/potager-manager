@@ -295,6 +295,9 @@ champs du catalogue (F1.2), `materielArrosage.pressionMin`, `.pressionMax`, `.so
 et lien matériel → planche (F1.11), `planRotation` (F1.6), `sol` (diagnostic, F1.12).
 Pour P2 : `climat` (F2.5), `semences` (F2.7).
 
+Schéma 9 (#19) : table `ravageurs` (fiches ravageurs, maladies et auxiliaires, remplie
+depuis `src/data/ravageurs.json`, liée aux plantes).
+
 Schéma 2 (#9) : `plantes` gagne `cle` (identifiant de la fiche du catalogue), `origine`
 (`catalogue` ou `jardinier`), `modifie` (fiche corrigée par le jardinier) et `retiree` ;
 chaque valeur de jardinage y est un objet portant sa `source`. Les anciennes plantes de

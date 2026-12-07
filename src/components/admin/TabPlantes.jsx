@@ -11,6 +11,7 @@ import {
 } from '../../catalogue/format'
 import { BORNES, lireNombre } from '../../saisie'
 import RappelGel from '../gel/RappelGel'
+import SantePlante from '../sante/FichesSante'
 
 // ─── Onglet Plantes : catalogue sourcé et plantes du jardinier (CDC F1.2, #9) ──
 
@@ -126,6 +127,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
           </ul>
         </section>
       )}
+      <SantePlante planteId={plante.id} niveau="h4" />
       <div className="admin-actions">
         <button className="btn-secondary" onClick={onCorriger}><Pencil size={14} aria-hidden="true"/> Corriger la fiche</button>
         {plante.origine === 'catalogue' && plante.modifie && (

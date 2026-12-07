@@ -19,6 +19,9 @@
   letter-spacing: 0.02em;
 }
 
+/* Sur téléphone, le nom cède la place aux boutons de page */
+@media (max-width: 480px) { .brand-name { display: none } }
+
 .toolbar-nav {
   display: flex; gap: 2px;
   background: var(--bg-0); border-radius: var(--r2);

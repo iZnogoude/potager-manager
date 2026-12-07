@@ -88,6 +88,11 @@ npm run lint        # ESLint (React, hooks)
   preuve, l'affirmation, ce que la source montre vraiment (`constat`) et la source. Une
   association incomplète est refusée au chargement. Une tradition n'est jamais écrite
   comme un fait : l'écran ajoute « Selon la tradition (non démontré) ».
+  Les fiches ravageurs, maladies et auxiliaires vivent dans `src/data/ravageurs.json` :
+  textes rédigés pour le projet (jamais copiés), plantes touchées par leur `cle`, seulement
+  celles que la source désigne, `page` lue chez la source, et un niveau de preuve par
+  méthode. Un remède que la source dit non démontré est une `tradition`. Pas de pesticide
+  minéral (cuivre, soufre). Un auxiliaire cite les ravageurs qu'il combat (`contre`).
 - **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.

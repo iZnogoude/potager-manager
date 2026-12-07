@@ -1,0 +1,555 @@
+{
+  "fiches": [
+    {
+      "cle": "pucerons", "categorie": "ravageur", "nom": "Pucerons", "latin": "Aphis gossypii, Myzus persicae",
+      "source": "snhf-ja", "page": "melon-puceron-vert/",
+      "plantes": ["melon"],
+      "hotes": "La fiche lue porte sur le melon.",
+      "reconnaitre": [
+        "Colonies de petits insectes verts, sans ailes ; les adultes ailés sont plus grands, tachés de noir.",
+        "Feuilles enroulées ou recroquevillées.",
+        "Miellat collant, parfois couvert d'un dépôt noir (fumagine).",
+        "Le plus grave : ils transmettent des virus."
+      ],
+      "methodes": [
+        { "texte": "Garder des fleurs à pollen (phacélie, orties) pour attirer les auxiliaires.", "niveau": "reconnu" },
+        { "texte": "Planter des capucines comme plantes pièges.", "niveau": "reconnu" },
+        { "texte": "Traiter au savon noir, signalé comme très efficace.", "niveau": "reconnu" },
+        { "texte": "Introduire des larves de coccinelles du commerce, en choisissant une espèce indigène.", "niveau": "reconnu" },
+        { "texte": "Macérations d'ortie, de fougère ou de mélisse : efficacité non démontrée.", "niveau": "tradition" }
+      ],
+      "remarque": "Des punaises prédatrices s'en nourrissent aussi."
+    },
+    {
+      "cle": "limaces", "categorie": "ravageur", "nom": "Limaces", "latin": "Arion hortensis",
+      "source": "snhf-ja", "page": "limace-des-jardins/",
+      "plantes": ["laitue"], "largeSpectre": true,
+      "hotes": "Très nombreuses cultures, surtout les légumes à feuilles.",
+      "reconnaitre": [
+        "Trous et encoches au bord des feuilles, nervures épargnées.",
+        "Traces visqueuses et mucus séché.",
+        "Adulte noirâtre de 3 à 4 cm, actif la nuit ; œufs de 2 mm par 10 à 50 dans le sol."
+      ],
+      "favorise": "Pluie, rosée, arrosages fréquents, plus de 10 °C, sol motteux ou pierreux, jeunes cultures. Le gel sous −3 °C et la longue sécheresse les freinent.",
+      "methodes": [
+        { "texte": "Détruire les restes de la culture précédente au moins un mois avant de replanter.", "niveau": "reconnu" },
+        { "texte": "Biner en été pour faire remonter les œufs.", "niveau": "reconnu" },
+        { "texte": "Poser des pièges-abris (tuile retournée, planche) et ramasser à la main.", "niveau": "reconnu" },
+        { "texte": "Entourer les rangs de laitues de sciure, cendres, coquilles d'œufs, paillettes de lin ou fougères.", "niveau": "reconnu" },
+        { "texte": "Nématodes parasites des limaces, vendus dans le commerce, à introduire avec précaution.", "niveau": "reconnu" }
+      ],
+      "remarque": "Les orvets et les grenouilles les mangent aussi. Pas de piège à bière : les carabes s'y noient."
+    },
+    {
+      "cle": "mouche-carotte", "categorie": "ravageur", "nom": "Mouche de la carotte", "latin": "Psila rosae",
+      "source": "snhf-ja", "page": "carotte-mouche-de-carotte/",
+      "plantes": ["carotte", "celeri", "panais", "persil"],
+      "reconnaitre": [
+        "Asticots blanc jaunâtre de 6 à 7 mm qui creusent des galeries dans les racines (goût amer, pourriture).",
+        "Feuillage qui jaunit ou rougit, croissance ralentie.",
+        "Dégâts de juin à novembre (deux générations)."
+      ],
+      "methodes": [
+        { "texte": "Couvrir d'un filet anti-insectes fin. Il ne sert à rien si la parcelle a été attaquée l'année précédente.", "niveau": "reconnu" },
+        { "texte": "Faire tourner avec des cultures non sensibles : ail, oignon, poireau, ciboulette.", "niveau": "reconnu" },
+        { "texte": "Aérer entre les rangs.", "niveau": "reconnu" },
+        { "texte": "Éloigner persil, fenouil, céleri et aneth, qui attirent la mouche.", "niveau": "reconnu" },
+        { "texte": "Arracher et éliminer les plants attaqués.", "niveau": "reconnu" },
+        { "texte": "Semer près d'oignons ou de poireaux, qui sembleraient l'éloigner.", "niveau": "tradition" },
+        { "texte": "Infusion de lavande ou de tanaisie, macération d'absinthe : efficacité non démontrée.", "niveau": "tradition" }
+      ]
+    },
+    {
+      "cle": "pieride-chou", "categorie": "ravageur", "nom": "Piéride du chou", "latin": "Pieris brassicae",
+      "source": "snhf-ja", "page": "chou-pieride/",
+      "plantes": ["chou", "chou-fleur", "navet", "radis", "capucine"],
+      "reconnaitre": [
+        "Chenilles vert grisâtre veloutées de 4 à 5 cm qui ne laissent souvent que les nervures.",
+        "Œufs jaunes en paquets de 20 à 40 sous les feuilles.",
+        "Papillons blancs en mai puis en août ; dégâts surtout d'août à octobre."
+      ],
+      "methodes": [
+        { "texte": "Surveiller et écraser à la main les œufs et les jeunes chenilles.", "niveau": "reconnu" },
+        { "texte": "Planter bourrache, sauge ou romarin près des choux comme répulsifs (aucune étude citée).", "niveau": "tradition" }
+      ],
+      "remarque": "La fiche ne connaît aucun moyen de biocontrôle."
+    },
+    {
+      "cle": "doryphore", "categorie": "ravageur", "nom": "Doryphore", "latin": "Leptinotarsa decemlineata",
+      "source": "snhf-ja", "page": "pomme-de-terre-doryphore/",
+      "plantes": ["pomme-de-terre", "aubergine", "tomate"],
+      "reconnaitre": [
+        "Coléoptères rayés et leurs larves qui dévorent le feuillage.",
+        "Adultes, larves et œufs présents en même temps à partir d'avril."
+      ],
+      "favorise": "Les adultes sortent au printemps quand le sol atteint 14 °C.",
+      "methodes": [
+        { "texte": "Ramasser et détruire à la main adultes, larves et œufs.", "niveau": "reconnu" },
+        { "texte": "Planter tôt, et surveiller les aubergines et tomates tardives.", "niveau": "reconnu" },
+        { "texte": "Faire tourner les cultures : pas de pommes de terre au même endroit chaque année.", "niveau": "reconnu" },
+        { "texte": "Supprimer les repousses de pommes de terre et les morelles, datura, physalis, lyciet et tabac proches.", "niveau": "reconnu" }
+      ],
+      "remarque": "La fiche ne connaît aucun moyen de biocontrôle."
+    },
+    {
+      "cle": "altises", "categorie": "ravageur", "nom": "Altises", "latin": "Phyllotreta spp.",
+      "source": "snhf-ja", "page": "radis-altise/",
+      "plantes": ["radis", "navet", "chou", "chou-fleur", "brocoli", "chou-de-bruxelles", "chou-frise", "chou-rave"],
+      "reconnaitre": [
+        "Petits coléoptères d'environ 3 mm qui sautent ou tombent dès qu'on touche la plante.",
+        "Petits trous ronds dans les feuilles, dès la levée."
+      ],
+      "favorise": "Chaleur et temps sec.",
+      "methodes": [
+        { "texte": "Poser un voile anti-insectes à mailles très fines avant les attaques : la méthode la plus efficace selon la fiche.", "niveau": "reconnu" },
+        { "texte": "Bassiner régulièrement par temps chaud.", "niveau": "reconnu" },
+        { "texte": "Sarcler entre les plants.", "niveau": "reconnu" },
+        { "texte": "Infusion de tanaisie ou d'absinthe, purin d'ortie : efficacité non démontrée.", "niveau": "tradition" }
+      ],
+      "remarque": "Les oiseaux et les crapauds les mangent."
+    },
+    {
+      "cle": "cecidomyie-chou", "categorie": "ravageur", "nom": "Cécidomyie du chou-fleur", "latin": "Contarinia nasturtii",
+      "source": "snhf-ja", "page": "cecidomyie-du-chou-fleur-ravageur/",
+      "plantes": ["chou-fleur", "brocoli", "chou", "radis"],
+      "reconnaitre": [
+        "Feuilles incurvées et boursouflées, pomme qui ne se forme pas.",
+        "Petites larves au point de croissance ; les adultes (moins de 2 mm) se voient à peine.",
+        "Les mêmes déformations peuvent venir d'une forte chaleur ou d'une carence."
+      ],
+      "favorise": "Humidité. Trois générations de mai au début de l'automne.",
+      "methodes": [
+        { "texte": "Rotation des choux et radis sur 3 ans : l'insecte hiverne dans le sol.", "niveau": "reconnu" }
+      ],
+      "remarque": "Des petites guêpes parasitent les larves, sans suffire à elles seules."
+    },
+    {
+      "cle": "punaises-chou", "categorie": "ravageur", "nom": "Punaises du chou", "latin": "Eurydema spp.",
+      "source": "snhf-ja", "page": "punaises-du-chou/",
+      "plantes": ["chou", "radis", "navet"],
+      "reconnaitre": [
+        "Punaises rouges et noires de moins d'1 cm (larves jaunes et noires).",
+        "Feuilles qui blanchissent aux piqûres, croissance ralentie.",
+        "Les « gendarmes » rouges et noirs ne font pas de dégâts sur le chou."
+      ],
+      "favorise": "Temps chaud.",
+      "methodes": [
+        { "texte": "Les retirer à la main sans les écraser.", "niveau": "reconnu" },
+        { "texte": "Poser un filet anti-insectes.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "aleurodes-chou", "categorie": "ravageur", "nom": "Aleurode du chou", "latin": "Aleyrodes proletella",
+      "source": "snhf-ja", "page": "chou-aleurodes/",
+      "plantes": ["chou", "chou-fleur", "brocoli", "chou-de-bruxelles", "chou-frise", "chou-rave", "navet", "radis", "fraisier"],
+      "reconnaitre": [
+        "Minuscules « mouches blanches » (1,5 mm) qui s'envolent quand on touche la plante.",
+        "Larves immobiles au revers des jeunes feuilles.",
+        "Miellat et dépôt noir (fumagine), croissance ralentie."
+      ],
+      "favorise": "Plus de 20 °C. Les adultes passent l'hiver.",
+      "methodes": [
+        { "texte": "Poser des pièges jaunes englués et secouer les feuilles par temps ensoleillé.", "niveau": "reconnu" },
+        { "texte": "Arroser le feuillage des plantes peu sensibles aux champignons.", "niveau": "reconnu" },
+        { "texte": "Supprimer amarante, laiteron et chénopode blanc, qui l'hébergent.", "niveau": "reconnu" },
+        { "texte": "Favoriser les auxiliaires qui pondent dans les larves.", "niveau": "reconnu" }
+      ],
+      "remarque": "La petite guêpe Encarsia formosa ne suffit pas à contrôler une infestation."
+    },
+    {
+      "cle": "thrips", "categorie": "ravageur", "nom": "Thrips", "latin": "Thrips tabaci",
+      "source": "snhf-ja", "page": "poireau-thrips/",
+      "plantes": ["poireau", "oignon", "oignon-bulbilles", "oignon-blanc"],
+      "reconnaitre": [
+        "Taches allongées blanc grisâtre ou argentées sur les jeunes feuilles.",
+        "Bouts de feuilles nécrosés, petits points noirs (déjections).",
+        "Insectes d'environ 1 mm."
+      ],
+      "favorise": "Chaleur et air sec ; les fortes pluies et l'aspersion en tuent beaucoup.",
+      "methodes": [
+        { "texte": "Poser des pièges bleus englués.", "niveau": "reconnu" },
+        { "texte": "Si la culture supporte l'humidité, fractionner les arrosages et asperger le dessous des feuilles.", "niveau": "reconnu" },
+        { "texte": "Ne pas enchaîner poireaux et oignons plusieurs années de suite.", "niveau": "reconnu" }
+      ],
+      "remarque": "Les auxiliaires qui les chassent sont peu adaptés au plein air, selon la fiche."
+    },
+    {
+      "cle": "pegomyie", "categorie": "ravageur", "nom": "Pégomyie de la betterave", "latin": "Pegomya betae",
+      "source": "snhf-ja", "page": "betterave-pegomyie/",
+      "plantes": ["betterave", "epinard", "blette"],
+      "reconnaitre": [
+        "Taches rondes grises bordées de rouge, puis galeries dans l'épaisseur des feuilles.",
+        "Feuilles qui sèchent et brunissent ; les jeunes plants peuvent mourir."
+      ],
+      "favorise": "Ponte par temps sec à partir de 15 °C, de mai à juin pour la première génération.",
+      "methodes": [
+        { "texte": "Désherber le chénopode blanc et l'arroche sauvage.", "niveau": "reconnu" },
+        { "texte": "Favoriser les petites guêpes parasitoïdes.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "mildiou-tomate", "categorie": "maladie", "nom": "Mildiou de la tomate", "latin": "Phytophthora infestans, P. parasitica",
+      "source": "snhf-ja", "page": "tomate-mildiou/",
+      "plantes": ["tomate", "pomme-de-terre", "aubergine", "poivron"],
+      "reconnaitre": [
+        "Taches jaunes puis brunes sur les feuilles, qui sèchent vite ; grandes taches brunes sur les tiges.",
+        "Fruits marbrés de brun et bosselés.",
+        "Ne pas confondre avec le « cul noir » (calcium et arrosage irrégulier)."
+      ],
+      "favorise": "10 à 25 °C et feuillage mouillé (orages, rosée, aspersion le soir). Risque d'avril à octobre.",
+      "methodes": [
+        { "texte": "Choisir des variétés tolérantes.", "niveau": "reconnu" },
+        { "texte": "Arroser au pied, jamais en pluie le soir.", "niveau": "reconnu" },
+        { "texte": "Planter en plein soleil, espacer, effeuiller et abriter de la pluie.", "niveau": "reconnu" },
+        { "texte": "Retirer les parties malades.", "niveau": "reconnu" },
+        { "texte": "Éloigner des pommes de terre et faire tourner les cultures.", "niveau": "reconnu" },
+        { "texte": "Décoction de prêle en préventif : efficacité non démontrée.", "niveau": "tradition" },
+        { "texte": "Traverser la tige avec un fil de cuivre : aucune efficacité démontrée.", "niveau": "mythe" }
+      ]
+    },
+    {
+      "cle": "mildiou-pomme-de-terre", "categorie": "maladie", "nom": "Mildiou de la pomme de terre", "latin": "Phytophthora infestans",
+      "source": "snhf-ja", "page": "pomme-de-terre-mildiou/",
+      "plantes": ["pomme-de-terre", "tomate"],
+      "hotes": "Aussi d'autres plantes de la famille de la tomate (solanacées).",
+      "reconnaitre": [
+        "Taches huileuses à centre noirâtre ; la feuille se recroqueville.",
+        "Duvet blanchâtre par temps très humide.",
+        "Pourriture brune des tubercules, qui se déclare en conservation."
+      ],
+      "favorise": "10 à 25 °C, humidité de plus de 90 %, d'avril à octobre. Attaques parfois foudroyantes.",
+      "methodes": [
+        { "texte": "Choisir des plants certifiés de variétés tolérantes.", "niveau": "reconnu" },
+        { "texte": "Arroser le matin par beau temps, espacer et sarcler.", "niveau": "reconnu" },
+        { "texte": "Éloigner des tomates et faire tourner les cultures.", "niveau": "reconnu" },
+        { "texte": "Retirer et détruire les premières feuilles atteintes.", "niveau": "reconnu" },
+        { "texte": "Décoction de prêle en préventif : efficacité non démontrée.", "niveau": "tradition" }
+      ]
+    },
+    {
+      "cle": "mildiou-oignon", "categorie": "maladie", "nom": "Mildiou de l'oignon", "latin": "Peronospora destructor",
+      "source": "snhf-ja", "page": "oignon-mildiou/",
+      "plantes": ["oignon", "oignon-bulbilles", "oignon-blanc"],
+      "reconnaitre": [
+        "Taches allongées jaunâtres, d'abord sur les feuilles du bas.",
+        "Feutrage violacé ; feuilles déformées qui fanent."
+      ],
+      "favorise": "Pluie ou brouillard, surtout entre 11 et 13 °C. Se transmet par les bulbilles et les débris.",
+      "methodes": [
+        { "texte": "Choisir des variétés peu sensibles.", "niveau": "reconnu" },
+        { "texte": "Espacer, aérer et sarcler.", "niveau": "reconnu" },
+        { "texte": "Ne pas mouiller le feuillage ; arroser le matin par beau temps.", "niveau": "reconnu" },
+        { "texte": "Bicarbonate de soude en curatif, 3 à 10 g par litre.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "oidium-pois", "categorie": "maladie", "nom": "Oïdium du pois", "latin": "Erysiphe polygoni f. sp. pisi",
+      "source": "snhf-ja", "page": "petit-pois-oidium/",
+      "plantes": ["pois"],
+      "reconnaitre": [
+        "Taches blanches poudreuses, d'abord sur les vieilles feuilles, puis sur tiges et gousses."
+      ],
+      "favorise": "16 à 28 °C, temps sec et nuits humides. Les cultures tardives sont plus exposées.",
+      "methodes": [
+        { "texte": "Choisir des variétés résistantes ou tolérantes.", "niveau": "reconnu" },
+        { "texte": "Éviter les semis serrés et les excès d'azote.", "niveau": "reconnu" },
+        { "texte": "Arroser le matin au soleil, sans aspersion par temps couvert.", "niveau": "reconnu" },
+        { "texte": "Retirer les premières feuilles atteintes et détruire les restes en fin de culture.", "niveau": "reconnu" },
+        { "texte": "Faire tourner les cultures ; éliminer séneçon et laiteron.", "niveau": "reconnu" },
+        { "texte": "Décoction de prêle, qui pourrait renforcer les défenses.", "niveau": "tradition" }
+      ]
+    },
+    {
+      "cle": "mildiou-haricot", "categorie": "maladie", "nom": "Mildiou du haricot", "latin": "Phytophthora phaseoli",
+      "source": "snhf-ja", "page": "mildiou-du-haricot/",
+      "plantes": ["haricot-vert"],
+      "reconnaitre": [
+        "Taches jaunâtres souvent bordées de rouge, feutrage blanc au revers.",
+        "Lésions sur les gousses ; la végétation peut disparaître en quelques jours."
+      ],
+      "favorise": "Chaleur et eau (orages d'été), plants ombragés.",
+      "methodes": [
+        { "texte": "Rotation des cultures et espacement pour que les feuilles sèchent.", "niveau": "reconnu" },
+        { "texte": "Arroser au pied.", "niveau": "reconnu" },
+        { "texte": "Désinfecter les outils ; retirer et détruire les parties malades.", "niveau": "reconnu" },
+        { "texte": "Bicarbonate de soude en curatif dès les premiers signes, 3 à 10 g par litre.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "mildiou-cucurbitacees", "categorie": "maladie", "nom": "Mildiou des courges, concombres et melons",
+      "source": "snhf-ja", "page": "mildiou-du-concombre-et-de-la-courgette/",
+      "plantes": ["concombre", "courgette", "courge-hiver", "melon", "pasteque"],
+      "reconnaitre": [
+        "Taches jaunes anguleuses, limitées par les nervures, puis brunes.",
+        "Duvet grisâtre à mauve sous les feuilles."
+      ],
+      "favorise": "Air humide et 15 à 27 °C ; les orages d'été.",
+      "methodes": [
+        { "texte": "Rotation des cultures et espacement pour que les feuilles sèchent.", "niveau": "reconnu" },
+        { "texte": "Arroser au pied.", "niveau": "reconnu" },
+        { "texte": "Désinfecter les outils ; retirer et détruire les parties malades.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "septoriose-celeri", "categorie": "maladie", "nom": "Septoriose du céleri", "latin": "Septoria apiicola",
+      "source": "snhf-ja", "page": "celeri-septoriose/",
+      "plantes": ["celeri"],
+      "reconnaitre": [
+        "Petites taches brunes de 1 à 4 mm, avec des points noirs au centre.",
+        "Feuilles jaunes puis sèches ; céleri-rave moins gros."
+      ],
+      "favorise": "Humidité durable et 20 à 25 °C, aspersion, arrosage le soir. D'avril à octobre.",
+      "methodes": [
+        { "texte": "Surveiller dès la plantule ; supprimer les parties atteintes ou arracher.", "niveau": "reconnu" },
+        { "texte": "Arroser sans maintenir d'humidité sur le feuillage.", "niveau": "reconnu" },
+        { "texte": "Faire tourner les cultures.", "niveau": "reconnu" }
+      ],
+      "remarque": "La fiche ne connaît aucun moyen de biocontrôle."
+    },
+    {
+      "cle": "sclerotinia", "categorie": "maladie", "nom": "Sclérotinia", "latin": "Sclerotinia sclerotiorum",
+      "source": "snhf-ja", "page": "haricot-sclerotinia/",
+      "plantes": ["haricot-vert"], "largeSpectre": true,
+      "hotes": "Un très grand nombre de plantes semées serrées et très feuillues.",
+      "reconnaitre": [
+        "Pourriture molle avec un feutrage cotonneux blanc sur tiges et gousses.",
+        "Petits grains durs blancs puis noirs à l'intérieur."
+      ],
+      "favorise": "15 à 20 °C et air très humide, à la floraison. Reste 8 à 10 ans dans le sol.",
+      "methodes": [
+        { "texte": "Semer espacé, en lignes dans le sens du vent.", "niveau": "reconnu" },
+        { "texte": "Ne pas arroser pendant la floraison ; laisser sécher entre deux arrosages.", "niveau": "reconnu" },
+        { "texte": "Choisir des variétés à petit feuillage et port dressé ; éviter les excès de fertilisation.", "niveau": "reconnu" },
+        { "texte": "Éviter les engrais verts de moutarde, phacélie ou légumineuses avant.", "niveau": "reconnu" }
+      ],
+      "remarque": "La fiche ne connaît aucun moyen de biocontrôle."
+    },
+    {
+      "cle": "bacteriose-choux", "categorie": "maladie", "nom": "Bactérioses du chou", "latin": "Pectobacterium carotovorum, Xanthomonas campestris",
+      "source": "snhf-ja", "page": "bacteriose-des-choux/",
+      "plantes": ["chou", "chou-fleur"],
+      "reconnaitre": [
+        "Tige qui pourrit et plante qui s'affaisse.",
+        "Grosses nervures noires partant du bord de la feuille ; mauvaise odeur à un stade avancé."
+      ],
+      "favorise": "Excès de matière organique et d'azote, années humides. Peut venir des semences.",
+      "methodes": [],
+      "sansMethode": "La fiche lue ne détaille aucune méthode de protection."
+    },
+    {
+      "cle": "bacteriose-cucurbitacees", "categorie": "maladie", "nom": "Flétrissement bactérien des courges et melons", "latin": "Erwinia tracheiphila",
+      "source": "snhf-ja", "page": "cucurbitacees-bacteriose/",
+      "plantes": ["melon", "pasteque", "courge-hiver", "courgette", "concombre"],
+      "reconnaitre": [
+        "Brûlures brunes en triangle le long des nervures principales.",
+        "Bords des feuilles qui s'enroulent, puis feuille grillée."
+      ],
+      "favorise": "Transmis d'une plante à l'autre par des coléoptères, pendant la croissance des fruits.",
+      "methodes": [],
+      "sansMethode": "La fiche lue ne détaille aucune méthode de protection."
+    },
+    {
+      "cle": "fletrissement-pomme-de-terre", "categorie": "maladie", "nom": "Flétrissement bactérien (pourriture brune)", "latin": "Ralstonia solanacearum",
+      "source": "snhf-ja", "page": "le-fletrissement-bacterien-de-la-pomme-de-terre/",
+      "plantes": ["pomme-de-terre", "tomate", "poivron", "aubergine"],
+      "reconnaitre": [
+        "Flétrissement permanent, jour et nuit, parfois d'un seul côté.",
+        "Vaisseaux bruns dans la tige et le tubercule coupés."
+      ],
+      "favorise": "Environ 25 °C ; eau d'irrigation, outils, plants contaminés. Reste environ 3 ans dans le sol.",
+      "methodes": [
+        { "texte": "Planter des plants certifiés ou dont la santé est vérifiée.", "niveau": "reconnu" },
+        { "texte": "Faire tourner les cultures, éliminer adventices et repousses.", "niveau": "reconnu" },
+        { "texte": "Désinfecter les outils ; ne pas stocker de déchets près d'une eau permanente.", "niveau": "reconnu" }
+      ],
+      "remarque": "Maladie réglementée, sans moyen de lutte efficace : en cas de doute, prévenir la DRAAF de votre région."
+    },
+    {
+      "cle": "coccinelles", "categorie": "auxiliaire", "nom": "Coccinelles",
+      "source": "snhf-ja", "page": "les-coccinelles/",
+      "contre": ["pucerons", "aleurodes-chou"],
+      "mange": "Pucerons surtout, cochenilles, aleurodes, acariens. Larves et adultes.",
+      "reconnaitre": [
+        "Corps bombé à points, de 1 à 10 mm.",
+        "La larve, grise tachée de jaune (jusqu'à 1 cm), est souvent prise pour un ravageur : la laisser."
+      ],
+      "methodes": [
+        { "texte": "Ne pas traiter.", "niveau": "reconnu" },
+        { "texte": "Laisser orties, sureau, séneçon, molène et fenouil.", "niveau": "reconnu" },
+        { "texte": "Garder feuilles mortes, murets de pierre sèche et arbustes persistants pour l'hiver.", "niveau": "reconnu" }
+      ],
+      "remarque": "La coccinelle asiatique est envahissante : en cas d'achat, choisir une espèce indigène."
+    },
+    {
+      "cle": "syrphes", "categorie": "auxiliaire", "nom": "Syrphes",
+      "source": "snhf-ja", "page": "les-syrphes/",
+      "contre": ["pucerons"],
+      "mange": "Les larves mangent des pucerons ; les adultes pollinisent.",
+      "reconnaitre": [
+        "Adulte rayé jaune et noir comme une guêpe, sans dard, qui vole sur place.",
+        "Larve sans pattes, blanche ou vert translucide, de 8 à 15 mm."
+      ],
+      "methodes": [
+        { "texte": "Éviter les insecticides.", "niveau": "reconnu" },
+        { "texte": "Étaler les floraisons : coquelicot, menthe, phacélie, achillée, souci, cosmos, lierre.", "niveau": "reconnu" },
+        { "texte": "Laisser haies, tas de feuilles et tiges creuses comme abris.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "chrysopes", "categorie": "auxiliaire", "nom": "Chrysopes",
+      "source": "snhf-ja", "page": "les-chrysopes/",
+      "contre": ["pucerons", "thrips", "aleurodes-chou"],
+      "mange": "Les larves mangent pucerons, thrips, acariens, aleurodes et cochenilles.",
+      "reconnaitre": [
+        "Adulte vert aux ailes transparentes et yeux cuivrés.",
+        "Œufs verts au bout d'un fil, à ne pas prendre pour de la moisissure."
+      ],
+      "methodes": [
+        { "texte": "Ne pas utiliser de pesticides.", "niveau": "reconnu" },
+        { "texte": "Fleurir : bourrache, capucine, phacélie, alysse, aneth, fenouil.", "niveau": "reconnu" },
+        { "texte": "Installer une boîte percée (trous de 10 à 15 mm) remplie de paille, rentrée l'hiver.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "carabes", "categorie": "auxiliaire", "nom": "Carabes",
+      "source": "snhf-ja", "page": "les-carabes/",
+      "contre": ["limaces", "pucerons"],
+      "mange": "Limaces, escargots, pucerons, larves de taupin, chenilles. Larves et adultes.",
+      "reconnaitre": [
+        "Coléoptères sombres à reflets métalliques, longues antennes, qui ne volent pas.",
+        "Actifs surtout la nuit."
+      ],
+      "methodes": [
+        { "texte": "Éviter les pesticides et les pièges à bière, où ils se noient.", "niveau": "reconnu" },
+        { "texte": "Travailler peu le sol et garder un couvert végétal.", "niveau": "reconnu" },
+        { "texte": "Laisser une vieille souche et des pierres comme refuges.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "herisson", "categorie": "auxiliaire", "nom": "Hérisson",
+      "source": "snhf-ja", "page": "les-herissons/",
+      "contre": ["limaces"],
+      "mange": "Limaces, escargots, vers de terre, chenilles, hannetons.",
+      "reconnaitre": ["Museau allongé, piquants bruns à beiges ; sort la nuit."],
+      "methodes": [
+        { "texte": "Abandonner les pesticides.", "niveau": "reconnu" },
+        { "texte": "Laisser un passage de 15 cm au bas des clôtures et des tas de feuilles ou de bois.", "niveau": "reconnu" },
+        { "texte": "Vérifier avant de débroussailler ; mettre une coupelle d'eau, jamais de lait.", "niveau": "reconnu" }
+      ],
+      "remarque": "Espèce protégée en France depuis 1981. Les filets posés au sol sont des pièges mortels."
+    },
+    {
+      "cle": "crapaud", "categorie": "auxiliaire", "nom": "Crapaud commun",
+      "source": "snhf-ja", "page": "le-crapaud-commun/",
+      "contre": ["limaces", "altises"],
+      "mange": "Limaces, escargots, chenilles, cloportes, fourmis et insectes.",
+      "reconnaitre": ["Gros crapaud brun-gris à peau verruqueuse, yeux cuivrés."],
+      "methodes": [
+        { "texte": "Éviter les produits chimiques.", "niveau": "reconnu" },
+        { "texte": "Laisser des tas de pierres, de bois ou de feuilles et un coin non tondu.", "niveau": "reconnu" },
+        { "texte": "Ne pas le déplacer, et prendre garde à la tondeuse.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "guepes-parasitoides", "categorie": "auxiliaire", "nom": "Guêpes parasitoïdes",
+      "source": "snhf-ja", "page": "les-guepes-parasitoides/",
+      "contre": ["pucerons", "aleurodes-chou", "punaises-chou", "cecidomyie-chou", "pegomyie"],
+      "mange": "Elles pondent dans les œufs ou les larves de nombreux ravageurs, dont pucerons, aleurodes et punaises.",
+      "reconnaitre": ["Minuscules (environ 1 mm), taille très fine ; inoffensives pour l'homme."],
+      "methodes": [
+        { "texte": "Ne pas traiter.", "niveau": "reconnu" },
+        { "texte": "Fleurir en Apiacées : carotte, fenouil, aneth, panais.", "niveau": "reconnu" },
+        { "texte": "Garder des allées enherbées et ne pas retourner le sol.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "merle", "categorie": "auxiliaire", "nom": "Merle noir",
+      "source": "snhf-ja", "page": "le-merle-noir/",
+      "contre": ["limaces"],
+      "mange": "Vers, larves d'insectes, escargots et limaces ; aussi des fruits.",
+      "reconnaitre": ["Mâle noir au bec jaune-orangé ; femelle brune."],
+      "methodes": [
+        { "texte": "Ne pas utiliser de pesticides.", "niveau": "reconnu" },
+        { "texte": "Planter des buissons épais (sureau, aubépine, houx) et laisser le lierre.", "niveau": "reconnu" },
+        { "texte": "Protéger les fraises avec des filets.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "musaraigne", "categorie": "auxiliaire", "nom": "Musaraigne",
+      "source": "snhf-ja", "page": "la-musaraigne/",
+      "contre": ["limaces", "pucerons"],
+      "mange": "Larves, chenilles, pucerons, limaces, escargots, cloportes.",
+      "reconnaitre": ["Petit mammifère au museau pointu et yeux minuscules."],
+      "methodes": [
+        { "texte": "Ne pas utiliser de produits phytosanitaires.", "niveau": "reconnu" },
+        { "texte": "Laisser tas de feuilles, pierres et un coin en friche près du compost.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "tachinaires", "categorie": "auxiliaire", "nom": "Mouches tachinaires",
+      "source": "snhf-ja", "page": "les-mouches-tachinaires/",
+      "contre": ["pieride-chou", "doryphore", "punaises-chou"],
+      "mange": "Leurs larves parasitent chenilles (dont piérides), doryphores, charançons et certaines punaises.",
+      "reconnaitre": ["Mouches grises à noires couvertes de soies raides, de 2 mm à 2 cm."],
+      "methodes": [
+        { "texte": "Fleurir : fenouil, carotte sauvage, asters, phacélie, origan, menthes.", "niveau": "reconnu" },
+        { "texte": "Éviter les traitements généralisés, même aux pyréthrines naturelles.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "cantharides", "categorie": "auxiliaire", "nom": "Cantharides",
+      "source": "snhf-ja", "page": "les-cantharides/",
+      "contre": ["pucerons", "limaces"],
+      "mange": "Adultes : pucerons, chenilles. Larves : aussi limaces et escargots.",
+      "reconnaitre": ["Coléoptères mous et allongés de 1 à 1,5 cm, souvent posés sur les ombelles."],
+      "methodes": [
+        { "texte": "Fleurir : fenouil, carotte, cumin, sureau noir, lotier, trèfle violet.", "niveau": "reconnu" },
+        { "texte": "Garder des zones sauvages et des haies.", "niveau": "reconnu" }
+      ],
+      "remarque": "Ne pas les manipuler à mains nues : leur sécrétion brûle la peau et les yeux."
+    },
+    {
+      "cle": "opilions", "categorie": "auxiliaire", "nom": "Opilions",
+      "source": "snhf-ja", "page": "les-opilions/",
+      "contre": ["pucerons", "limaces"],
+      "mange": "Pucerons, cochenilles, acariens ; certaines espèces, limaces et escargots.",
+      "reconnaitre": ["Corps ovale sur quatre paires de pattes très longues ; sans venin ni toile."],
+      "methodes": [
+        { "texte": "Laisser des herbes hautes et de grosses pierres au potager.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "acariens-predateurs", "categorie": "auxiliaire", "nom": "Acariens prédateurs",
+      "source": "snhf-ja", "page": "les-acariens-predateurs/",
+      "contre": ["thrips", "pucerons", "aleurodes-chou"],
+      "mange": "Thrips, pucerons, cochenilles, acariens nuisibles, œufs et larves d'aleurodes.",
+      "reconnaitre": ["En général invisibles à l'œil nu."],
+      "methodes": [
+        { "texte": "Diversifier les plantes ; garder noisetier, sureau noir, charme ou lierre.", "niveau": "reconnu" },
+        { "texte": "Éviter les traitements généralisés.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "cecidomyies-predatrices", "categorie": "auxiliaire", "nom": "Cécidomyies prédatrices",
+      "source": "snhf-ja", "page": "les-cecidomyies-predatrices/",
+      "contre": ["pucerons", "aleurodes-chou"],
+      "mange": "Les larves mangent pucerons, cochenilles, aleurodes et acariens.",
+      "reconnaitre": ["Larves orangées d'environ 2,5 mm, au milieu des pucerons."],
+      "methodes": [
+        { "texte": "Ne pas utiliser de produits phytosanitaires.", "niveau": "reconnu" },
+        { "texte": "Limiter le travail du sol, qui détruit leurs cocons ; garder haies et bandes enherbées.", "niveau": "reconnu" }
+      ]
+    },
+    {
+      "cle": "sauterelle-verte", "categorie": "auxiliaire", "nom": "Grande sauterelle verte",
+      "source": "snhf-ja", "page": "la-sauterelle-verte/",
+      "contre": ["pucerons", "doryphore"],
+      "mange": "Pucerons, mouches, chenilles, larves et parfois adultes de doryphore.",
+      "reconnaitre": ["Toute verte, de 3 à 4 cm, avec de très longues antennes."],
+      "methodes": [
+        { "texte": "Tondre haut au bord des chemins et garder des zones sauvages.", "niveau": "reconnu" },
+        { "texte": "Ne pas retourner le sol, où sont enfouis ses œufs.", "niveau": "reconnu" }
+      ]
+    }
+  ]
+}

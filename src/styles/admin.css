@@ -165,3 +165,18 @@
 .champ-gel-risque { flex-direction: column; }
 .rappel-gel { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
 .champ-gel select { width: 10rem; }
+
+/* ── Ravageurs, maladies et auxiliaires (F1.9) ── */
+.page-sante { max-width: 760px }
+.groupe-sante { display: flex; flex-direction: column; gap: var(--s2) }
+.fiche-sante { border: 1px solid var(--border); border-radius: 6px; padding: var(--s2) var(--s3) }
+.fiche-sante summary { cursor: pointer }
+.fiche-sante-nom { color: var(--text-0); font-weight: 600 }
+.categorie-badge { font-size: 11px; color: var(--text-2) }
+.fiche-sante-corps { display: flex; flex-direction: column; gap: var(--s1); padding-top: var(--s2) }
+.fiche-sante-corps p, .fiche-sante-corps ul { margin: 0 }
+.fiche-sante-corps ul { padding-left: var(--s4) }
+.fiche-sante-methodes { list-style: none; padding-left: 0 !important; display: flex; flex-direction: column; gap: var(--s1) }
+.fiche-sante-rubrique { font-size: 12px; font-weight: 600; color: var(--text-1); margin-top: var(--s2) !important }
+.fiche-sante a { color: var(--blue-0) }
+.fiche-sante a svg { margin-left: 3px; vertical-align: -1px }

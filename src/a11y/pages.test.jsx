@@ -254,6 +254,30 @@ describe('onglet Associations : consultation filtrée', () => {
   })
 })
 
+describe('page Ravageurs et auxiliaires', () => {
+  it('liste, fiche dépliée et filtre par plante passent axe', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Ravageurs et auxiliaires')
+    await u.click(await screen.findByText('Mildiou de la tomate'))
+    expect(screen.getByText(/fil de cuivre/).closest('li').textContent).toMatch(/Mythe/)
+    await ok(container)
+    await u.selectOptions(screen.getByLabelText('Pour la plante'), 'Melon')
+    await screen.findByRole('heading', { name: 'Ce qui peut l’attaquer' })
+    expect(screen.getByText('Pucerons')).toBeTruthy()
+    expect(screen.getByText('Syrphes')).toBeTruthy()
+    expect(screen.queryByText('Mouche de la carotte')).toBeNull()
+    await ok(container)
+  })
+  it('depuis la fiche d’une plante', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Administration')
+    await u.click(await screen.findByRole('button', { name: /Plantes/ }))
+    await u.click(await screen.findByRole('button', { name: 'Voir la fiche Carotte' }))
+    await screen.findByText('Mouche de la carotte')
+    await ok(container)
+  })
+})
+
 describe('onglet Sauvegarde : import et confirmation', () => {
   it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
     await terrainPret()
