@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -149,6 +149,15 @@ export default function Toolbar() {
           aria-current={page === 'sol' ? 'page' : undefined}
         >
           <Shovel size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'chaleur' ? 'active' : ''}`}
+          onClick={() => setPage('chaleur')}
+          title="Chaleur et sécheresse"
+          aria-label="Chaleur et sécheresse"
+          aria-current={page === 'chaleur' ? 'page' : undefined}
+        >
+          <Thermometer size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'semences' ? 'active' : ''}`}

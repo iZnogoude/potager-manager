@@ -492,6 +492,144 @@
       "niveau": "reconnu",
       "utiliseePour": "pH de 6 à 6,5 pour un potager, tests maison (sens seulement), prélèvement pour laboratoire.",
       "droits": "© Gouvernement du Québec. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-canicule",
+      "court": "RHS, What not to do in a heatwave and drought",
+      "titre": "What not to do in a heatwave and drought",
+      "auteur": "G. Barter, Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/garden-inspiration/get-gardening/what-not-to-do-in-a-heatwave-and-drought",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : arroser au pied, priorités de l'eau, pas de paillage sur sol sec, reporter les plantations.",
+      "droits": "© Royal Horticultural Society. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-arrosage",
+      "court": "RHS, Watering Plants Wisely",
+      "titre": "Watering Plants Wisely",
+      "auteur": "RHS Advice Team",
+      "url": "https://www.rhs.org.uk/garden-jobs/watering",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : heure d'arrosage, arrosage au pied, à fond et moins souvent, eau de pluie, eaux grises.",
+      "droits": "© Royal Horticultural Society. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-canicule-jardins",
+      "court": "RHS, Heatwave advice for community gardens",
+      "titre": "Heatwave advice for community gardens",
+      "auteur": "T. Barber, Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/get-involved/community-gardening/heatwave-tips",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : pailler après arrosage, pots à l'ombre, pas d'engrais ni de taille, récolter tôt.",
+      "droits": "© Royal Horticultural Society. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "osu-chaleur",
+      "court": "OSU Extension EM 9556",
+      "titre": "Heat wave in the garden: How to identify and prevent heat stress in plants",
+      "auteur": "N. Sanchez, Oregon State University Extension (revu par les pairs)",
+      "annee": "2021, revu 2026",
+      "url": "https://extension.oregonstate.edu/catalog/em-9556-heat-wave-garden-how-identify-prevent-heat-stress-plants",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : plante fanée, seuils généraux, symptômes, chute des fleurs (poivron, courge, concombre).",
+      "droits": "© Oregon State University. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "ucipm-coup-de-soleil",
+      "court": "UC IPM, Sunscald (vegetables)",
+      "titre": "Sunscald (Vegetables)",
+      "auteur": "Statewide IPM Program, University of California",
+      "url": "https://ipm.ucanr.edu/PMG/GARDEN/VEGES/ENVIRON/sunscaldvg.html",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : garder un feuillage suffisant contre les coups de soleil sur les fruits.",
+      "droits": "© Regents of the University of California. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "ucipm-tomate",
+      "court": "UC IPM, Cultural tips for growing tomato",
+      "titre": "Cultural Tips for Growing Tomato",
+      "auteur": "Statewide IPM Program, University of California",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/cultural-tips-for-growing-tomato/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Tomate : pas de nouaison à 38 °C, 10-13 °C minimum la nuit ; conduite sur 2 tiges.",
+      "droits": "© Regents of the University of California. Seuls des faits sont repris, réécrits et cités. Températures converties des °F."
+    },
+    {
+      "id": "ucmg-ombrage",
+      "court": "UC Master Gardeners Contra Costa, 2022",
+      "titre": "In the Vegetable Garden When is Full Sun Too Much?",
+      "auteur": "UC Master Gardener Program of Contra Costa County (Help Desk)",
+      "annee": "2022",
+      "url": "https://ucanr.edu/blog/hort-coco-uc-master-gardener-program-contra-costa/article/vegetable-garden-when-full-sun-too",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : voile d'ombrage 30-40 %, sur arceaux, côté ouest (article de vulgarisation).",
+      "droits": "© Regents of the University of California. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "ucmg-sonoma",
+      "court": "UC Master Gardeners Sonoma, 2025",
+      "titre": "Protect your plants from heat waves, summer sun",
+      "auteur": "UC Master Gardener Program of Sonoma County (L. Howard, R. Williams), The Press Democrat",
+      "annee": "2025",
+      "url": "https://ucanr.edu/sites/default/files/2025-06/PD-06-28-25-Protect-Plants-from-Heat.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Chaleur : ombrer à partir de 32 °C (90 °F) durable ou prévu ; voile au-dessus des plants (article de vulgarisation).",
+      "droits": "© Regents of the University of California. Seuls des faits sont repris, réécrits et cités. Température convertie des °F."
+    },
+    {
+      "id": "ahdb-nouaison",
+      "court": "AHDB, Fruit set and pollen viability",
+      "titre": "Fruit set and pollen viability",
+      "auteur": "K. Cockshull, G. Prince, R. Jacobson — Agriculture and Horticulture Development Board",
+      "url": "https://archive.ahdb.org.uk/knowledge-library/fruit-set-and-pollen-viability",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Tomate : nouaison réduite vers 30 °C (Picken 1984 ; Paupière et al. 2017) ; stade sensible 7 à 13 jours avant floraison (essais en serre).",
+      "droits": "© AHDB, tous droits réservés. Seuls les résultats sont résumés et cités."
+    },
+    {
+      "id": "zepeda-2026",
+      "court": "Zepeda et al. 2026",
+      "titre": "Too cold or too warm? Modelling seed set and fruit mass based on the effect of temperature on pollen quality",
+      "auteur": "A.C. Zepeda, S. Vorage, S. van Mourik, E. Heuvelink, L.F.M. Marcelis — AoB Plants 18(1) : plag004",
+      "annee": "2026",
+      "url": "https://doi.org/10.1093/aobpla/plag004",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Tomate : 30 et 34 °C réduisent la viabilité du pollen (chambre climatique).",
+      "droits": "CC BY 4.0."
+    },
+    {
+      "id": "pressman-2002",
+      "court": "Pressman, Peet & Pharr 2002",
+      "titre": "The effect of heat stress on tomato pollen characteristics is associated with changes in carbohydrate concentration in the developing anthers",
+      "auteur": "E. Pressman, M.M. Peet, D.M. Pharr — Annals of Botany 90(5) : 631-636",
+      "annee": "2002",
+      "url": "https://doi.org/10.1093/aob/mcf240",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Tomate : 32/26 °C jour/nuit réduit nombre et viabilité du pollen (chambre climatique).",
+      "droits": "© de l'éditeur. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "egri-2010",
+      "court": "Egri et al. 2010",
+      "titre": "Optics of sunlit water drops on leaves: conditions under which sunburn is possible",
+      "auteur": "Á. Egri, Á. Horváth, G. Kriska, G. Horváth — New Phytologist 185 : 979-987",
+      "annee": "2010",
+      "url": "https://doi.org/10.1111/j.1469-8137.2009.03150.x",
+      "consulteLe": "2026-12-07",
+      "niveau": "prouve",
+      "utiliseePour": "Mythe des gouttes qui brûlent les feuilles au soleil (lu via le résumé et le commentaire de la revue).",
+      "droits": "© de l'éditeur. Seul le résultat est résumé et cité."
     }
   ]
 }

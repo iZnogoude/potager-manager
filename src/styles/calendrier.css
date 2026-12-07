@@ -78,3 +78,11 @@
 .lectures-sol dd { margin: 0; }
 .conseil-sol ul { padding-left: 1.2em; margin: 4px 0; }
 .page-sol a, .conseil-sol a { color: var(--blue-0); }
+
+/* Chaleur et sécheresse (F1.13, #25) */
+.page-chaleur a { color: var(--blue-0); }
+.page-chaleur section { margin-bottom: var(--s4); }
+.conseils-chaleur { padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--s2); }
+.table-chaleur { border-collapse: collapse; width: 100%; }
+.table-chaleur th, .table-chaleur td { border-bottom: 1px solid var(--border); padding: var(--s2); text-align: left; vertical-align: top; }
+.table-chaleur ul { padding-left: 1.2em; margin: 0; }

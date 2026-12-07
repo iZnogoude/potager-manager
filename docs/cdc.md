@@ -473,6 +473,19 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   terrain entier) ; seule la RHS relie un résultat à un type de planche (couche
   imperméable ou nappe haute → bac surélevé). Aucune dose de chaux ni pH par légume :
   pas de source lue.
+- 07/12/2026 : chaleur et sécheresse (F1.13, #25), page « Chaleur et sécheresse », sans
+  changement de schéma. Données dans `src/data/chaleur.json`. Conseils (reconnu) :
+  arroser tôt le matin, au pied, à fond et moins souvent, pas en pleine chaleur, plante
+  fanée arrosée sans attendre (RHS, OSU EM 9556) ; voile d'ombrage 30-40 % sur cadre,
+  côté ouest, à partir de 32 °C durables ou prévus (UC Master Gardeners, articles de
+  vulgarisation) ; paillis sur sol humide, jamais sur sol sec (RHS) ; ni engrais ni
+  taille, semis reportés, récolte tôt (RHS, OSU). Mythe : les gouttes au soleil ne
+  brûlent pas une feuille lisse (Egri et al. 2010, lu via le résumé). Tolérance par
+  plante : seule la tomate a un seuil (≈ 30 °C, nouaison réduite ; prouvé en serre et
+  chambre climatique : AHDB, Zepeda et al. 2026, Pressman et al. 2002) ; poivron,
+  courges, concombre : chute des fleurs sans chiffre (OSU) ; les autres plantes restent
+  une lacune. Point d'accroche des alertes canicule (F2.3) : `conseilsChaleur({ tmaxC,
+  plantes })` dans `src/chaleur.js`.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
@@ -484,7 +497,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   service dérivé commercial devrait prendre un abonnement. Acceptable, ou faut-il
   Météo-France par défaut ?
 - Contenus encore sans source sûre : épaisseurs d'une lasagne, résistance au gel des
-  plants, **tolérance à la chaleur des plantes**, dates françaises des engrais verts légumineux, doses de chaux et
+  plants, **tolérance à la chaleur des plantes autres que la tomate**, effets chiffrés de l'ombrage et du paillis, dates françaises des engrais verts légumineux, doses de chaux et
   pH préféré par légume, efficacité des oyas, coefficient de ruissellement d'une toiture, durées de germination des graines, fiches ail,
   échalote, fève, mâche, fraisier, aromatiques, fruitiers et vivaces.
 
