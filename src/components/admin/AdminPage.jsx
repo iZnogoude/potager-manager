@@ -6,6 +6,7 @@ import TabSauvegarde from './TabSauvegarde'
 import TabAssociations from './TabAssociations'
 import TabPlantes from './TabPlantes'
 import TabSources from './TabSources'
+import SectionGel from '../gel/SectionGel'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
@@ -97,6 +98,7 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
           </button>
         </div>
       </div>
+      <SectionGel />
     </div>
   )
 }
@@ -368,7 +370,7 @@ export default function AdminPage() {
         {tab === 'niveaux'    && <TabNiveaux niveaux={niveaux} onUpdate={reloadTerrain} />}
         {tab === 'cuves'      && <TabCuves cuves={cuves} niveaux={niveaux} onUpdate={reloadTerrain} />}
         {tab === 'poulailler' && <TabPoulailler poulailler={poulailler} onUpdate={reloadTerrain} />}
-        {tab === 'plantes'    && <TabPlantes />}
+        {tab === 'plantes'    && <TabPlantes onSaisirGel={() => setTab('terrain')} />}
         {tab === 'associations' && <TabAssociations />}
         {tab === 'races'      && <TabRaces />}
         {tab === 'sources'    && <TabSources />}

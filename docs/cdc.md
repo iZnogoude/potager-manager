@@ -384,6 +384,11 @@ jardinier, affichées « non sourcé ».
   anciennes associations de départ, sans source, sont supprimées à la migration si elles
   sont restées intactes. L'écran formule toute tradition « Selon la tradition (non
   démontré) : … » et chaque mythe « Mythe : … ».
+- 07/12/2026 : date de gel (F1.7, #11). La saisie accepte **deux** dates de dernière
+  gelée (médiane « 1 année sur 2 » et quintile « 1 année sur 5 »), dont une seule est
+  obligatoire : celle du risque retenu, qui sert aux calculs. La première gelée d'automne
+  est facultative. Le climat (F2.5) pourra proposer les valeurs. Gardées dans les réglages
+  (clé `gel`), donc dans la sauvegarde ; sans changement de schéma.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
