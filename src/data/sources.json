@@ -19,6 +19,40 @@
   },
   "sources": [
     {
+      "id": "rhs-bac",
+      "court": "RHS, How to make a raised bed",
+      "titre": "How to make a raised bed",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/garden-features/how-to-make-a-raised-bed",
+      "consulteLe": "2026-12-06",
+      "niveau": "reconnu",
+      "utiliseePour": "Mélange de remplissage d'un bac surélevé, remplissage à 5 cm du bord, largeur maximale.",
+      "droits": "© Royal Horticultural Society. Seuls des faits chiffrés sont repris, avec citation."
+    },
+    {
+      "id": "rhs-paillage",
+      "court": "RHS, Mulches and mulching",
+      "titre": "Mulches and mulching",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/mulch",
+      "consulteLe": "2026-12-06",
+      "niveau": "reconnu",
+      "utiliseePour": "Épaisseur d'un paillis organique.",
+      "droits": "© Royal Horticultural Society. Seuls des faits chiffrés sont repris, avec citation."
+    },
+    {
+      "id": "wsu-butte",
+      "court": "WSU Extension FS283E",
+      "titre": "Hügelkultur: What Is It, and Should It Be Used in Home Gardens?",
+      "auteur": "Linda Chalker-Scott, Washington State University Extension",
+      "annee": 2022,
+      "url": "https://pubs.extension.wsu.edu/?p=10701",
+      "consulteLe": "2026-12-06",
+      "niveau": "tradition",
+      "utiliseePour": "Butte sur bois : aucune étude publiée, la butte s'affaisse.",
+      "droits": "© Washington State University. Seul le constat est repris, avec citation."
+    },
+    {
       "id": "unh-calendrier",
       "court": "UNH Extension",
       "titre": "Growing Vegetables: When to Plant Your Vegetable Garden",
@@ -106,7 +140,7 @@
       "url": "https://www.rhs.org.uk/soil-composts-mulches/no-dig-gardening",
       "consulteLe": "2026-12-06",
       "niveau": "reconnu",
-      "utiliseePour": "Apport annuel d'environ 5 cm de compost en fin d'hiver (février - début mars, repère britannique).",
+      "utiliseePour": "Apport annuel d'environ 5 cm de compost en fin d'hiver (février - début mars, repère britannique) ; création d'une planche sans travail du sol (10 à 15 cm), largeur et allées.",
       "droits": "© Royal Horticultural Society. Seuls des faits chiffrés sont repris, avec citation."
     },
     {

@@ -11,6 +11,7 @@
   "hauteurCuveCm":       { "libelle": "Hauteur de la cuve", "min": 10, "max": 5000, "unite": "cm" },
   "hauteurSupportCm":    { "libelle": "Hauteur du support", "min": 0, "max": 1000, "unite": "cm" },
   "dimensionPlancheCm":  { "libelle": "Dimension de la planche", "min": 10, "max": 10000, "unite": "cm" },
+  "profondeurBacCm":     { "libelle": "Profondeur du bac", "min": 10, "max": 200, "unite": "cm" },
   "hauteurArbreCm":      { "libelle": "Hauteur de l'arbre", "min": 1, "max": 10000, "unite": "cm" },
   "rayonCouronneM":      { "libelle": "Rayon de la couronne", "min": 0.1, "max": 50, "unite": "m" },
   "capacitePoules":      { "libelle": "Capacité du poulailler", "min": 1, "max": 10000, "unite": "poules" },

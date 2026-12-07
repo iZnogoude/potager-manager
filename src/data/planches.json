@@ -1,0 +1,16 @@
+{
+  "largeurMaxCm": 120,
+  "alleeCm": 45,
+  "compostCreationCm": { "min": 10, "max": 15 },
+  "compostAnnuelCm": 5,
+  "paillisCm": { "min": 5, "max": 7.5 },
+  "bac": {
+    "largeurMaxCm": 150,
+    "sousLeBordCm": 5,
+    "parts": [
+      { "libelle": "matière organique", "parts": 3 },
+      { "libelle": "sable de rivière lavé", "parts": 2 },
+      { "libelle": "terre végétale", "parts": 7 }
+    ]
+  }
+}

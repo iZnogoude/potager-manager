@@ -7,6 +7,8 @@ import { BORNES, lireChamps } from '../../saisie'
 import { supprimerCulturesDe } from '../../cultures'
 import CulturesPlanche from './CulturesPlanche'
 import JournalPlanche from './JournalPlanche'
+import ConseilPlanche from './ConseilPlanche'
+import { TYPES_PLANCHE } from '../../planches'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus
@@ -36,6 +38,8 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
   )
   const [larg, setLarg]     = useState(obj.largeurCm || 120)
   const [long, setLong]     = useState(obj.longueurCm || 300)
+  const [type, setType]     = useState(obj.type || '')
+  const [prof, setProf]     = useState(obj.profondeurCm ?? '')
   const [conn, setConn]     = useState(obj.connexion || 'nonconn')
   const [tab, setTab]       = useState('dimensions')
   const [erreur, setErreur] = useState('')
@@ -44,6 +48,8 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
     const r = lireChamps({
       largeurCm: { texte: larg, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Largeur de la planche' } },
       longueurCm: { texte: long, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Longueur de la planche' } },
+      // La profondeur n'est demandée que pour un bac ; sinon la valeur enregistrée reste
+      ...(type === 'bac' && { profondeurCm: { texte: prof, borne: BORNES.profondeurBacCm, optionnel: true } }),
     })
     if (!r.ok) { setErreur(r.message); setTab('dimensions'); return }
     setErreur('')
@@ -53,7 +59,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
     if (cuveIds.length > 0 && conn === 'nonconn') connexion = 'cuve'
     if (cuveIds.length === 0 && conn === 'cuve') connexion = 'nonconn'
     await db.planches.update(obj.id, {
-      nom, ...r.valeurs, connexion,
+      nom, ...r.valeurs, connexion, type: type || null,
       niveauId: niv ? parseInt(niv) : null
     })
     await definirCuvesDePlanche(obj.id, cuveIds)
@@ -76,14 +82,22 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
       </div>
       {tab === 'dimensions' && (
         <div className="editor-fields">
+          <label>Type de planche
+            <select value={type} onChange={e => setType(e.target.value)}>
+              <option value="">— Non précisé</option>
+              {TYPES_PLANCHE.map(t => <option key={t.cle} value={t.cle}>{t.libelle}{t.niveau === 'tradition' ? ' (tradition)' : ''}</option>)}
+            </select>
+          </label>
           <label>Largeur (cm)<input type="number" value={larg} onChange={e => setLarg(e.target.value)}/></label>
           <label>Longueur (cm)<input type="number" value={long} onChange={e => setLong(e.target.value)}/></label>
+          {type === 'bac' && <label>Profondeur du bac (cm)<input type="number" value={prof} placeholder="à renseigner" onChange={e => setProf(e.target.value)}/></label>}
           <label>Niveau
             <select value={niv} onChange={e => setNiv(e.target.value)}>
               <option value="">— Non assigné</option>
               {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
             </select>
           </label>
+          <ConseilPlanche type={type} largeurCm={larg} longueurCm={long} profondeurCm={prof} />
         </div>
       )}
       {tab === 'cultures' && <CulturesPlanche planche={obj} planches={planches} />}
