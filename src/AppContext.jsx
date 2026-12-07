@@ -13,7 +13,7 @@ export function AppProvider({ children }) {
   const [selectedObj, setSelectedObj] = useState(null) // { type, id }
   const [filterVisible, setFilterVisible] = useState({
     planches: true, arbres: true, cuves: true,
-    poulailler: true, niveaux: true, autres: true
+    poulailler: true, niveaux: true, secteurs: true, autres: true
   })
 
   // Vue du plan : { x, y, scale }, ou null tant que le plan n'a pas été cadré sur le terrain.
@@ -30,6 +30,7 @@ export function AppProvider({ children }) {
   const [cuves,      setCuves]      = useState([])
   const [connexions, setConnexions] = useState([])
   const [poulailler, setPoulailler] = useState(null)
+  const [secteurs,   setSecteurs]   = useState([])
 
   useEffect(() => {
     async function init() {
@@ -63,6 +64,7 @@ export function AppProvider({ children }) {
     setConnexions(await db.connexions.toArray())
     const poul = await db.poulailler.toArray()
     setPoulailler(poul[0] || null)
+    setSecteurs(await db.secteurs.toArray())
   }
 
   async function completeWizard(data) {
@@ -122,7 +124,7 @@ export function AppProvider({ children }) {
       page, setPage,
       wizardDone, completeWizard, resetWizard,
       terrain, setTerrain,
-      niveaux, planches, arbres, cuves, poulailler, connexions,
+      niveaux, planches, arbres, cuves, poulailler, connexions, secteurs,
       reloadTerrain, rechargerDonnees,
       selectedObj, selectObject,
       filterVisible, toggleFilter,

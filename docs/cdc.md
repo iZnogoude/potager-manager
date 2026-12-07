@@ -309,6 +309,9 @@ jardinier, affichées « non sourcé ».
 
 Schéma 6 (#18) : `planches` gagne `type` et `profondeurCm` (bac), facultatifs.
 
+Schéma 7 (#22) : table `secteurs` (`type` vent, soleil, ruissellement ou gel ; position,
+direction, taille) ; planches, niveaux, arbres, cuves et poulailler gagnent `zone` (0 à 5).
+
 ## 7. Architecture et stack
 - Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,
   vite-plugin-pwa 0.21. Déploiement : GitHub Actions → GitHub Pages (adresse en

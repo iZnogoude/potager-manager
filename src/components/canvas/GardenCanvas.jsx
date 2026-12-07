@@ -2,6 +2,8 @@ import { useRef, useEffect, useCallback, useState } from 'react'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
 import { cadrerTerrain, centreDeLaVue, ECHELLE_MIN, ECHELLE_MAX } from '../../plan/vue'
+import { RAYON_DEFAUT_M } from '../../zones'
+import { dessinerSecteurs } from './dessinSecteurs'
 
 // ─── Couleurs ─────────────────────────────────────────────────────────────────
 const C = {
@@ -13,7 +15,9 @@ const C = {
 }
 const BADGE = { cuve:'#06b6d4', connecte:'#3b82f6', autonome:'#22c55e', partiel:'#eab308', nonconn:'#ef4444' }
 
-const LISTES = { cuve: 'cuves', planche: 'planches', arbre: 'arbres', niveau: 'niveaux' }
+const LISTES = { cuve: 'cuves', planche: 'planches', arbre: 'arbres', niveau: 'niveaux', secteur: 'secteurs' }
+
+const suffixeZone = o => (Number.isInteger(o.zone) ? ` · Z${o.zone}` : '')
 
 // Données du plan avec la position de l'objet en cours de déplacement
 function avecDeplacement(donnees, deplacement) {
@@ -47,7 +51,7 @@ export default function GardenCanvas() {
   const [status, setStatus] = useState({ x: 0, y: 0 })
 
   const {
-    terrain, niveaux, planches, arbres, cuves, poulailler,
+    terrain, niveaux, planches, arbres, cuves, poulailler, secteurs,
     selectedObj, selectObject, filterVisible, reloadTerrain,
     transform, setTransform, vueRef,  // le zoom affiché vient du contexte : une seule valeur
   } = useApp()
@@ -59,7 +63,7 @@ export default function GardenCanvas() {
   // ou le rechargement redessinait l'objet à son ancienne place (clignotement).
   const deplacement = useRef(null)
   dataRef.current = avecDeplacement(
-    { terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible },
+    { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible },
     deplacement.current,
   )
 
@@ -96,7 +100,7 @@ export default function GardenCanvas() {
     const ctx = canvas.getContext('2d')
     const W = canvas.width, H = canvas.height
     const { tx, ty, scale } = tr.current
-    const { terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible } = dataRef.current
+    const { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible } = dataRef.current
     const terrainH = (terrain?.largeur || 100) * 100
     const terrainW = (terrain?.longueur || 100) * 100
 
@@ -155,7 +159,7 @@ export default function GardenCanvas() {
         ctx.strokeRect(n.x, cy, n.w || 500, n.h || 300)
         ctx.fillStyle = C.niveau.text
         ctx.font = `bold ${11 / scale}px Inter`
-        ctx.fillText(`${n.nom} · ${n.altitudeCm}cm`, n.x + 4 / scale, cy + 14 / scale)
+        ctx.fillText(`${n.nom} · ${n.altitudeCm}cm${suffixeZone(n)}`, n.x + 4 / scale, cy + 14 / scale)
       })
     }
 
@@ -173,7 +177,7 @@ export default function GardenCanvas() {
         ctx.strokeRect(p.x, cy, pw, ph)
         ctx.fillStyle = C.planche.text
         ctx.font = `${10 / scale}px Inter`
-        ctx.fillText(p.nom || 'Planche', p.x + 4 / scale, cy + 14 / scale)
+        ctx.fillText((p.nom || 'Planche') + suffixeZone(p), p.x + 4 / scale, cy + 14 / scale)
         // Badge connexion
         const br = 5 / scale
         ctx.fillStyle = BADGE[p.connexion] || BADGE.nonconn
@@ -198,7 +202,7 @@ export default function GardenCanvas() {
         ctx.fillStyle = C.arbre.text
         ctx.font = `${10/scale}px Inter`
         ctx.textAlign = 'center'
-        ctx.fillText(a.essence || 'Arbre', a.x, cy - r - 6/scale)
+        ctx.fillText((a.essence || 'Arbre') + suffixeZone(a), a.x, cy - r - 6/scale)
         ctx.textAlign = 'left'
       })
     }
@@ -222,7 +226,7 @@ export default function GardenCanvas() {
         ctx.font = `${16/scale}px sans-serif`
         ctx.fillText('💧', c.x + cw/2, cy + ch/2 + 5/scale)
         ctx.font = `${9/scale}px Inter`
-        ctx.fillText(c.nom || 'IBC', c.x + cw/2, cy + ch - 6/scale)
+        ctx.fillText((c.nom || 'IBC') + suffixeZone(c), c.x + cw/2, cy + ch - 6/scale)
         ctx.textAlign = 'left'
       })
     }
@@ -242,7 +246,17 @@ export default function GardenCanvas() {
       ctx.font = `${16/scale}px sans-serif`
       ctx.textAlign = 'center'
       ctx.fillText('🐔', px2 + pw2/2, cy + pw2/2 + 5/scale)
+      if (Number.isInteger(poulailler.zone)) {
+        ctx.font = `${10/scale}px Inter`
+        ctx.fillStyle = C.poulailler.text
+        ctx.fillText(`Z${poulailler.zone}`, px2 + pw2/2, cy + pw2 - 4/scale)
+      }
       ctx.textAlign = 'left'
+    }
+
+    // ── Secteurs observés (vent, soleil, eau, gel) ────────────────────────────
+    if (filterVisible?.secteurs) {
+      dessinerSecteurs(ctx, { secteurs, terrain, terrainH, scale, selectedObj })
     }
 
     // ── Origine (bas-gauche du terrain = point 0,0) ───────────────────────────
@@ -368,12 +382,12 @@ export default function GardenCanvas() {
 
   // Redraw quand les données changent
   useEffect(() => { cadrerSiBesoin(); draw() }, [
-    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, selectedObj, filterVisible
+    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible
   ])
 
   // ─── Hit test (coordonnées terrain, Y vers le haut) ───────────────────────────
   function hitTest(xt, yt) {
-    const { niveaux, planches, arbres, cuves, poulailler } = dataRef.current
+    const { niveaux, planches, arbres, cuves, poulailler, secteurs, filterVisible } = dataRef.current
     for (const c of (cuves || [])) {
       if (c.x === undefined) continue
       if (xt >= c.x && xt <= c.x + 120 && yt >= c.y && yt <= c.y + 100)
@@ -396,6 +410,14 @@ export default function GardenCanvas() {
       const px = poulailler.x || 200, py = poulailler.y || 200
       if (xt >= px && xt <= px + pw && yt >= py && yt <= py + pw)
         return { type:'poulailler', id:poulailler.id, objX:px, objY:py }
+    }
+    // Les secteurs passent après les objets : leur disque ne doit pas les masquer
+    if (filterVisible?.secteurs) {
+      for (const s of (secteurs || [])) {
+        if (s.x === undefined) continue
+        if (Math.hypot(xt - s.x, yt - s.y) <= (s.rayonM ?? RAYON_DEFAUT_M) * 100)
+          return { type:'secteur', id:s.id, objX:s.x, objY:s.y }
+      }
     }
     for (const n of (niveaux || [])) {
       if (n.x === undefined) continue
@@ -489,6 +511,7 @@ export default function GardenCanvas() {
     else if (type === 'planche')    db.planches.update(id, pos)
     else if (type === 'arbre')      db.arbres.update(id, pos)
     else if (type === 'niveau')     db.niveaux.update(id, pos)
+    else if (type === 'secteur')    db.secteurs.update(id, pos)
     else if (type === 'poulailler') db.poulailler.update(id, pos)
   }
 

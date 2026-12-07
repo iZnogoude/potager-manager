@@ -61,6 +61,12 @@ export const SCHEMAS = [
     version: 6,
     stores: {},
   },
+  {
+    // Zones et secteurs (F2.6, #22) : nouvelle table des secteurs observés ; les éléments
+    // du plan gagnent `zone` (0 à 5), non indexée et facultative.
+    version: 7,
+    stores: { secteurs: '++id, type' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

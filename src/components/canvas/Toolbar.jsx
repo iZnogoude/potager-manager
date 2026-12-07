@@ -3,10 +3,11 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
+import { TYPES_SECTEUR, RAYON_DEFAUT_M } from '../../zones'
 
 export default function Toolbar() {
   const {
@@ -75,12 +76,24 @@ export default function Toolbar() {
     setShowAdd(false)
   }
 
+  async function addSecteur(type) {
+    // x, y = centre du secteur ; direction laissée au jardinier
+    const c = vueRef.current?.centre()
+    await db.secteurs.add({
+      type, rayonM: RAYON_DEFAUT_M,
+      ...(c ? { x: Math.round(c.x), y: Math.round(c.y) } : { x: 200, y: 200 })
+    })
+    await reloadTerrain()
+    setShowAdd(false)
+  }
+
   const FILTERS = [
     { key: 'planches',   label: 'Planches',    icon: LayoutGrid },
     { key: 'arbres',     label: 'Arbres',       icon: Trees },
     { key: 'cuves',      label: 'Cuves',        icon: Waves },
     { key: 'poulailler', label: 'Poulailler',   icon: Bird },
     { key: 'niveaux',    label: 'Niveaux',      icon: Layers },
+    { key: 'secteurs',   label: 'Secteurs',     icon: Wind },
   ]
 
   return (
@@ -160,6 +173,9 @@ export default function Toolbar() {
                 <button onClick={addPlanche}><LayoutGrid size={14}/> Planche</button>
                 <button onClick={addArbre}><Trees size={14}/> Arbre</button>
                 <button onClick={addNiveau}><Layers size={14}/> Niveau</button>
+                {TYPES_SECTEUR.map(t => (
+                  <button key={t.cle} onClick={() => addSecteur(t.cle)}><Wind size={14}/> Secteur : {t.libelle.toLowerCase()}</button>
+                ))}
               </div>
             )}
           </div>
