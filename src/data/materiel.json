@@ -1,0 +1,79 @@
+{
+  "types": [
+    {
+      "cle": "goutte-a-goutte",
+      "nom": "Goutte-à-goutte classique",
+      "filtreConseille": true,
+      "plages": [
+        { "modele": "Kit gravitaire DIG GF100", "minBar": 0.14, "maxBar": 1.03, "annonce": "2 à 15 PSI", "source": "dig-gf100" }
+      ],
+      "remarque": "Le débit des goutteurs baisse avec la pression : la cuve qui se vide arrose moins."
+    },
+    {
+      "cle": "goutteur-autoregulant",
+      "nom": "Goutteurs autorégulants",
+      "filtreConseille": true,
+      "plages": [
+        { "modele": "DIG B301 / B302 sur piquet", "minBar": 0.69, "maxBar": 2.76, "annonce": "10 à 40 PSI (la même page écrit aussi 15 PSI)", "source": "dig-autoregulant" }
+      ],
+      "remarque": "Sous leur minimum, ils ne régulent plus : peu adaptés à la gravité."
+    },
+    {
+      "cle": "tuyau-poreux",
+      "nom": "Tuyau poreux",
+      "filtreConseille": true,
+      "plages": [
+        { "modele": "BluSoak (prévu pour la gravité)", "minBar": 0.14, "maxBar": 0.55, "annonce": "2 à 8 PSI", "source": "blusoak" },
+        { "modele": "Claber 90350", "minBar": 0.5, "maxBar": 2, "annonce": "0,5 à 2 bar", "source": "claber-poreux" }
+      ],
+      "remarque": "Les écarts entre modèles sont grands : seule la fiche du vôtre compte."
+    },
+    {
+      "cle": "micro-aspersion",
+      "nom": "Micro-aspersion",
+      "filtreConseille": true,
+      "plages": [
+        { "modele": "DIG 507-1B", "minBar": 1.38, "maxBar": 3.45, "annonce": "20 à 50 PSI", "source": "dig-micro-asperseur" }
+      ]
+    },
+    {
+      "cle": "oya",
+      "nom": "Oyas (jarres enterrées)",
+      "plages": [],
+      "sansPlage": "Aucune plage de pression relevée. L'efficacité des oyas n'est pas non plus sourcée."
+    },
+    {
+      "cle": "programmateur-electrovanne",
+      "nom": "Programmateur à électrovanne",
+      "plages": [
+        { "modele": "Rain Amico D", "minBar": 1, "maxBar": 6, "annonce": "1 à 6 bar", "source": "rain-amico" }
+      ],
+      "remarque": "L'électrovanne a besoin de pression pour s'ouvrir : en gravitaire elle reste en général fermée."
+    },
+    {
+      "cle": "programmateur-bille",
+      "nom": "Programmateur à vanne à bille",
+      "plages": [
+        { "modele": "Rain Simplicita Zero", "minBar": 0, "maxBar": 6, "annonce": "0 à 6 bar (un article du même fabricant écrit 8 bar)", "source": "rain-simplicita-zero" }
+      ]
+    },
+    {
+      "cle": "filtre",
+      "nom": "Filtre",
+      "plages": [],
+      "sansPlage": "Aucune plage de pression relevée. Les fabricants le conseillent en amont du goutte-à-goutte et du tuyau poreux."
+    },
+    {
+      "cle": "regulateur",
+      "nom": "Régulateur de pression",
+      "plages": [],
+      "sansPlage": "Aucune plage de pression relevée. Le kit gravitaire DIG GF100 ne l'utilise que sur un robinet sous pression, pas sur une cuve."
+    },
+    {
+      "cle": "raccord-cuve",
+      "nom": "Raccords de cuve",
+      "plages": [],
+      "sansPlage": "Aucune plage de pression relevée."
+    }
+  ]
+}

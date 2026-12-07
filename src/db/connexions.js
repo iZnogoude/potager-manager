@@ -22,9 +22,14 @@ export async function cuvesDePlanche(plancheId) {
   return lignes.map(c => c.sourceId)
 }
 
-/** Supprime les raccordements d'un objet (planche ou cuve) qui disparaît. */
+/** Supprime les raccordements d'un objet (planche ou cuve) qui disparaît, et retire une
+ * planche disparue du matériel qui l'arrosait. */
 export async function supprimerConnexionsDe(type, id) {
-  await db.transaction('rw', db.connexions, async () => {
+  await db.transaction('rw', db.connexions, db.materielArrosage, async () => {
+    if (type === 'planche') {
+      await db.materielArrosage.where('plancheIds').equals(id)
+        .modify(m => { m.plancheIds = m.plancheIds.filter(p => p !== id) })
+    }
     await db.connexions.where('sourceId').equals(id).filter(c => c.sourceType === type).delete()
     await db.connexions.where('cibleId').equals(id).filter(c => c.cibleType === type).delete()
   })

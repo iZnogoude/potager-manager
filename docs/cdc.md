@@ -186,18 +186,21 @@ v2 ; elles ont été **validées** le même jour (section 10).
   propre matériel la pression minimale et maximale de la fiche du fabricant.
   **Contrôle par planche** : pression disponible cuve vide et cuve pleine (F0.2)
   comparée au minimum du matériel raccordé, avec l'explication en cas d'écart.
-  Repères relevés le 06/12/2026 (fiches fabricants, à reprendre dans le catalogue) :
+  Repères du catalogue (`src/data/materiel.json`), relus sur les fiches le 07/12/2026,
+  niveau de preuve « fabricant » :
 
-  | Matériel | Minimum annoncé |
+  | Type (modèle) | Plage annoncée |
   |---|---|
-  | Goutte-à-goutte gravitaire (DIG GF100) | 2 PSI ≈ 0,14 bar (~1,4 m d'eau) |
-  | Kit goutte-à-goutte familial (FAO) | cuve à 1 – 1,5 m de haut |
-  | Tuyau poreux conçu pour la gravité (Blumat BluSoak) | ≈ 0,14 bar |
-  | Tuyaux poreux courants (Bosta, Claber, FITT) | 0,3 / 0,5 / 1 bar |
-  | Programmateur à électrovanne | ≈ 0,7 à 1 bar selon des vendeurs : ne s'ouvre pas en gravitaire |
-  | Programmateur à vanne à bille motorisée | « sans pression minimale » (vendeurs, non vérifié indépendamment) |
-  | Goutteurs autorégulants à membrane | souvent inadaptés à la gravité (Drip Depot) |
+  | Goutte-à-goutte (kit gravitaire DIG GF100) | 0,14 à 1,03 bar |
+  | Goutteurs autorégulants (DIG B301 / B302) | 0,69 à 2,76 bar |
+  | Tuyau poreux pour la gravité (BluSoak) | 0,14 à 0,55 bar |
+  | Tuyau poreux courant (Claber 90350) | 0,5 à 2 bar |
+  | Micro-aspersion (DIG 507-1B) | 1,38 à 3,45 bar |
+  | Programmateur à électrovanne (Rain Amico D) | 1 à 6 bar |
+  | Programmateur à vanne à bille (Rain Simplicita Zero) | 0 à 6 bar |
+  | Oyas, filtre, régulateur, raccords de cuve | aucune plage relevée |
 
+  Les repères ne servent jamais au verdict : seules les valeurs saisies comptent.
   Une cuve IBC posée sur une palette fournit de l'ordre de 0,1 bar : sous le minimum de
   la plupart du matériel du commerce. C'est l'information la plus utile de l'écran
   Arrosage. Filtre conseillé en amont du goutte-à-goutte et du tuyau poreux (fabricants).
@@ -429,10 +432,13 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   Terrain). Les plantes que la RHS place hors rotation (cucurbitacées, salades, maïs,
   poivron, aubergine) ne déclenchent pas d'alerte et n'en provoquent pas.
 
+- 07/12/2026 : matériel d'arrosage (F1.11, schéma 10, #20). `materielArrosage` gagne
+  `plancheIds`, `pressionMinBar`, `pressionMaxBar`, `source`. Nouveau niveau de preuve
+  « fabricant » : chiffre annoncé pour un modèle, sans vérification indépendante.
+  L'application avertit sous le minimum et au-dessus du maximum saisis. Les repères
+  Bosta, FITT et FAO a1336e du 06/12/2026 ne sont pas repris (fiches non relues).
+
 ### Questions ouvertes
-- Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
-  Premiers repères fabricants relevés (F1.11) ; il reste à les compléter par type
-  avant d'en tirer des alertes.
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
 - Licence des **données** de jardinage (catalogue, associations, fiches) : la même
@@ -443,8 +449,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   Météo-France par défaut ?
 - Contenus encore sans source sûre : épaisseurs d'une lasagne, résistance au gel des
   plants, **tolérance à la chaleur des plantes**, engrais verts, tests de sol à faire
-  soi-même, efficacité des oyas, coefficient de ruissellement d'une toiture, plages de
-  pression de la micro-aspersion, durées de germination des graines, fiches ail,
+  soi-même, efficacité des oyas, coefficient de ruissellement d'une toiture, durées de germination des graines, fiches ail,
   échalote, fève, mâche, fraisier, aromatiques, fruitiers et vivaces.
 
 ## 11. Conception : climat du terrain (F2.5)
