@@ -1,0 +1,90 @@
+{
+  "niveaux": {
+    "prouve":    { "libelle": "Prouvé",    "sens": "Études contrôlées ou revue scientifique." },
+    "reconnu":   { "libelle": "Reconnu",   "sens": "Recommandation d'un organisme de référence (RHS, FAO, SNHF, extension universitaire)." },
+    "tradition": { "libelle": "Tradition", "sens": "Savoir de jardinier répandu, sans étude qui le confirme." },
+    "mythe":     { "libelle": "Mythe",     "sens": "Contredit par les études ou les organismes de référence." }
+  },
+  "sources": [
+    {
+      "id": "unh-calendrier",
+      "court": "UNH Extension",
+      "titre": "Growing Vegetables: When to Plant Your Vegetable Garden",
+      "auteur": "University of New Hampshire Extension",
+      "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Semaines de semis sous abri et de mise en place par rapport à la dernière gelée, température du sol pour les semis en place.",
+      "droits": "© University of New Hampshire, tous droits réservés. Seuls des faits chiffrés sont repris, convertis (°F en °C) et cités."
+    },
+    {
+      "id": "csu-720",
+      "court": "CSU Extension, GardenNotes #720",
+      "titre": "Vegetable Planting Guide, GardenNotes #720",
+      "auteur": "D. Whiting, C. O'Meara, C. Wilson — Colorado State University Extension",
+      "annee": "2018, revu en 2024",
+      "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Rusticité (rustique, semi-rustique, frileuse, très frileuse), espacement, profondeur, durée de levée et jusqu'à la récolte ; règle de date par catégorie quand UNH n'en donne pas.",
+      "droits": "© Colorado State University, tous droits réservés. Seuls des faits chiffrés sont repris, convertis (pouces en cm, °F en °C) et cités."
+    },
+    {
+      "id": "osu-germination",
+      "court": "Harrington / Oregon State Univ.",
+      "titre": "Soil temperature conditions for vegetable seed germination",
+      "auteur": "J. F. Harrington (University of California, Davis, 1954), repris par Oregon State University Extension",
+      "annee": "2013, revu en 2024",
+      "url": "https://extension.oregonstate.edu/gardening/techniques/soil-temperature-conditions-vegetable-seed-germination",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Températures du sol minimale, optimale et maximale pour la germination.",
+      "droits": "© Oregon State University, tous droits réservés. Seuls des faits chiffrés sont repris, convertis (°F en °C) et cités."
+    },
+    {
+      "id": "ucmg-germination",
+      "court": "UC Master Gardener Program",
+      "titre": "Seed germination temperature and timing",
+      "auteur": "UC Master Gardener Program (University of California)",
+      "url": "https://ucanr.edu",
+      "consulteLe": "2026-12-06",
+      "niveau": "reconnu",
+      "utiliseePour": "Températures de germination du brocoli, du poireau et du céleri (absents de la table de l'Oregon).",
+      "droits": "© Regents of the University of California. Seuls des faits chiffrés sont repris, convertis et cités."
+    },
+    {
+      "id": "fao-56",
+      "court": "FAO-56, tableau 12",
+      "titre": "Crop evapotranspiration — Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper 56), tableau 12",
+      "auteur": "R. G. Allen, L. S. Pereira, D. Raes, M. Smith — FAO",
+      "annee": "1998",
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Coefficients culturaux Kc (initial, pleine croissance, fin de cycle) pour le besoin en eau.",
+      "droits": "© FAO. Réutilisation des données avec citation de la source."
+    },
+    {
+      "id": "gbif",
+      "court": "GBIF Backbone Taxonomy",
+      "titre": "GBIF Backbone Taxonomy",
+      "auteur": "GBIF Secretariat (Global Biodiversity Information Facility), fondé notamment sur le Catalogue of Life",
+      "url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Nom scientifique accepté et famille botanique.",
+      "droits": "Jeu de données citable ; crédit : GBIF Secretariat, GBIF Backbone Taxonomy."
+    },
+    {
+      "id": "rhs-rotation",
+      "court": "RHS, Crop rotation",
+      "titre": "Crop rotation",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/vegetables/crop-rotation",
+      "consulteLe": "2026-12-06",
+      "niveau": "reconnu",
+      "utiliseePour": "Groupes de rotation (choux, légumineuses, alliacées, solanacées, racines, hors rotation).",
+      "droits": "© Royal Horticultural Society. Seul le classement des légumes en groupes est repris, avec citation."
+    }
+  ]
+}

@@ -118,6 +118,19 @@ describe('page Administration : chaque onglet', () => {
   })
 })
 
+describe('onglet Plantes : fiche et formulaire de correction', () => {
+  it('liste, fiche sourcée et formulaire passent axe', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Administration')
+    await u.click(await screen.findByRole('button', { name: /Plantes/ }))
+    await u.click(await screen.findByRole('button', { name: 'Voir la fiche Tomate' }))
+    await screen.findByRole('heading', { name: 'Tomate', level: 3 })
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: 'Corriger la fiche' }))
+    await ok(container)
+  })
+})
+
 describe('onglet Sauvegarde : import et confirmation', () => {
   it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
     await terrainPret()

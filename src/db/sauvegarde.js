@@ -123,7 +123,8 @@ export async function migrerSauvegarde(fichier, schemas = SCHEMAS) {
 // Fusionner = ajouter le contenu du fichier à la base. Une règle par table, dans l'ordre
 // des dépendances (une table référencée passe avant celles qui la référencent) :
 //   ajout     : nouvelle ligne, nouvel identifiant (objets du jardin) ;
-//   catalogue : ligne ignorée si sa clé (le nom) existe déjà, sinon ajoutée ;
+//   catalogue : ligne ignorée si sa clé existe déjà, sinon ajoutée (plantes : la `cle`
+//               de la fiche du catalogue, ou le nom pour une plante du jardinier) ;
 //   unique    : ligne ignorée si sa clé existe déjà (réglages) ;
 //   singleton : ligne ignorée si la table a déjà une ligne (poulailler).
 // `refs` : champ → table référencée ; l'identifiant est traduit, ou mis à null s'il ne
@@ -143,7 +144,7 @@ export const REGLES_FUSION = {
   cuves:            { type: 'ajout', refs: { niveauId: 'niveaux' } },
   poulailler:       { type: 'singleton' },
   materielArrosage: { type: 'ajout' },
-  plantes:          { type: 'catalogue', cle: p => p.nom },
+  plantes:          { type: 'catalogue', cle: p => (p.cle ? `cle:${p.cle}` : `nom:${p.nom}`) },
   races:            { type: 'catalogue', cle: r => r.nom },
   associations:     { type: 'catalogue', cle: cleAssociation, refs: { plante1Id: 'plantes', plante2Id: 'plantes' } },
   connexions:       { type: 'ajout', refsTypees: [['sourceId', 'sourceType'], ['cibleId', 'cibleType']] },

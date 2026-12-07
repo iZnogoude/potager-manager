@@ -45,6 +45,12 @@ contribution qui ajoute la fonction.
   l'application depuis son propre site (GitHub Pages), pas depuis un tiers.
 - **Police Inter** : fournie avec l'application (licence SIL OFL 1.1), aucune requête vers
   un service de polices.
+- **Liens vers les sources** : les fiches de plantes et l'écran « Sources et crédits »
+  citent leurs sources (extensions universitaires, FAO, GBIF, RHS) avec leur adresse. Ce
+  sont de simples liens : rien n'est chargé tant que le jardinier ne clique pas, et le
+  lien s'ouvre sans transmettre la page d'origine (`rel="noopener noreferrer"`). Le
+  contrôle du build admet ces adresses (lues dans `src/data/sources.json`) dans le
+  JavaScript seulement, jamais comme ressource du HTML ou du CSS.
 - **Hébergement** : GitHub Pages voit, comme tout hébergeur, l'adresse IP de qui charge
   l'application. Aucune donnée du jardin n'est concernée : elles restent dans le navigateur.
 

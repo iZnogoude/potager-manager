@@ -294,6 +294,11 @@ champs du catalogue (F1.2), `materielArrosage.pressionMin`, `.pressionMax`, `.so
 et lien matériel → planche (F1.11), `planRotation` (F1.6), `sol` (diagnostic, F1.12).
 Pour P2 : `climat` (F2.5), `semences` (F2.7).
 
+Schéma 2 (#9) : `plantes` gagne `cle` (identifiant de la fiche du catalogue), `origine`
+(`catalogue` ou `jardinier`), `modifie` (fiche corrigée par le jardinier) et `retiree` ;
+chaque valeur de jardinage y est un objet portant sa `source`. Les anciennes plantes de
+départ qui ont une fiche sourcée sont remplacées sur place (même identifiant).
+
 Point à corriger : `associations` référence les plantes **par leur nom** alors que le
 schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
 
@@ -351,12 +356,22 @@ schéma prévoit des identifiants (`plante1Id`, `plante2Id`).
   de nouveaux identifiants, plantes, races et associations non recopiées si le nom
   existe, réglages et poulailler locaux gardés.
 
+- 07/12/2026 : catalogue de plantes (F1.2, #9). Jeu de départ de 33 légumes compilé
+  depuis des sources de niveau « reconnu » : UNH Extension (calendrier relatif à la
+  dernière gelée), CSU Extension GardenNotes #720 (rusticité, espacement, profondeur,
+  levée, récolte), Harrington / Oregon State et UC Master Gardener (germination),
+  FAO-56 tableau 12 (Kc), GBIF Backbone Taxonomy (familles), RHS (groupes de rotation).
+  Ces sources n'étant pas sous licence ouverte, seuls des **faits chiffrés** en sont
+  repris, convertis et cités ; `bripatch/plant-variety-database` n'est pas utilisé. Les
+  données vivent dans `src/data/plantes.json` et `src/data/sources.json` ; une fiche
+  dont une valeur n'a pas de source connue est refusée au chargement ; une valeur que les
+  sources ne donnent pas reste vide (lacune affichée, jamais devinée). « Frileuse » suit
+  le classement de rusticité de CSU (la page UNH ne classe pas les légumes).
+
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).
   Premiers repères fabricants relevés (F1.11) ; il reste à les compléter par type
   avant d'en tirer des alertes.
-- Source de données pour le catalogue de plantes (F1.2) : laquelle, et sous quelle
-  licence ?
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
 - Licence des **données** de jardinage (catalogue, associations, fiches) : la même

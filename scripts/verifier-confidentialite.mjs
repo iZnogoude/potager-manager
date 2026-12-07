@@ -42,7 +42,15 @@ export function adressesExternes(texte) {
   return [...new Set([...texte.matchAll(/https?:\/\/([a-z0-9][a-z0-9.-]*\.[a-z]{2,})/gi)].map(m => m[1].toLowerCase()))]
 }
 
-export function verifierBuild({ dist, destinations, paquets }) {
+// Liens de citation : les adresses des sources de jardinage (src/data/sources.json) sont
+// affichées comme liens que le jardinier peut ouvrir lui-même ; l'application ne les
+// appelle jamais (le test « zéro requête » le vérifie). Admises dans le JavaScript
+// seulement, jamais comme ressource du HTML ou du CSS.
+export function hotesCites({ sources }) {
+  return [...new Set(sources.filter(s => s.url).map(s => new URL(s.url).hostname.toLowerCase()))]
+}
+
+export function verifierBuild({ dist, destinations, paquets, citations = [] }) {
   const erreurs = []
   const fichiersBuild = fichiers(dist)
   const texte = f => readFileSync(f, 'utf8')
@@ -74,7 +82,8 @@ export function verifierBuild({ dist, destinations, paquets }) {
   const declarees = destinations.flatMap(d => d.hotes).map(h => new URL(h).hostname)
   for (const f of parType(['.js', '.html', '.css', '.webmanifest'])) {
     const brut = texte(f)
-    const hotes = adressesExternes(brut).filter(h => !ADRESSES_INERTES.includes(h) && !declarees.includes(h))
+    const admises = extname(f) === '.js' ? citations : []
+    const hotes = adressesExternes(brut).filter(h => !ADRESSES_INERTES.includes(h) && !declarees.includes(h) && !admises.includes(h))
     if (hotes.length) erreurs.push(`${f} : adresse externe non déclarée : ${hotes.join(', ')}`)
     const bas = brut.toLowerCase()
     for (const t of TRAQUEURS) if (bas.includes(t.toLowerCase())) erreurs.push(`${f} : trace de mesure d'audience ou de suivi : « ${t} »`)
@@ -92,7 +101,8 @@ function lancer() {
   const { destinations } = JSON.parse(readFileSync(join(racine, 'src/data/destinations-reseau.json'), 'utf8'))
   const verrou = JSON.parse(readFileSync(join(racine, 'package-lock.json'), 'utf8'))
   const paquets = Object.keys(verrou.packages ?? {}).filter(Boolean).map(c => c.replace(/^.*node_modules\//, ''))
-  const erreurs = verifierBuild({ dist: join(racine, 'dist'), destinations, paquets })
+  const citations = hotesCites(JSON.parse(readFileSync(join(racine, 'src/data/sources.json'), 'utf8')))
+  const erreurs = verifierBuild({ dist: join(racine, 'dist'), destinations, paquets, citations })
   if (erreurs.length) {
     console.error('Confidentialité : le build n\'est pas conforme.\n- ' + erreurs.join('\n- '))
     process.exit(1)

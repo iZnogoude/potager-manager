@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { construireCsp, directive } from './csp.mjs'
-import { verifierBuild } from './verifier-confidentialite.mjs'
+import { verifierBuild, hotesCites } from './verifier-confidentialite.mjs'
 
 const lire = chemin => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'))
 const { destinations } = lire('../src/data/destinations-reseau.json')
@@ -83,6 +83,14 @@ describe('contrôle du build', () => {
     const dest = [{ statut: 'actif', directive: 'connect-src', hotes: ['https://api.exemple.test'] }]
     expect(controle(undefined, dest).join()).not.toMatch(/api\.exemple\.test/)
   })
+  it('accepte dans le JavaScript un lien de citation de sources.json, jamais dans le HTML ou le CSS', () => {
+    const citations = hotesCites({ sources: [{ id: 's', url: 'https://extension.exemple.edu/fiche' }] })
+    expect(citations).toEqual(['extension.exemple.edu'])
+    ecrire('app.js', 'const lien="https://extension.exemple.edu/fiche"')
+    expect(verifierBuild({ dist, destinations, paquets: [], citations })).toEqual([])
+    ecrire('style.css', "body{background:url('https://extension.exemple.edu/i.png')}")
+    expect(verifierBuild({ dist, destinations, paquets: [], citations }).join()).toMatch(/ressource externe : extension\.exemple\.edu/)
+  })
   it('refuse un script de mesure d’audience', () => {
     ecrire('app.js', 'var s=document.createElement("script");s.src="x";gtag("config","G-1")')
     expect(controle().join()).toMatch(/gtag\(/)
@@ -107,6 +115,6 @@ describe('le vrai build (si présent)', () => {
   it.skipIf(!existsSync(join(dist, 'index.html')))('est conforme', () => {
     const verrou = lire('../package-lock.json')
     const paquets = Object.keys(verrou.packages).filter(Boolean).map(c => c.replace(/^.*node_modules\//, ''))
-    expect(verifierBuild({ dist, destinations, paquets })).toEqual([])
+    expect(verifierBuild({ dist, destinations, paquets, citations: hotesCites(lire('../src/data/sources.json')) })).toEqual([])
   })
 })
