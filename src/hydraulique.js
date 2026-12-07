@@ -131,3 +131,108 @@ function expliquer(pression, min, max, vide, pleine) {
   }
   return phrases.join(' ') || null
 }
+
+// ─── besoin en eau, autonomie, remplissage (CDC F1.5) ────────────────────────
+// FAO-56 : besoin d'une culture (mm par jour) = Kc × ET0 ; 1 mm sur 1 m² = 1 L.
+// La source donne le Kc au démarrage (ini), en pleine croissance (mid) et en fin de
+// cycle (end). Entre deux, il varie : on rend un intervalle plutôt qu'une valeur choisie.
+
+export const STADES = {
+  initial: 'Démarrage',
+  developpement: 'En croissance',
+  pleine: 'Pleine croissance',
+  fin: 'Fin de culture',
+  terminee: 'Terminée (ou pas encore en place)',
+}
+
+const intervalle = (...valeurs) => {
+  const v = valeurs.flatMap(x => (typeof x === 'number' ? [x] : [x?.min, x?.max])).filter(saisi)
+  return v.length ? { min: Math.min(...v), max: Math.max(...v) } : null
+}
+
+/** Kc d'une plante à un stade : { min, max }, ou null si la fiche ne le donne pas. */
+function kcAuStade(kc, stade) {
+  const bornes = { initial: [kc?.ini], developpement: [kc?.ini, kc?.mid], pleine: [kc?.mid], fin: [kc?.mid, kc?.end] }[stade]
+  return bornes.every(b => intervalle(b)) ? intervalle(...bornes) : null
+}
+
+const surfacePlanche = p => (p.largeurCm > 0 && p.longueurCm > 0 ? (p.largeurCm * p.longueurCm) / 10000 : null)
+
+const somme = intervalles => intervalles.reduce((t, i) => ({ min: t.min + i.min, max: t.max + i.max }), { min: 0, max: 0 })
+
+/**
+ * Besoin en eau d'une planche, en litres par jour sans pluie.
+ *
+ * @param {{planche: object, cultures: object[], plantes: object[], et0MmJour: number|null}} entree
+ *   `cultures` : celles de la planche pour la saison. Une culture sans surface prend toute
+ *   la planche seulement si elle y est seule.
+ * @returns {{
+ *   litresJour: {min: number, max: number} | null,
+ *   details: {culture, plante, kc, surfaceM2: number, touteLaPlanche: boolean, litresJour}[],
+ *   manques: {culture, plante, raison: 'stade' | 'surface' | 'kc'}[],
+ * }}
+ */
+export function besoinPlanche({ planche, cultures, plantes, et0MmJour }) {
+  const enPlace = cultures.filter(c => c.stade !== 'terminee')
+  const details = []
+  const manques = []
+  for (const culture of enPlace) {
+    const plante = plantes.find(p => p.id === culture.planteId) ?? null
+    const manque = raison => manques.push({ culture, plante, raison })
+    if (!STADES[culture.stade]) { manque('stade'); continue }
+    const touteLaPlanche = !saisi(culture.surfaceM2) && enPlace.length === 1
+    const surfaceM2 = saisi(culture.surfaceM2) ? culture.surfaceM2 : touteLaPlanche ? surfacePlanche(planche) : null
+    if (surfaceM2 === null) { manque('surface'); continue }
+    const kc = kcAuStade(plante?.kc, culture.stade)
+    if (!kc) { manque('kc'); continue }
+    if (!saisi(et0MmJour)) continue
+    const litresJour = { min: kc.min * et0MmJour * surfaceM2, max: kc.max * et0MmJour * surfaceM2 }
+    details.push({ culture, plante, kc, surfaceM2, touteLaPlanche, litresJour })
+  }
+  return { litresJour: details.length ? somme(details.map(d => d.litresJour)) : null, details, manques }
+}
+
+/**
+ * Autonomie des cuves pleines, sans pluie. Les cuves et planches reliées entre elles
+ * forment un réseau : leurs stocks et leurs besoins s'additionnent.
+ *
+ * @param {{cuves, planches, connexions, besoins: Map<number, object>}} entree
+ *   `besoins` : résultat de `besoinPlanche` par identifiant de planche.
+ * @returns {{cuves, planches, stockL: number, litresJour, jours: {min, max} | null, incomplet: boolean}[]}
+ *   `incomplet` : un besoin manque, la durée réelle est plus courte.
+ */
+export function autonomieCuves({ cuves, planches, connexions, besoins }) {
+  const liens = connexions.filter(c => c.sourceType === 'cuve' && c.cibleType === 'planche'
+    && cuves.some(x => x.id === c.sourceId) && planches.some(x => x.id === c.cibleId))
+  let reseaux = []
+  for (const { sourceId, cibleId } of liens) {
+    const touches = reseaux.filter(r => r.cuves.has(sourceId) || r.planches.has(cibleId))
+    const fusion = { cuves: new Set([sourceId]), planches: new Set([cibleId]) }
+    for (const r of touches) {
+      r.cuves.forEach(id => fusion.cuves.add(id))
+      r.planches.forEach(id => fusion.planches.add(id))
+    }
+    reseaux = [...reseaux.filter(r => !touches.includes(r)), fusion]
+  }
+  return reseaux.map(r => {
+    const mesCuves = cuves.filter(c => r.cuves.has(c.id))
+    const mesPlanches = planches.filter(p => r.planches.has(p.id))
+    const stockL = mesCuves.reduce((s, c) => s + (Number(c.capaciteL) || 0), 0)
+    const connus = mesPlanches.map(p => besoins.get(p.id)?.litresJour).filter(Boolean)
+    const litresJour = connus.length ? somme(connus) : null
+    const incomplet = mesPlanches.some(p => {
+      const b = besoins.get(p.id)
+      return !b || b.manques.length > 0
+    })
+    const jours = litresJour && litresJour.min > 0 ? { min: stockL / litresJour.max, max: stockL / litresJour.min } : null
+    return { cuves: mesCuves, planches: mesPlanches, stockL, litresJour, jours, incomplet }
+  })
+}
+
+/**
+ * Litres qu'une toiture envoie au plus vers une cuve : surface × pluie. Les pertes ne sont
+ * pas déduites : aucun coefficient de ruissellement sourcé (CDC §10).
+ */
+export function remplissageToiture(surfaceM2, pluieMm) {
+  return saisi(surfaceM2) && saisi(pluieMm) ? surfaceM2 * pluieMm : null
+}

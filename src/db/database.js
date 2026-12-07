@@ -91,6 +91,12 @@ export const SCHEMAS = [
       if (Object.hasOwn(TYPES_V10, m.type)) m.type = TYPES_V10[m.type]
     }),
   },
+  {
+    // Besoin en eau et autonomie (F1.5, #21) : `cultures` gagne `stade`, `cuves` gagne
+    // `surfaceToitureM2`, non indexés et facultatifs.
+    version: 11,
+    stores: {},
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

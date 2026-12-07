@@ -111,6 +111,17 @@
 .materiel-planches legend { font-size: 12px; color: var(--text-2); padding: 0 var(--s1) }
 .materiel-planches label { display: flex; flex-direction: row; align-items: center; gap: var(--s2) }
 
+/* ── Besoin, autonomie, toitures ── */
+.eau-section { display: flex; flex-direction: column; gap: var(--s3) }
+.eau-section h3 { font-size: 13px; font-weight: 600; color: var(--text-0) }
+.eau-section a { color: var(--blue-0) }
+.eau-champ { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2) }
+.eau-champ label { max-width: 360px }
+.eau-culture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2) }
+.eau-culture label { display: flex; flex-direction: row; align-items: center; gap: var(--s2) }
+.eau-culture select { width: auto }
+.eau-toiture { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3) }
+
 /* ── Info box ── */
 .arrosage-info-box {
   background: var(--bg-2); border: 1px solid var(--border-l);

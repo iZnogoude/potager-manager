@@ -21,7 +21,7 @@ dimensionnement d'un arrosage gravitaire.
 - **Plan interactif** : zoom à la molette, déplacement (clic molette ou Ctrl + glisser),
   sélection et déplacement des objets, filtres par type.
 - **Arrosage** : stock d'eau total, pression gravitaire par planche, matériel et avertissement
-  quand la pression est sous son minimum.
+  quand la pression est sous son minimum, besoin en eau des planches, autonomie et remplissage des cuves.
 - **Administration** : terrasses, cuves, poulailler, base de plantes, races de poules.
 
 Ce qui vient ensuite (cultures par planche, calendrier cultural, associations de
