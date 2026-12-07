@@ -209,7 +209,8 @@ v2 ; elles ont été **validées** le même jour (section 10).
   (soleil, vent, eau, creux de gel), placer zones et secteurs (F2.6), choisir et placer
   les planches (F1.8), puis les plantes. Il comprend :
   - un **diagnostic du sol** (texture, pH, drainage) par des tests simples à faire
-    soi-même — méthodes à sourcer ;
+    soi-même — méthodes sourcées (FAO, CSU, Clemson, RHS, UC IPM ; voir décision du
+    07/12/2026, #23), page « Diagnostic du sol » que l'assistant reprendra ;
   - le **nombre de plants par planche**, calculé depuis les espacements du catalogue ;
   - une **liste de courses** : compost, carton, paillis, bois, matériel d'arrosage
     compatible avec la pression disponible (F1.11).
@@ -458,6 +459,21 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   sinon RHS marquées « repère britannique ». Écarts : plantes suivies d'un autre groupe
   que celui prévu, d'après cultures et journal ; plantes sans groupe RHS listées à part.
 
+- 07/12/2026 : diagnostic du sol (F1.12, schéma 13, #23), page « Diagnostic du sol ».
+  Table `sol` : une ligne par diagnostic daté, `zone` (0 à 5, null = terrain entier) et
+  les relevés bruts ; les lectures sont recalculées, jamais stockées. Méthodes (reconnu) :
+  test du boudin (FAO GSP P01b, d'après l'USDA-NRCS : ruban ≤ 2,5 cm limon, 2,5 à 5 cm
+  limon argileux, > 5 cm argile, puis toucher ; recoupé par CSU GardenNotes #214), test
+  du bocal facultatif (CSU #214, Clemson HGIC 1656 : pourcentages seulement, pas de
+  classement automatique dans le triangle), pH par kit ou laboratoire lu par les bandes de
+  la RHS (6,5 généraliste ; 6 à 6,5 pour un potager selon Québec.ca), test au vinaigre
+  (RHS), drainage par un trou de 30 cm (UC IPM : 2,5 à 5 cm/h conseillés, eau restante
+  après 24 h = trop lent) et une fosse de 60 cm (RHS : nappe haute, couche imperméable).
+  Lien avec F1.8 : l'éditeur de planche reprend le diagnostic de sa zone (sinon du
+  terrain entier) ; seule la RHS relie un résultat à un type de planche (couche
+  imperméable ou nappe haute → bac surélevé). Aucune dose de chaux ni pH par légume :
+  pas de source lue.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
@@ -468,8 +484,8 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   service dérivé commercial devrait prendre un abonnement. Acceptable, ou faut-il
   Météo-France par défaut ?
 - Contenus encore sans source sûre : épaisseurs d'une lasagne, résistance au gel des
-  plants, **tolérance à la chaleur des plantes**, dates françaises des engrais verts légumineux, tests de sol à faire
-  soi-même, efficacité des oyas, coefficient de ruissellement d'une toiture, durées de germination des graines, fiches ail,
+  plants, **tolérance à la chaleur des plantes**, dates françaises des engrais verts légumineux, doses de chaux et
+  pH préféré par légume, efficacité des oyas, coefficient de ruissellement d'une toiture, durées de germination des graines, fiches ail,
   échalote, fève, mâche, fraisier, aromatiques, fruitiers et vivaces.
 
 ## 11. Conception : climat du terrain (F2.5)

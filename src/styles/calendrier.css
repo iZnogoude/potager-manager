@@ -58,3 +58,23 @@
 .interculture select { width: 100%; min-width: 0; }
 .cite { white-space: nowrap; font-size: 11px; }
 .page-rotation a { color: var(--blue-0); }
+
+/* Diagnostic du sol (F1.12, #23) */
+.page-sol section { margin-bottom: var(--s4); }
+.methode-sol { border: 1px solid var(--border); border-radius: 6px; padding: var(--s2) var(--s3); margin-bottom: var(--s2); }
+.methode-sol summary { cursor: pointer; font-weight: 600; }
+.methode-sol ol { padding-left: 1.4em; }
+.form-sol { display: flex; flex-direction: column; gap: var(--s3); }
+.form-sol fieldset { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: flex-end; border: 1px solid var(--border); border-radius: 6px; padding: var(--s2) var(--s3); }
+.form-sol legend { font-weight: 600; padding: 0 4px; }
+.form-sol label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; max-width: 16rem; }
+.form-sol .notes-sol { max-width: none; }
+.actions-sol { display: flex; gap: var(--s2); }
+.fiche-sol { border: 1px solid var(--border); border-radius: 6px; padding: var(--s2) var(--s3); margin-bottom: var(--s3); }
+.fiche-sol-tete { display: flex; align-items: center; gap: var(--s2); }
+.fiche-sol-tete h4 { flex: 1; margin: 0; }
+.lectures-sol > div { display: flex; gap: var(--s2); }
+.lectures-sol dt { font-weight: 600; min-width: 6rem; font-size: 12px; }
+.lectures-sol dd { margin: 0; }
+.conseil-sol ul { padding-left: 1.2em; margin: 4px 0; }
+.page-sol a, .conseil-sol a { color: var(--blue-0); }

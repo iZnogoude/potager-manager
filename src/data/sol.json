@@ -1,0 +1,121 @@
+{
+  "_lu": "Diagnostic du sol (CDC F1.12, #23). Sources lues le 2026-12-07, validées par le mainteneur le 2026-12-07. Textes réécrits pour le projet ; seuls les faits viennent des sources.",
+  "methodes": {
+    "boudin": {
+      "titre": "Texture : test du boudin (au toucher)",
+      "materiel": "Une poignée de terre, de l'eau.",
+      "etapes": [
+        "Prendre environ 25 g de terre, la mouiller et la malaxer jusqu'à ce qu'elle se modèle (trop mouillée : ajouter de la terre sèche ; trop sèche : un peu d'eau).",
+        "Former une boule d'environ 3 cm. Si elle ne tient pas, le sol est sableux : le test s'arrête là.",
+        "Placer la boule entre le pouce et l'index et pousser la terre vers le haut pour former un ruban, jusqu'à ce qu'il casse sous son poids. Si aucun ruban ne se forme : sable limoneux.",
+        "Mesurer la longueur du ruban au moment où il casse.",
+        "Mouiller un peu de terre dans la paume et la frotter : rugueuse (on sent des grains), douce (comme de la farine), ou ni l'un ni l'autre."
+      ],
+      "limite": "Demande un peu d'entraînement ; ne donne pas les pourcentages de sable, limon et argile.",
+      "sources": ["fao-ruban", "csu-texture"]
+    },
+    "bocal": {
+      "titre": "Texture : test du bocal (facultatif)",
+      "materiel": "Un bocal droit et transparent, une règle, un feutre.",
+      "etapes": [
+        "Tamiser la terre pour retirer cailloux, racines et débris.",
+        "Remplir le bocal de terre au quart (CSU) ou au tiers (Clemson), puis d'eau jusqu'aux trois quarts. CSU ajoute une cuillère à café de produit lave-vaisselle en poudre non moussant.",
+        "Fermer et secouer fort (CSU : 10 à 15 minutes), puis poser le bocal à plat sans le bouger.",
+        "Marquer le haut du sable après 1 minute, celui du limon après 2 heures, celui de l'argile quand l'eau est redevenue claire (48 heures selon Clemson ; 1 à 3 jours, parfois des semaines, selon CSU).",
+        "Mesurer l'épaisseur de chaque couche. Le pourcentage d'une couche est son épaisseur divisée par l'épaisseur totale ; la classe se lit ensuite dans le triangle des textures de l'USDA."
+      ],
+      "limite": "Les deux sources diffèrent sur la quantité de terre et le produit dispersant.",
+      "sources": ["csu-texture", "clemson-bocal"]
+    },
+    "ph": {
+      "titre": "pH",
+      "materiel": "Un kit de mesure du pH (jardinerie) ou un laboratoire d'analyse.",
+      "etapes": [
+        "Prélever la terre en suivant la notice du kit ou du laboratoire, pour avoir un échantillon représentatif. Pour un laboratoire, Québec.ca conseille 6 prélèvements entre 15 et 30 cm de profondeur, mélangés, environ 250 ml, de préférence à l'automne.",
+        "Ne pas mesurer dans les 3 mois qui suivent un apport de chaux, d'engrais ou de matière organique : le résultat serait faussé.",
+        "Le kit donne une bonne indication ; le laboratoire est plus fiable.",
+        "Verser un peu de vinaigre sur la terre : si elle mousse, elle contient du calcaire libre, que les kits ne détectent pas toujours."
+      ],
+      "limite": "Les tests maison (papier tournesol, bicarbonate et vinaigre, eau de chou rouge) indiquent seulement si le sol est acide ou alcalin, sans valeur chiffrée.",
+      "sources": ["rhs-ph", "rhs-types-sol", "quebec-sols"]
+    },
+    "trou30": {
+      "titre": "Drainage : trou de 30 cm",
+      "materiel": "Une bêche, de l'eau, une règle, une montre.",
+      "etapes": [
+        "Creuser un trou de 30 cm de profondeur et de la largeur d'une bêche ; griffer le fond et les parois pour enlever la terre lissée par l'outil.",
+        "Remplir le trou d'eau une première fois et mouiller les abords, pour saturer la terre autour.",
+        "Attendre 24 heures.",
+        "Remplir de nouveau le trou et mesurer de combien le niveau baisse, et en combien de temps."
+      ],
+      "limite": "Le rythme conseillé vaut pour beaucoup de plantations ; aucune des sources lues ne donne de seuil « trop rapide ».",
+      "sources": ["ucipm-drainage"]
+    },
+    "fosse60": {
+      "titre": "Drainage : fosse de 60 cm (complément)",
+      "materiel": "Une bêche, une bâche pour couvrir la fosse.",
+      "etapes": [
+        "Creuser une fosse à bords droits d'environ 60 cm de profondeur, la couvrir contre la pluie et la laisser une nuit.",
+        "Si de l'eau est apparue au fond, la nappe est haute.",
+        "Sinon, remplir la fosse d'eau, la couvrir et attendre 24 heures : s'il reste de l'eau, le drainage est mauvais.",
+        "Regarder les parois : les racines occupent surtout les 50 premiers centimètres. Noter une couche dure qu'elles ne traversent pas, ou une argile ou une roche imperméable sous la terre."
+      ],
+      "limite": "Plus long à creuser que le trou de 30 cm, mais montre la nappe et les couches du sol.",
+      "sources": ["rhs-sols-humides"]
+    }
+  },
+  "texture": {
+    "source": "fao-ruban",
+    "rubanLimonMaxCm": 2.5,
+    "rubanLimonArgileuxMaxCm": 5,
+    "classes": {
+      "sable": { "libelle": "Sableux", "finesse": "grossiere" },
+      "sable-limoneux": { "libelle": "Sable limoneux", "finesse": "grossiere" },
+      "limon-sableux": { "libelle": "Limon sableux", "finesse": "grossiere" },
+      "limon-silteux": { "libelle": "Limon silteux", "finesse": "moyenne" },
+      "limon": { "libelle": "Limon", "finesse": "moyenne" },
+      "limon-argilo-sableux": { "libelle": "Limon argilo-sableux", "finesse": "fine" },
+      "limon-argilo-silteux": { "libelle": "Limon argilo-silteux", "finesse": "fine" },
+      "limon-argileux": { "libelle": "Limon argileux", "finesse": "fine" },
+      "argile-sableuse": { "libelle": "Argile sableuse", "finesse": "fine" },
+      "argile-silteuse": { "libelle": "Argile silteuse", "finesse": "fine" },
+      "argile": { "libelle": "Argile", "finesse": "fine" }
+    },
+    "finesses": {
+      "grossiere": "Texture grossière : souvent sèche et pauvre, draine très vite.",
+      "moyenne": "Texture moyenne : ne limite ni les racines ni la circulation de l'eau et de l'air.",
+      "fine": "Texture fine : fertile, mais peut former des couches imperméables."
+    }
+  },
+  "ph": {
+    "source": "rhs-ph",
+    "bandes": [
+      { "cle": "tres-acide", "min": 3, "max": 5, "libelle": "Très acide", "lecture": "Chauler pour remonter le pH au-dessus de 5." },
+      { "cle": "acide", "min": 5.1, "max": 6, "libelle": "Acide", "lecture": "Convient aux plantes de terre de bruyère ; chauler seulement pour cultiver d'autres plantes." },
+      { "cle": "moderement-acide", "min": 6.1, "max": 7, "libelle": "Modérément acide", "lecture": "6,5 est le meilleur pH généraliste : nutriments les plus disponibles, vie du sol la plus active. En général, rien à ajouter." },
+      { "cle": "alcalin", "min": 7.1, "max": 8, "libelle": "Alcalin", "lecture": "Choisir des plantes qui tolèrent l'alcalin : phosphore, fer et manganèse sont moins disponibles (jaunissement des feuilles). La hernie du chou y est plus rare." }
+    ],
+    "potager": { "texte": "Pour un potager, un pH de 6 à 6,5 convient dans la plupart des cas.", "source": "quebec-sols" }
+  },
+  "drainage": {
+    "source": "ucipm-drainage",
+    "bonMinCmH": 2.5,
+    "bonMaxCmH": 5,
+    "lectures": {
+      "lent": "De l'eau reste après 24 heures : le drainage est trop lent.",
+      "bon": "Entre 2,5 et 5 cm par heure : le rythme conseillé pour beaucoup de plantations.",
+      "plus-lent": "Plus lent que le rythme conseillé (2,5 à 5 cm par heure).",
+      "plus-rapide": "Plus rapide que le rythme conseillé (2,5 à 5 cm par heure). Les sources lues ne donnent pas de seuil « trop rapide »."
+    }
+  },
+  "conseils": {
+    "bac-impermeable": { "texte": "Terre posée sur une argile ou une roche imperméable : bêcher n'aidera pas ; des bacs surélevés peuvent être nécessaires.", "typePlanche": "bac", "source": "rhs-sols-humides" },
+    "bac-nappe": { "texte": "Nappe haute : beaucoup de plantes poussent mieux en bacs surélevés ; sinon, un drainage est à prévoir.", "typePlanche": "bac", "source": "rhs-sols-humides" },
+    "drainage-lent": { "texte": "Drainage lent : apporter de la matière organique, environ une brouette par mètre carré pour un effet net. Le sable et le gravier sont rarement efficaces sur une argile.", "typePlanche": null, "source": "rhs-sols-humides" },
+    "fine-mo": { "texte": "Texture fine (riche en argile) : la matière organique la divise en grumeaux (cohérent avec l'apport de compost d'une planche sans travail du sol). Sable et gravier sont rarement efficaces.", "typePlanche": "pleine-terre", "source": "rhs-types-sol" },
+    "grossiere-mo": { "texte": "Texture grossière (sableuse) : la matière organique la lie et retient l'eau (cohérent avec l'apport de compost d'une planche sans travail du sol).", "typePlanche": "pleine-terre", "source": "rhs-types-sol" },
+    "grossiere-arrosage": { "texte": "Texture grossière (sableuse) : le sol sèche vite ; prévoir d'arroser et de nourrir plus souvent.", "typePlanche": null, "source": "rhs-types-sol" },
+    "calcaire": { "texte": "Sol calcaire (la terre mousse au vinaigre) : choisir des plantes qui tolèrent l'alcalin ; un tel sol ne s'acidifie pratiquement pas.", "typePlanche": null, "source": "rhs-ph" },
+    "tres-acide": { "texte": "pH très acide : chauler pour le remonter au-dessus de 5. La dose se lit sur l'étiquette du produit ou dans le rapport du laboratoire : aucune source lue ne la donne.", "typePlanche": null, "source": "rhs-ph" }
+  }
+}

@@ -400,6 +400,98 @@
       "niveau": "reconnu",
       "utiliseePour": "Engrais verts : espèces et dates de semis françaises, familles, rotation entre engrais vert et culture, fauche et enfouissement.",
       "droits": "© SNHF, tous droits réservés. Seuls des faits sont repris, reformulés et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "fao-ruban",
+      "court": "FAO GSP, Texture – Ribbon method",
+      "titre": "Physical soil properties – Exercise P01b: Texture – Ribbon method",
+      "auteur": "FAO, Global Soil Partnership (d'après l'USDA-NRCS, Guide to texture by feel)",
+      "annee": 2023,
+      "url": "https://www.fao.org/fileadmin/user_upload/GSP/GSDP/Field_exercises/New_format_EN/P01b-Texture-Ribbon-EN.pdf",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Test du boudin : boule, ruban, longueurs 2,5 et 5 cm, toucher, classes de texture.",
+      "droits": "Licence non indiquée sur le document. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "csu-texture",
+      "court": "CSU Extension, GardenNotes #214",
+      "titre": "Estimating Soil Texture: Sandy, Loamy, or Clayey",
+      "auteur": "A. Card, D. Whiting, C. Wilson, J. Reeder, Colorado State University Extension",
+      "annee": 2022,
+      "url": "https://extension.colostate.edu/resource/estimating-soil-texture-sandy-loamy-or-clayey/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Test du boudin (seuils concordants) et test du bocal.",
+      "droits": "© Colorado State University. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "clemson-bocal",
+      "court": "Clemson HGIC 1656, The Jar Test",
+      "titre": "Soil Texture Analysis « The Jar Test »",
+      "auteur": "A. Jeffers, Clemson Cooperative Extension",
+      "annee": 2023,
+      "url": "https://hgic.clemson.edu/factsheet/soil-texture-analysis-the-jar-test/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Test du bocal : temps de dépôt et calcul des pourcentages.",
+      "droits": "© Clemson University. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-types-sol",
+      "court": "RHS, Soil types",
+      "titre": "Soil types",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/soil-types",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Signes des types de sol, test au vinaigre, conseils par type de sol.",
+      "droits": "© RHS. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-ph",
+      "court": "RHS, pH and testing soil",
+      "titre": "pH and testing soil",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/ph-and-testing-soil",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Mesure du pH (kit, laboratoire, délai de 3 mois) et lecture par bandes.",
+      "droits": "© RHS. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "rhs-sols-humides",
+      "court": "RHS, Gardening on wet soils",
+      "titre": "Gardening on wet soils",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/gardening-on-wet-soils",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Fosse de 60 cm, nappe haute, couche imperméable, bacs surélevés, matière organique.",
+      "droits": "© RHS. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "ucipm-drainage",
+      "court": "UC IPM, test de percolation",
+      "titre": "Infiltration of topsoil (percolation test), S-NC-CULT-SO.002",
+      "auteur": "Statewide IPM Program, University of California",
+      "url": "https://ipm.ucanr.edu/PMG/C/S-NC-CULT-SO.002.html",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Trou de 30 cm, rythme de drainage conseillé (2,5 à 5 cm/h), règle des 24 h.",
+      "droits": "© Regents of the University of California. Seuls des faits sont repris, réécrits et cités."
+    },
+    {
+      "id": "quebec-sols",
+      "court": "Québec.ca, Santé des sols au potager",
+      "titre": "Santé des sols au potager",
+      "auteur": "Gouvernement du Québec",
+      "annee": 2026,
+      "url": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/agriculture-urbaine/preparer-entretenir-potager/sante-des-sols-potager",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "pH de 6 à 6,5 pour un potager, tests maison (sens seulement), prélèvement pour laboratoire.",
+      "droits": "© Gouvernement du Québec. Seuls des faits sont repris, réécrits et cités."
     }
   ]
 }

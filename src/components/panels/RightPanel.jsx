@@ -9,6 +9,7 @@ import { supprimerPlanDe } from '../../rotation'
 import CulturesPlanche from './CulturesPlanche'
 import JournalPlanche from './JournalPlanche'
 import ConseilPlanche from './ConseilPlanche'
+import ConseilSol from '../sol/ConseilSol'
 import ChoixZone from './ChoixZone'
 import SecteurEditor from './SecteurEditor'
 import { nomSecteur, decrireSecteur } from '../../zones'
@@ -104,6 +105,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
           </label>
           <ChoixZone valeur={zone} onChange={setZone} />
           <ConseilPlanche type={type} largeurCm={larg} longueurCm={long} profondeurCm={prof} />
+          <ConseilSol zone={zone} type={type} />
         </div>
       )}
       {tab === 'cultures' && <CulturesPlanche planche={obj} planches={planches} />}

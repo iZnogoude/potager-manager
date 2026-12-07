@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -140,6 +140,15 @@ export default function Toolbar() {
           aria-current={page === 'rotation' ? 'page' : undefined}
         >
           <Repeat size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'sol' ? 'active' : ''}`}
+          onClick={() => setPage('sol')}
+          title="Diagnostic du sol"
+          aria-label="Diagnostic du sol"
+          aria-current={page === 'sol' ? 'page' : undefined}
+        >
+          <Shovel size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'semences' ? 'active' : ''}`}
