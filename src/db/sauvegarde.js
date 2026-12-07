@@ -152,6 +152,7 @@ export const REGLES_FUSION = {
   associations:     { type: 'catalogue', cle: cleAssociation, refs: { plantes1Ids: 'plantes', plantes2Ids: 'plantes', planteIds: 'plantes' } },
   cultures:         { type: 'ajout', refs: { plancheId: 'planches', planteId: 'plantes' }, requis: ['plancheId', 'planteId'] },
   journal:          { type: 'ajout', refs: { plancheId: 'planches', planteId: 'plantes' } },
+  semences:         { type: 'ajout', refs: { planteId: 'plantes' }, requis: ['planteId'] },
   connexions:       { type: 'ajout', refsTypees: [['sourceId', 'sourceType'], ['cibleId', 'cibleType']] },
 }
 
@@ -258,6 +259,7 @@ const LIBELLES = [
   ['associations', 'association', 'associations'],
   ['cultures', 'culture', 'cultures'],
   ['journal', 'entrée de journal', 'entrées de journal'],
+  ['semences', 'lot de semences', 'lots de semences'],
 ]
 
 /** Résumé lisible du contenu d'un fichier (« 2 niveaux, 5 planches… »). */

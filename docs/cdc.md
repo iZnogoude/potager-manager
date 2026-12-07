@@ -237,8 +237,8 @@ v2 ; elles ont été **validées** le même jour (section 10).
   selon sa fréquence de visite — démarche de conception permacole (Mollison, Holmgren) :
   observer avant de placer les planches.
 - **F2.7 Grainothèque** : stock de semences (variété, provenance, année,
-  quantité) et alerte de péremption. Durées de germination des graines : source à
-  trouver.
+  quantité) et alerte de péremption. Durées de conservation : table de CSU Extension
+  (*Storing Vegetable and Flower Seeds*, reconnu) ; sans durée sourcée, pas d'alerte.
 - **F2.8 Restrictions d'eau** : afficher les restrictions sécheresse en
   vigueur pour la commune du terrain (API VigiEau de l'État, par code commune ou
   coordonnées). L'application affiche l'arrêté, elle ne l'interprète pas : savoir si
@@ -311,6 +311,9 @@ Schéma 6 (#18) : `planches` gagne `type` et `profondeurCm` (bac), facultatifs.
 
 Schéma 7 (#22) : table `secteurs` (`type` vent, soleil, ruissellement ou gel ; position,
 direction, taille) ; planches, niveaux, arbres, cuves et poulailler gagnent `zone` (0 à 5).
+
+Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`,
+`quantite`, `unite`). Les durées de conservation vivent dans `src/data/semences.json`.
 
 ## 7. Architecture et stack
 - Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,

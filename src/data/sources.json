@@ -19,6 +19,18 @@
   },
   "sources": [
     {
+      "id": "csu-semences",
+      "court": "CSU Extension, Storing Vegetable and Flower Seeds",
+      "titre": "Storing Vegetable and Flower Seeds",
+      "auteur": "J.E. Ells, L.N. Bass, D. Whiting, Colorado State University Extension",
+      "annee": 2025,
+      "url": "https://extension.colostate.edu/resource/storing-vegetable-and-flower-seeds/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Durée de conservation des semences par légume (grainothèque).",
+      "droits": "© Colorado State University. Seuls des faits chiffrés sont repris, avec citation."
+    },
+    {
       "id": "rhs-bac",
       "court": "RHS, How to make a raised bed",
       "titre": "How to make a raised bed",

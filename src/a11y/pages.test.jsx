@@ -121,6 +121,21 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
   }
 })
 
+describe('grainothèque', () => {
+  it('ajout d’un lot, alerte de péremption, passe axe', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Grainothèque')
+    await screen.findByRole('heading', { name: 'Grainothèque' })
+    await ok(container)
+    await screen.findByRole('option', { name: 'Tomate' })
+    await u.selectOptions(screen.getByLabelText('Plante'), 'Tomate')
+    await u.type(screen.getByLabelText('Année des graines'), '2001')
+    await u.click(screen.getByRole('button', { name: /Ajouter$/ }))
+    await screen.findByText(/Trop anciennes/)
+    await ok(container)
+  })
+})
+
 describe('onglet Cultures d’une planche avec alerte', () => {
   it('liste, alerte et formulaire passent axe', async () => {
     await terrainPret()
