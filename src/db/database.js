@@ -104,6 +104,12 @@ export const SCHEMAS = [
     version: 12,
     stores: { planRotation: '++id, plancheId' },
   },
+  {
+    // Diagnostic du sol (F1.12, #23) : nouvelle table, une ligne par diagnostic daté,
+    // `zone` (0 à 5, null = terrain entier) et les relevés bruts des tests (src/sol.js).
+    version: 13,
+    stores: { sol: '++id, date' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */
