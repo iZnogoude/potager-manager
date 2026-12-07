@@ -42,7 +42,7 @@ npm run lint        # ESLint (React, hooks)
 - Les tests vivent à côté du code (`*.test.js`). Une base IndexedDB simulée
   (`fake-indexeddb`, chargée par `src/test/setup.js`) est disponible : le code qui
   utilise Dexie se teste sans navigateur. Videz les tables au début de chaque test.
-- Le lint garde 39 avertissements hérités du code antérieur (imports et variables
+- Le lint garde 34 avertissements hérités du code antérieur (imports et variables
   inutilisés, apostrophes dans le JSX, trois règles des hooks dans `GardenCanvas.jsx`).
   `npm run lint` échoue s'ils deviennent plus nombreux : **ne l'augmentez pas**, et
   baissez le plafond (`--max-warnings` dans `package.json`) quand vous en corrigez.
@@ -73,6 +73,15 @@ npm run lint        # ESLint (React, hooks)
   être transformées. La même migration s'applique aux fichiers de sauvegarde anciens à
   l'import. Une nouvelle table reçoit aussi sa règle de fusion dans `REGLES_FUSION`
   (`src/db/sauvegarde.js`) ; un test échoue tant qu'elle manque.
+- **Données de jardinage** (CDC §5 Fiabilité) : le catalogue de plantes vit dans
+  `src/data/plantes.json`, ses sources dans `src/data/sources.json`. Chaque valeur est un
+  objet qui porte sa `source` (l'`id` d'une entrée de `sources.json`, qui donne le niveau
+  de preuve : prouvé, reconnu, tradition, mythe). Une fiche dont une valeur n'a pas de
+  source connue est refusée au chargement, et `npm test` échoue. Une valeur que la source
+  ne donne pas s'omet : l'application affiche « non renseigné », elle ne devine pas. Les
+  unités sont converties (cm, °C) ; les semaines de semis et de plantation se comptent
+  par rapport à la dernière gelée (négatif = avant). Pour une nouvelle source : ajouter
+  son entrée (titre, nom court, auteur, URL, date de lecture, niveau, droits).
 - **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
   l'application.
 - **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.

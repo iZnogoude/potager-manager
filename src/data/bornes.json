@@ -15,5 +15,13 @@
   "rayonCouronneM":      { "libelle": "Rayon de la couronne", "min": 0.1, "max": 50, "unite": "m" },
   "capacitePoules":      { "libelle": "Capacité du poulailler", "min": 1, "max": 10000, "unite": "poules" },
   "surfaceInterieureM2": { "libelle": "Surface intérieure", "min": 0.1, "max": 100000, "unite": "m²" },
-  "surfaceParcoursM2":   { "libelle": "Surface du parcours", "min": 0, "max": 1000000, "unite": "m²" }
+  "surfaceParcoursM2":   { "libelle": "Surface du parcours", "min": 0, "max": 1000000, "unite": "m²" },
+  "semainesGelee":       { "libelle": "Semaines par rapport à la dernière gelée", "min": -30, "max": 30, "unite": "semaines" },
+  "semainesSemisAbri":   { "libelle": "Durée du semis sous abri", "min": 0, "max": 30, "unite": "semaines" },
+  "temperatureSolC":     { "libelle": "Température du sol", "min": -10, "max": 50, "unite": "°C" },
+  "espacementPlanteCm":  { "libelle": "Espacement des plantes", "min": 1, "max": 1000, "unite": "cm" },
+  "profondeurSemisCm":   { "libelle": "Profondeur de semis", "min": 0, "max": 100, "unite": "cm" },
+  "dureeLeveeJours":     { "libelle": "Durée de levée", "min": 1, "max": 365, "unite": "jours" },
+  "dureeRecolteJours":   { "libelle": "Durée jusqu'à la récolte", "min": 1, "max": 730, "unite": "jours" },
+  "coefficientCultural": { "libelle": "Coefficient cultural (Kc)", "min": 0, "max": 2, "unite": "" }
 }

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --max-warnings 35",
+    "lint": "eslint . --max-warnings 34",
     "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs"
   },
   "dependencies": {

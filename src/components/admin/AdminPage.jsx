@@ -3,10 +3,12 @@ import { useApp } from '../../AppContext'
 import { supprimerConnexionsDe } from '../../db/connexions'
 import { db, setSetting } from '../../db/database'
 import TabSauvegarde from './TabSauvegarde'
+import TabPlantes from './TabPlantes'
+import TabSources from './TabSources'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
-  Plus, Trash2, Check, RefreshCw, Archive
+  Plus, Trash2, Check, RefreshCw, Archive, BookOpen
 } from 'lucide-react'
 
 // ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
@@ -285,47 +287,6 @@ function TabPoulailler({ poulailler, onUpdate }) {
   )
 }
 
-// ─── Onglet Plantes ──────────────────────────────────────────────────────────
-function TabPlantes() {
-  const [plantes, setPlantes] = useState([])
-  const [editing, setEditing] = useState(null)
-
-  useEffect(() => { db.plantes.toArray().then(setPlantes) }, [])
-
-  async function del(id) {
-    await db.plantes.delete(id)
-    db.plantes.toArray().then(setPlantes)
-  }
-
-  async function add() {
-    const id = await db.plantes.add({ nom: 'Nouvelle plante', famille: '', besoinsEau: 'moyen' })
-    db.plantes.toArray().then(p => { setPlantes(p); setEditing(id) })
-  }
-
-  return (
-    <div className="admin-tab-content">
-      <div className="admin-section-header">
-        <h3>Base de données plantes</h3>
-        <button className="btn-secondary small" onClick={add}><Plus size={14}/> Ajouter</button>
-      </div>
-      <table className="admin-table">
-        <thead><tr><th>Nom</th><th>Famille</th><th>Eau</th><th>Notes</th><th><span className="sr-only">Actions</span></th></tr></thead>
-        <tbody>
-          {plantes.map(p => (
-            <tr key={p.id}>
-              <td>{p.nom}</td>
-              <td>{p.famille}</td>
-              <td>{p.besoinsEau}</td>
-              <td className="muted small">{p.notes || '—'}</td>
-              <td><button className="btn-icon danger" onClick={() => del(p.id)} aria-label={`Supprimer la plante ${p.nom}`} title={`Supprimer la plante ${p.nom}`}><Trash2 size={13} aria-hidden="true"/></button></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 // ─── Onglet Races de poules ──────────────────────────────────────────────────
 function TabRaces() {
   const [races, setRaces] = useState([])
@@ -375,6 +336,7 @@ const TABS = [
   { id: 'poulailler', label: 'Poulailler', icon: Bird },
   { id: 'plantes',    label: 'Plantes',    icon: Sprout },
   { id: 'races',      label: 'Races',      icon: Bird },
+  { id: 'sources',    label: 'Sources et crédits', icon: BookOpen },
   { id: 'sauvegarde', label: 'Sauvegarde', icon: Archive },
 ]
 
@@ -406,6 +368,7 @@ export default function AdminPage() {
         {tab === 'poulailler' && <TabPoulailler poulailler={poulailler} onUpdate={reloadTerrain} />}
         {tab === 'plantes'    && <TabPlantes />}
         {tab === 'races'      && <TabRaces />}
+        {tab === 'sources'    && <TabSources />}
         {tab === 'sauvegarde' && <TabSauvegarde onImport={rechargerDonnees} />}
       </div>
     </div>

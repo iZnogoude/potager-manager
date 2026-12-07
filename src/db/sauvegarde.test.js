@@ -5,6 +5,8 @@ import { exporterDonnees, importerDonnees, lireFichierSauvegarde, ErreurSauvegar
 
 let n = 0
 /** Base neuve et isolée, déclarée avec les schémas donnés. */
+const ACTUELLE = SCHEMAS.at(-1).version
+const SUIVANTE = ACTUELLE + 1
 function nouvelleBase(schemas = SCHEMAS) {
   return declarerSchema(new Dexie(`test-sauvegarde-${++n}`), schemas)
 }
@@ -37,9 +39,9 @@ describe('export', () => {
     const fichier = await exporterDonnees(base)
     expect(fichier.application).toBe('potager-manager')
     expect(fichier.format).toBe(1)
-    expect(fichier.schema).toBe(1)
+    expect(fichier.schema).toBe(ACTUELLE)
     expect(typeof fichier.exporteLe).toBe('string')
-    expect(Object.keys(fichier.tables).sort()).toEqual(Object.keys(SCHEMAS[0].stores).sort())
+    expect(Object.keys(fichier.tables).sort()).toEqual([...tablesDuSchema(ACTUELLE)].sort())
     expect(fichier.tables.planches).toEqual([{ id: 1, nom: 'P1', niveauId: 2, largeurCm: 120, longueurCm: 300 }])
   })
 
@@ -116,19 +118,19 @@ describe('fichier refusé avec une erreur claire', () => {
   })
 })
 
-// Version 2 fictive, déclarée seulement ici : les planches gagnent un type, une table
-// apparaît. Elle simule le prochain ticket [S] tant que la base n'a qu'une version.
+// Version suivante fictive, déclarée seulement ici : les planches gagnent un type, une
+// table apparaît. Elle simule le prochain ticket [S].
 const SCHEMAS_V2 = [
   ...SCHEMAS,
   {
-    version: 2,
+    version: SUIVANTE,
     stores: { planches: '++id, niveauId, nom, type', recoltes: '++id, plancheId, date' },
     upgrade: tx => tx.table('planches').toCollection().modify(p => { p.type = 'pleine-terre' }),
   },
 ]
 
 describe('évolution du schéma', () => {
-  it('migre la base de la version 1 vers la suivante sans perdre de données', async () => {
+  it('migre la base de la version actuelle vers la suivante sans perdre de données', async () => {
     const nom = `test-migration-${++n}`
     const v1 = declarerSchema(new Dexie(nom), SCHEMAS)
     await remplirJardin(v1)
@@ -137,7 +139,7 @@ describe('évolution du schéma', () => {
 
     const v2 = declarerSchema(new Dexie(nom), SCHEMAS_V2)
     await v2.open()
-    expect(v2.verno).toBe(2)
+    expect(v2.verno).toBe(SUIVANTE)
     const apres = await contenu(v2)
     expect(apres.planches).toEqual(avant.planches.map(p => ({ ...p, type: 'pleine-terre' })))
     expect(apres.connexions).toEqual(avant.connexions)
@@ -149,7 +151,7 @@ describe('évolution du schéma', () => {
     const ancienne = nouvelleBase(SCHEMAS)
     await remplirJardin(ancienne)
     const fichier = JSON.parse(JSON.stringify(await exporterDonnees(ancienne)))
-    expect(fichier.schema).toBe(1)
+    expect(fichier.schema).toBe(ACTUELLE)
 
     const actuelle = nouvelleBase(SCHEMAS_V2)
     await importerDonnees(fichier, 'remplacer', actuelle, SCHEMAS_V2)
@@ -158,13 +160,28 @@ describe('évolution du schéma', () => {
     expect(resultat.planches).toEqual(fichier.tables.planches.map(p => ({ ...p, type: 'pleine-terre' })))
     expect(resultat.cuves).toEqual(fichier.tables.cuves)
     expect(resultat.recoltes).toEqual([])
-    expect((await exporterDonnees(actuelle)).schema).toBe(2)
+    expect((await exporterDonnees(actuelle)).schema).toBe(SUIVANTE)
   })
 
   it('refuse dans un fichier ancien une table qui n\'existait pas encore', async () => {
-    const fichier = { application: 'potager-manager', format: 1, schema: 1, tables: { recoltes: [] } }
+    const fichier = { application: 'potager-manager', format: 1, schema: ACTUELLE, tables: { recoltes: [] } }
     await expect(importerDonnees(fichier, 'remplacer', nouvelleBase(SCHEMAS_V2), SCHEMAS_V2))
       .rejects.toThrow('table inconnue « recoltes »')
+  })
+
+  it('importe une sauvegarde du schéma 1 en migrant ses anciennes plantes vers le catalogue', async () => {
+    const fichier = {
+      application: 'potager-manager', format: 1, schema: 1, exporteLe: '2026-12-06T00:00:00.000Z',
+      tables: { plantes: [
+        { id: 4, nom: 'Tomate', famille: 'Solanacée', semisDebut: 2 },
+        { id: 8, nom: 'Pomme de terre Sarpo Mira', famille: 'Solanacée', semisDebut: null, notes: 'Résistant mildiou' },
+      ] },
+    }
+    const base = nouvelleBase()
+    await importerDonnees(fichier, 'remplacer', base)
+    const [tomate, sarpo] = await base.plantes.toArray()
+    expect([tomate.id, tomate.cle, tomate.origine, tomate.famille.valeur]).toEqual([4, 'tomate', 'catalogue', 'Solanacées'])
+    expect([sarpo.id, sarpo.origine, sarpo.notes]).toEqual([8, 'jardinier', 'Résistant mildiou'])
   })
 })
 
@@ -261,6 +278,20 @@ describe('import en mode fusionner', () => {
     await cible.planches.add({ nom: 'Locale', type: 'butte' })
     await importerDonnees(fichier, 'fusionner', cible, SCHEMAS_V2)
     expect((await cible.planches.toArray()).map(x => [x.nom, x.type])).toEqual([['Locale', 'butte'], ['P1', 'pleine-terre']])
+  })
+
+  it('reconnaît une plante du catalogue à sa clé, même renommée', async () => {
+    const fichier = await fichierDu(async b => {
+      await b.plantes.bulkAdd([
+        { cle: 'tomate', nom: 'Tomate', origine: 'catalogue' },
+        { cle: 'poireau', nom: 'Poireau', origine: 'catalogue' },
+      ])
+    })
+    const cible = nouvelleBase()
+    await cible.plantes.add({ cle: 'tomate', nom: 'Tomate cerise', origine: 'catalogue', modifie: true })
+    const bilan = await importerDonnees(fichier, 'fusionner', cible)
+    expect((await cible.plantes.toArray()).map(x => x.nom)).toEqual(['Tomate cerise', 'Poireau'])
+    expect([bilan.ajoutes.plantes, bilan.ignores.plantes]).toEqual([1, 1])
   })
 
   it('a une règle de fusion pour chaque table du schéma actuel', () => {

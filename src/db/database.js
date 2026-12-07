@@ -1,4 +1,5 @@
 import Dexie from 'dexie'
+import { migrerPlanteV2 } from '../catalogue/catalogue.js'
 
 // ─── schéma ──────────────────────────────────────────────────────────────────
 // Une entrée par version, jamais réécrite : un changement de schéma ajoute une version
@@ -22,6 +23,16 @@ export const SCHEMAS = [
       races:       '++id, nom',
       connexions:  '++id, sourceId, sourceType, cibleId, cibleType',
     },
+  },
+  {
+    // Catalogue de plantes sourcé (F1.2, #9) : chaque plante porte `cle` (fiche du
+    // catalogue) et `origine` ('catalogue' | 'jardinier'). Les anciennes plantes de
+    // départ qui ont une fiche sourcée sont remplacées sur place (même identifiant) ;
+    // les autres sont gardées comme plantes du jardinier. `famille` n'est plus indexée
+    // (c'est désormais une valeur sourcée, un objet).
+    version: 2,
+    stores: { plantes: '++id, cle, nom, origine' },
+    upgrade: tx => tx.table('plantes').toCollection().modify((p, ref) => { ref.value = migrerPlanteV2(p) }),
   },
 ]
 
@@ -69,19 +80,8 @@ export async function seedDefaultData() {
     { nom: 'Wyandotte', ponteJour: 0.60, adaptation: 'Excellent pour climat froid', rusticite: 5, description: 'Très résistante au froid' },
   ])
 
-  // Plantes de base
-  await db.plantes.bulkAdd([
-    { nom: 'Tomate', famille: 'Solanacée', semisDebut: 2, semisFin: 3, plantationDebut: 5, plantationFin: 5, recolteDebut: 7, recolteFin: 10, espacementCm: 60, hauteurCm: 150, solPH: '6-7', besoinsEau: 'élevé', association: [] },
-    { nom: 'Carotte Chantenay', famille: 'Apiacée', semisDebut: 3, semisFin: 7, plantationDebut: null, plantationFin: null, recolteDebut: 6, recolteFin: 10, espacementCm: 5, hauteurCm: 30, solPH: '6-7', besoinsEau: 'moyen', notes: 'Adaptée sol argileux' },
-    { nom: 'Courgette', famille: 'Cucurbitacée', semisDebut: 4, semisFin: 5, plantationDebut: 5, plantationFin: 6, recolteDebut: 6, recolteFin: 10, espacementCm: 80, hauteurCm: 60, solPH: '6-7', besoinsEau: 'élevé' },
-    { nom: 'Haricot vert', famille: 'Fabacée', semisDebut: 4, semisFin: 7, plantationDebut: null, plantationFin: null, recolteDebut: 6, recolteFin: 9, espacementCm: 15, hauteurCm: 40, solPH: '6-7', besoinsEau: 'moyen' },
-    { nom: 'Laitue', famille: 'Astéracée', semisDebut: 2, semisFin: 9, plantationDebut: 3, plantationFin: 10, recolteDebut: 4, recolteFin: 11, espacementCm: 25, hauteurCm: 25, solPH: '6-7', besoinsEau: 'moyen' },
-    { nom: 'Basilic', famille: 'Lamiacée', semisDebut: 3, semisFin: 5, plantationDebut: 5, plantationFin: 6, recolteDebut: 6, recolteFin: 10, espacementCm: 20, hauteurCm: 40, solPH: '6-7', besoinsEau: 'moyen' },
-    { nom: 'Ail rose de Lautrec', famille: 'Alliacée', semisDebut: null, semisFin: null, plantationDebut: 10, plantationFin: 11, recolteDebut: 6, recolteFin: 7, espacementCm: 15, hauteurCm: 60, solPH: '6-7', besoinsEau: 'faible', notes: 'IGP local' },
-    { nom: 'Pomme de terre Sarpo Mira', famille: 'Solanacée', semisDebut: null, semisFin: null, plantationDebut: 3, plantationFin: 4, recolteDebut: 7, recolteFin: 9, espacementCm: 35, hauteurCm: 70, solPH: '5.5-6.5', besoinsEau: 'moyen', notes: 'Résistant mildiou' },
-    { nom: 'Poireau', famille: 'Alliacée', semisDebut: 2, semisFin: 4, plantationDebut: 5, plantationFin: 7, recolteDebut: 9, recolteFin: 3, espacementCm: 15, hauteurCm: 60, solPH: '6-7.5', besoinsEau: 'moyen' },
-    { nom: 'Chou kale', famille: 'Brassicacée', semisDebut: 4, semisFin: 6, plantationDebut: 6, plantationFin: 8, recolteDebut: 9, recolteFin: 3, espacementCm: 50, hauteurCm: 80, solPH: '6-7', besoinsEau: 'moyen' },
-  ])
+  // Les plantes viennent du catalogue sourcé (src/data/plantes.json), chargé par
+  // synchroniserCatalogue (src/catalogue/catalogue.js) à chaque démarrage.
 
   // Associations
   await db.associations.bulkAdd([

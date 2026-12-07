@@ -1,0 +1,2434 @@
+{
+  "version": 1,
+  "plantes": [
+    {
+      "cle": "betterave",
+      "nom": "Betterave",
+      "nomScientifique": {
+        "valeur": "Beta vulgaris",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaranthacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "racines",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 10,
+          "max": 29
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "solMinC": 7
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.9,
+        "max": 2.5,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "brocoli",
+      "nom": "Brocoli",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 16,
+          "max": 29
+        },
+        "max": 35,
+        "source": "ucmg-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 46,
+        "max": 46,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 65,
+        "max": 65,
+        "depuis": "repiquage",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "chou",
+      "nom": "Chou pommé",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "optimum": 29,
+        "max": 38,
+        "note": "Plage optimale illisible dans la source (coquille).",
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 46,
+        "max": 46,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 85,
+        "max": 85,
+        "depuis": "repiquage",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "chou-de-bruxelles",
+      "nom": "Chou de Bruxelles",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "chou-fleur",
+      "nom": "Chou-fleur",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 7,
+          "max": 29
+        },
+        "optimum": 27,
+        "max": 38,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -2,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 46,
+        "max": 46,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "chou-frise",
+      "nom": "Chou frisé (kale)",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      }
+    },
+    {
+      "cle": "chou-rave",
+      "nom": "Chou-rave",
+      "nomScientifique": {
+        "valeur": "Brassica oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "optimum": 27,
+        "max": 32,
+        "source": "csu-720"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 18,
+        "max": 23,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 50,
+        "max": 50,
+        "depuis": "semis",
+        "source": "csu-720"
+      }
+    },
+    {
+      "cle": "carotte",
+      "nom": "Carotte",
+      "nomScientifique": {
+        "valeur": "Daucus carota",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Apiacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "racines",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 7,
+          "max": 29
+        },
+        "optimum": 27,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "solMinC": 16
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 5,
+        "max": 8,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 10,
+        "max": 17,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 70,
+        "max": 70,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "celeri",
+      "nom": "Céleri",
+      "nomScientifique": {
+        "valeur": "Apium graveolens",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Apiacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "racines",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "note": "Lumière diffuse ; nuits 5 à 8 °C plus fraîches que le jour.",
+        "source": "ucmg-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 10,
+          "max": 12
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 0,
+              "max": null
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "epinard",
+      "nom": "Épinard",
+      "nomScientifique": {
+        "valeur": "Spinacia oleracea",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaranthacées",
+        "source": "gbif"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 2,
+        "plageOptimale": {
+          "min": 7,
+          "max": 24
+        },
+        "optimum": 21,
+        "max": 29,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -6,
+              "max": -3
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 14,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 40,
+        "max": 40,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.0,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "laitue",
+      "nom": "Laitue (à couper)",
+      "nomScientifique": {
+        "valeur": "Lactuca sativa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Astéracées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 2,
+        "plageOptimale": {
+          "min": 4,
+          "max": 27
+        },
+        "optimum": 24,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 5
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -3
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 18,
+        "max": 23,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 4,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.0,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "navet",
+      "nom": "Navet",
+      "nomScientifique": {
+        "valeur": "Brassica rapa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 16,
+          "max": 41
+        },
+        "optimum": 29,
+        "max": 41,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 50,
+        "max": 50,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.1,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "oignon",
+      "nom": "Oignon (semis)",
+      "nomScientifique": {
+        "valeur": "Allium cepa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaryllidacées (ex-Alliacées)",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "alliacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 2,
+        "plageOptimale": {
+          "min": 10,
+          "max": 35
+        },
+        "optimum": 24,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 8,
+          "max": 10
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 110,
+        "max": 110,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "oignon-bulbilles",
+      "nom": "Oignon (bulbilles)",
+      "nomScientifique": {
+        "valeur": "Allium cepa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaryllidacées (ex-Alliacées)",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "alliacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "plantation",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "csu-720",
+        "note": "Règle CSU des légumes rustiques (pas de date propre dans la source)."
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 5.1,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 110,
+        "max": 110,
+        "depuis": "plantation",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.05,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "oignon-blanc",
+      "nom": "Oignon blanc (botte)",
+      "nomScientifique": {
+        "valeur": "Allium cepa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaryllidacées (ex-Alliacées)",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "alliacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 2,
+        "plageOptimale": {
+          "min": 10,
+          "max": 35
+        },
+        "optimum": 24,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "csu-720",
+        "note": "Règle CSU des légumes rustiques (pas de date propre dans la source)."
+      },
+      "espacementCm": {
+        "min": 5,
+        "max": 8,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 1.0,
+        "end": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "panais",
+      "nom": "Panais",
+      "nomScientifique": {
+        "valeur": "Pastinaca sativa",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Apiacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "racines",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 2,
+        "plageOptimale": {
+          "min": 10,
+          "max": 21
+        },
+        "optimum": 18,
+        "max": 29,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": 0,
+              "max": null
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 13,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 15,
+        "max": 25,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 70,
+        "max": 70,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.05,
+        "end": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "persil",
+      "nom": "Persil",
+      "nomScientifique": {
+        "valeur": "Petroselinum crispum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Apiacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "racines",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 10,
+          "max": 29
+        },
+        "optimum": 24,
+        "max": 32,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 9,
+          "max": 10
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -3,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      }
+    },
+    {
+      "cle": "poireau",
+      "nom": "Poireau",
+      "nomScientifique": {
+        "valeur": "Allium ampeloprasum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaryllidacées (ex-Alliacées)",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "alliacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720",
+        "note": "Absent des listes de rusticité CSU ; classé dans sa table des cultures de saison fraîche."
+      },
+      "germination": {
+        "min": 0,
+        "plageOptimale": {
+          "min": 18,
+          "max": 29
+        },
+        "max": 35,
+        "source": "ucmg-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 8,
+          "max": 10
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 120,
+        "max": 120,
+        "depuis": "semis",
+        "source": "csu-720"
+      }
+    },
+    {
+      "cle": "pois",
+      "nom": "Pois",
+      "nomScientifique": {
+        "valeur": "Lathyrus oleraceus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Fabacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "legumineuses",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 4,
+          "max": 24
+        },
+        "optimum": 24,
+        "max": 29,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "condition": "sol-degele"
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 10,
+        "max": 15,
+        "source": "csu-720",
+        "note": "ou 8 cm × 20 cm"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 2.5,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 15,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 65,
+        "max": 65,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.15,
+        "end": {
+          "min": 1.1,
+          "max": 1.1
+        },
+        "note": "Kc mid 1,20 si palissé haut (1,5 à 2 m).",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "pomme-de-terre",
+      "nom": "Pomme de terre",
+      "nomScientifique": {
+        "valeur": "Solanum tuberosum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Solanacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "solanacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "plantation",
+            "semaines": {
+              "min": -2,
+              "max": -1
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 30,
+        "max": 38,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 10.2,
+        "max": 15.2,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 125,
+        "max": 125,
+        "depuis": "plantation",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.15,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO. Kc end ≈ 0,40 pour une variété de longue saison dont on détruit les fanes.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "radis",
+      "nom": "Radis",
+      "nomScientifique": {
+        "valeur": "Raphanus sativus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Brassicacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "choux",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 7,
+          "max": 32
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": -4,
+              "max": -2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 5,
+        "max": 8,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 1.3,
+        "max": 1.3,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 30,
+        "max": 30,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.7,
+        "mid": 0.9,
+        "end": {
+          "min": 0.85,
+          "max": 0.85
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "blette",
+      "nom": "Blette",
+      "nomScientifique": {
+        "valeur": "Beta vulgaris",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Amaranthacées",
+        "source": "gbif"
+      },
+      "frileuse": {
+        "valeur": false,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "semi-rustique",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 4,
+        "plageOptimale": {
+          "min": 10,
+          "max": 29
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 4,
+          "max": 6
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": -2,
+              "max": -2
+            }
+          },
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": -4,
+              "max": -4
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 18,
+        "max": 23,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 2.5,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "semis",
+        "source": "csu-720"
+      }
+    },
+    {
+      "cle": "aubergine",
+      "nom": "Aubergine",
+      "nomScientifique": {
+        "valeur": "Solanum melongena",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Solanacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 24,
+          "max": 32
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 8,
+          "max": 10
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 6 à 9 semaines au repiquage."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 3
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 46,
+        "max": 61,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 7,
+        "max": 14,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "repiquage",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.6,
+        "mid": 1.05,
+        "end": {
+          "min": 0.9,
+          "max": 0.9
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "basilic",
+      "nom": "Basilic",
+      "nomScientifique": {
+        "valeur": "Ocimum basilicum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Lamiacées",
+        "source": "gbif"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 6,
+          "max": 8
+        },
+        "source": "unh-calendrier"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      }
+    },
+    {
+      "cle": "concombre",
+      "nom": "Concombre",
+      "nomScientifique": {
+        "valeur": "Cucumis sativus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Cucurbitacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 16,
+          "max": 35
+        },
+        "optimum": 35,
+        "max": 41,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 3,
+          "max": 4
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 2 à 3 semaines au plus."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          {
+            "mode": "semis",
+            "solMinC": 21
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 15,
+        "max": 15,
+        "source": "csu-720",
+        "note": "palissé ; 61 à 91 cm au sol"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 2.5,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 55,
+        "max": 55,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.6,
+        "mid": 1.0,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Kc mid 1,15 si palissé haut (1,5 à 2 m).",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "courge-hiver",
+      "nom": "Courge d'hiver, potiron",
+      "nomScientifique": {
+        "valeur": "Cucurbita maxima",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Cucurbitacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 21,
+          "max": 32
+        },
+        "optimum": 35,
+        "max": 38,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 3,
+          "max": 4
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 2 à 3 semaines au plus."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 2
+            }
+          },
+          {
+            "mode": "semis",
+            "solMinC": 21
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 91,
+        "max": 122,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 100,
+        "max": 100,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.0,
+        "end": {
+          "min": 0.8,
+          "max": 0.8
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "courgette",
+      "nom": "Courgette, courge d'été",
+      "nomScientifique": {
+        "valeur": "Cucurbita pepo",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Cucurbitacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 21,
+          "max": 35
+        },
+        "optimum": 35,
+        "max": 38,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 3,
+          "max": 4
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 2 à 3 semaines au plus."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 2
+            }
+          },
+          {
+            "mode": "semis",
+            "solMinC": 21
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 91,
+        "max": 122,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 50,
+        "max": 50,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 0.95,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Kc ini : valeur du groupe dans la table FAO.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "haricot-vert",
+      "nom": "Haricot vert",
+      "nomScientifique": {
+        "valeur": "Phaseolus vulgaris",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Fabacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "legumineuses",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 16,
+          "max": 29
+        },
+        "optimum": 27,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "semaines": {
+              "min": 0,
+              "max": null
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 15,
+        "max": 15,
+        "source": "csu-720",
+        "note": "ou 10 cm × 30 cm"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 14,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 60,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.05,
+        "end": {
+          "min": 0.9,
+          "max": 0.9
+        },
+        "note": "Kc mid 1,15 à rames (1,5 à 2 m).",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "mais-doux",
+      "nom": "Maïs doux",
+      "nomScientifique": {
+        "valeur": "Zea mays",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Poacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 10,
+        "plageOptimale": {
+          "min": 16,
+          "max": 35
+        },
+        "optimum": 35,
+        "max": 41,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "semis",
+            "solMinC": 16
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 30,
+        "max": 30,
+        "source": "csu-720",
+        "note": "dans le rang, rangs à 76 cm (ou 23 cm × 91 cm)"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 5,
+        "max": 10,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 60,
+        "max": 90,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.3,
+        "mid": 1.15,
+        "end": {
+          "min": 1.05,
+          "max": 1.05
+        },
+        "note": "Kc ini : valeur du groupe céréales. Kc end pour une récolte en frais.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "melon",
+      "nom": "Melon",
+      "nomScientifique": {
+        "valeur": "Cucumis melo",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Cucurbitacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 24,
+          "max": 35
+        },
+        "optimum": 32,
+        "max": 38,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 3,
+          "max": 4
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 2 à 3 semaines au plus."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 91,
+        "max": 122,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 85,
+        "max": 85,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.5,
+        "mid": 1.05,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "note": "Ligne « melons doux » de la FAO ; Kc ini : valeur du groupe.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "pasteque",
+      "nom": "Pastèque",
+      "nomScientifique": {
+        "valeur": "Citrullus lanatus",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Cucurbitacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 21,
+          "max": 35
+        },
+        "optimum": 35,
+        "max": 41,
+        "source": "osu-germination"
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": null
+            }
+          }
+        ],
+        "source": "csu-720",
+        "note": "Règle CSU des légumes très frileux ; plant de 2 à 3 semaines au plus."
+      },
+      "espacementCm": {
+        "min": 91,
+        "max": 122,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 2.5,
+        "max": 3.8,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 3,
+        "max": 12,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 85,
+        "max": 85,
+        "depuis": "semis",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.4,
+        "mid": 1.0,
+        "end": {
+          "min": 0.75,
+          "max": 0.75
+        },
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "poivron",
+      "nom": "Poivron",
+      "nomScientifique": {
+        "valeur": "Capsicum annuum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Solanacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "hors-rotation",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 16,
+        "plageOptimale": {
+          "min": 18,
+          "max": 35
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 8,
+          "max": 10
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 6 à 8 semaines au repiquage."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 38,
+        "max": 46,
+        "source": "csu-720"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 10,
+        "max": 20,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 70,
+        "max": 70,
+        "depuis": "repiquage",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.6,
+        "mid": 1.05,
+        "end": {
+          "min": 0.9,
+          "max": 0.9
+        },
+        "note": "Kc ini : valeur du groupe. Kc mid 1,15 si palissé haut.",
+        "source": "fao-56"
+      }
+    },
+    {
+      "cle": "tomate",
+      "nom": "Tomate",
+      "nomScientifique": {
+        "valeur": "Solanum lycopersicum",
+        "source": "gbif"
+      },
+      "famille": {
+        "valeur": "Solanacées",
+        "source": "gbif"
+      },
+      "groupeRotation": {
+        "valeur": "solanacees",
+        "source": "rhs-rotation"
+      },
+      "frileuse": {
+        "valeur": true,
+        "source": "csu-720"
+      },
+      "rusticite": {
+        "valeur": "tres-frileuse",
+        "source": "csu-720"
+      },
+      "germination": {
+        "min": 10,
+        "plageOptimale": {
+          "min": 16,
+          "max": 29
+        },
+        "optimum": 29,
+        "max": 35,
+        "source": "osu-germination"
+      },
+      "semisAbri": {
+        "semaines": {
+          "min": 6,
+          "max": 8
+        },
+        "source": "unh-calendrier",
+        "note": "CSU : plant de 5 à 7 semaines au repiquage."
+      },
+      "miseEnPlace": {
+        "options": [
+          {
+            "mode": "repiquage",
+            "semaines": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        ],
+        "source": "unh-calendrier"
+      },
+      "espacementCm": {
+        "min": 61,
+        "max": 61,
+        "source": "csu-720",
+        "note": "palissée"
+      },
+      "profondeurCm": {
+        "min": 0.6,
+        "max": 0.6,
+        "source": "csu-720"
+      },
+      "leveeJours": {
+        "min": 6,
+        "max": 14,
+        "source": "csu-720"
+      },
+      "recolteJours": {
+        "min": 65,
+        "max": 65,
+        "depuis": "repiquage",
+        "source": "csu-720"
+      },
+      "kc": {
+        "ini": 0.6,
+        "mid": 1.15,
+        "end": {
+          "min": 0.7,
+          "max": 0.9
+        },
+        "note": "Kc ini : valeur du groupe. Kc mid 1,20 si palissée haut.",
+        "source": "fao-56"
+      }
+    }
+  ]
+}
