@@ -90,6 +90,21 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
   }
 })
 
+describe('onglet Cultures d’une planche avec alerte', () => {
+  it('liste, alerte et formulaire passent axe', async () => {
+    await terrainPret()
+    const [planche] = await db.planches.toArray()
+    const a = await db.plantes.add({ nom: 'A' }), b = await db.plantes.add({ nom: 'B' })
+    await db.associations.add({ relation: 'defavorable', niveau: 'tradition', affirmation: 'A gêne B.', plantes1Ids: [a], plantes2Ids: [b], planteIds: [a, b] })
+    for (const planteId of [a, b]) await db.cultures.add({ plancheId: planche.id, planteId, saison: 2027 })
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Planche 1/ }))
+    await u.click(screen.getByRole('button', { name: 'cultures' }))
+    await screen.findAllByText(/Mauvaise association/)
+    await ok(container)
+  })
+})
+
 describe('page Arrosage', () => {
   it('vide', async () => {
     await terrainPret()

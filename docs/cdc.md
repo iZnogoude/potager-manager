@@ -389,6 +389,12 @@ jardinier, affichées « non sourcé ».
   obligatoire : celle du risque retenu, qui sert aux calculs. La première gelée d'automne
   est facultative. Le climat (F2.5) pourra proposer les valeurs. Gardées dans les réglages
   (clé `gel`), donc dans la sauvegarde ; sans changement de schéma.
+- 07/12/2026 : cultures par planche (F1.1) et alerte (F1.4), #12. Table `cultures`
+  (schéma 4). Alerte pour les associations défavorables, dans la planche et ses
+  **voisines** à la même saison. La distance de voisinage est **réglable par jardin**
+  (1 m par défaut, entre bords sur le plan) : c'est un réglage d'affichage, aucune
+  source ne donnant de portée d'interaction. Un mythe n'alerte jamais ; une plante
+  cultivée ne peut pas être supprimée.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

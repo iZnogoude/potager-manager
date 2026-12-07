@@ -12,6 +12,7 @@
 import ASSOCIATIONS from '../data/associations.json'
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
+import { planchesVoisines } from '../cultures.js'
 
 /** Mécanismes du CDC (F1.4), plus l'action sur les nématodes du sol. */
 export const MECANISMES = {
@@ -97,6 +98,50 @@ const rang = a => (a.niveau ? ORDRE_NIVEAUX.indexOf(a.niveau) : ORDRE_NIVEAUX.le
 /** Études et organismes d'abord, puis traditions, mythes, et associations non sourcées. */
 export function trierAssociations(liste) {
   return [...liste].sort((a, b) => rang(a) - rang(b))
+}
+
+// ─── alerte à l'installation d'une culture ───────────────────────────────────
+// Une association déclenche une alerte si elle est défavorable (ou « mauvaise » pour une
+// ancienne saisie du jardinier). Un mythe n'alerte jamais.
+const defavorable = a => a.niveau !== 'mythe' && (a.relation === 'defavorable' || a.type === 'mauvaise')
+
+const oppose = (a, ps, qs) => {
+  const cite = (liste, ids) => ids.some(id => liste?.includes(id))
+  return (cite(a.plantes1Ids, ps) && cite(a.plantes2Ids, qs)) || (cite(a.plantes2Ids, ps) && cite(a.plantes1Ids, qs))
+}
+
+// Identifiants qui désignent la même fiche : une base peut contenir deux fois une plante
+// du catalogue (#48), et les associations n'en citent qu'une.
+function memeFiche(plantes, id) {
+  const cle = plantes.find(p => p.id === id)?.cle
+  return cle ? plantes.filter(p => p.cle === cle).map(p => p.id) : [id]
+}
+
+/**
+ * Alertes pour la plante `planteId` installée dans la planche `plancheId` à la saison
+ * `saison`, face aux cultures de la même saison dans cette planche et ses voisines.
+ * Renvoie [{ association, autrePlanteId, planche, voisine }], preuves solides d'abord.
+ */
+export function alertesAssociation({ planteId, plancheId, saison, planches, cultures, associations, distanceCm, plantes = [] }) {
+  const ici = planches.find(p => p.id === plancheId)
+  if (!ici) return []
+  const proches = [ici, ...planchesVoisines(ici, planches, distanceCm)]
+  const contraires = trierAssociations(associations.filter(defavorable))
+  const choisies = memeFiche(plantes, planteId)
+  const alertes = []
+  const vues = new Set()
+  for (const a of contraires) {
+    for (const planche of proches) {
+      for (const c of cultures) {
+        if (c.plancheId !== planche.id || c.saison !== saison || !oppose(a, choisies, memeFiche(plantes, c.planteId))) continue
+        const cle = `${a.id}:${planche.id}:${c.planteId}`
+        if (vues.has(cle)) continue
+        vues.add(cle)
+        alertes.push({ association: a, autrePlanteId: c.planteId, planche, voisine: planche.id !== ici.id })
+      }
+    }
+  }
+  return alertes
 }
 
 // ─── synchronisation avec la base ────────────────────────────────────────────
