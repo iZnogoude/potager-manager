@@ -411,6 +411,11 @@ jardinier, affichées « non sourcé ».
   chaque planche du **1er février au 10 mars** (RHS, *No-dig gardening* : environ 5 cm,
   février - début mars, repère britannique), soldé par l'action « Composté » ajoutée au
   journal.
+- Rotation, historique et alerte (F1.6, #16), dans l'onglet « cultures » d'une planche.
+  L'historique réunit cultures et journal. Alerte quand la même **famille** ou le même
+  **groupe RHS** revient avant la fin du cycle, **3 ans** par défaut ou 4 (Admin ›
+  Terrain). Les plantes que la RHS place hors rotation (cucurbitacées, salades, maïs,
+  poivron, aubergine) ne déclenchent pas d'alerte et n'en provoquent pas.
 
 ### Questions ouvertes
 - Seuils de pression : les valeurs de l'écran Arrosage n'avaient pas de source (D12).

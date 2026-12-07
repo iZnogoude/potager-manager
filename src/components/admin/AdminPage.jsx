@@ -8,6 +8,7 @@ import TabPlantes from './TabPlantes'
 import TabSources from './TabSources'
 import SectionGel from '../gel/SectionGel'
 import SectionVoisinage from './SectionVoisinage'
+import SectionRotation from './SectionRotation'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
@@ -101,6 +102,7 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
       </div>
       <SectionGel />
       <SectionVoisinage />
+      <SectionRotation />
     </div>
   )
 }
