@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import SOURCES from '../../data/sources.json'
+import RESEAU from '../../data/destinations-reseau.json'
 import { catalogue } from '../../catalogue/catalogue'
 
 // ─── Sources et crédits, partie de l'écran « À propos » (CDC §5 ; #9, #39) ─────
@@ -43,6 +44,28 @@ export default function TabSources() {
                 {s.url}<ExternalLink size={11} aria-hidden="true"/><span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
               </a>
               <span className="muted"> — consultée le {new Date(s.consulteLe).toLocaleDateString('fr-FR')}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <h4>Données en ligne (fonctions facultatives)</h4>
+      <p className="muted small">
+        Ces services ne sont appelés que si vous activez la fonction correspondante. Leurs données
+        exigent un crédit, affiché aussi près des résultats.
+      </p>
+      <ul className="liste-sources">
+        {RESEAU.destinations.filter(d => d.statut === 'actif' && d.credit).map(d => (
+          <li key={d.id}>
+            <h5>{d.fonction}</h5>
+            <p className="small">
+              <a href={d.credit.url} target="_blank" rel="noopener noreferrer">
+                {d.credit.texte}<ExternalLink size={11} aria-hidden="true"/><span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+              </a>
+              {' '}— licence{' '}
+              <a href={d.credit.licenceUrl} target="_blank" rel="noopener noreferrer">
+                {d.credit.licence}<ExternalLink size={11} aria-hidden="true"/><span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+              </a>
             </p>
           </li>
         ))}

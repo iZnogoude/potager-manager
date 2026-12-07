@@ -59,4 +59,20 @@ describe('zéro requête sans fonction réseau activée', () => {
     for (const onglet of document.querySelectorAll('.admin-nav-btn')) await u.click(onglet)
     expect(appels).toEqual([])
   })
+
+  it('climat du terrain (F2.5) : ouvrir la page et autoriser la connexion n’envoie rien ; seul le bouton le fait', async () => {
+    await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0, lat: 45.123456, lon: 1.987654 })
+    await setSetting('wizardDone', true)
+    const u = userEvent.setup()
+    render(<App />)
+    await u.click(await screen.findByRole('button', { name: 'Climat du terrain' }))
+    await u.click(await screen.findByRole('checkbox', { name: /Autoriser la connexion à Open-Meteo/ }))
+    await screen.findByText(/latitude 45,1, longitude 2, arrondies à 0,1°/)
+    expect(appels).toEqual([])
+    await u.click(screen.getByRole('button', { name: "Lancer l'analyse" }))
+    await screen.findByRole('alert')
+    // une seule requête, vers l'hôte déclaré, avec seulement la position arrondie et la période
+    expect(appels).toHaveLength(1)
+    expect(appels[0]).toMatch(/^fetch https:\/\/archive-api\.open-meteo\.com\/v1\/archive\?latitude=45\.1&longitude=2&start_date=\d{4}-07-01&end_date=\d{4}-06-30&daily=temperature_2m_min&timezone=auto$/)
+  })
 })

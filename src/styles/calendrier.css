@@ -101,3 +101,9 @@
 .table-creation { border-collapse: collapse; width: 100%; margin: var(--s2) 0; }
 .table-creation caption { text-align: left; font-weight: 600; font-size: 12px; }
 .table-creation th, .table-creation td { border-bottom: 1px solid var(--border); padding: var(--s2); text-align: left; vertical-align: top; }
+
+/* Climat du terrain (F2.5, #26) */
+.page-climat a { color: var(--blue-0); }
+.page-climat section { margin-bottom: var(--s4); }
+.page-climat ul { padding-left: 1.2em; }
+.page-climat .info-badge { margin: var(--s2) 0; }

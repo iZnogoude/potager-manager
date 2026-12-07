@@ -51,11 +51,22 @@ export function hotesCites({ sources }) {
   return [...new Set(sources.filter(s => s.url).map(s => new URL(s.url).hostname.toLowerCase()))]
 }
 
+// Même règle pour le crédit qu'exige une source de données en ligne (lien vers le service
+// et vers sa licence, affichés près des résultats) et pour sa documentation.
+export function hotesCredits({ destinations }) {
+  const urls = destinations.flatMap(d => [d.documentation, d.credit?.url, d.credit?.licenceUrl]).filter(Boolean)
+  return [...new Set(urls.map(u => new URL(u).hostname.toLowerCase()))]
+}
+
 // Même règle pour les adresses que citent les textes de licence et le lien vers le dépôt
 // (écran « À propos ») : du texte affiché, jamais appelé.
 export function citationsDuDepot(racine) {
-  const sources = JSON.parse(readFileSync(join(racine, 'src/data/sources.json'), 'utf8'))
-  return [...new Set([...hotesCites(sources), ...adressesExternes(JSON.stringify(informationsLicences(racine)))])]
+  const lire = chemin => JSON.parse(readFileSync(join(racine, chemin), 'utf8'))
+  return [...new Set([
+    ...hotesCites(lire('src/data/sources.json')),
+    ...hotesCredits(lire('src/data/destinations-reseau.json')),
+    ...adressesExternes(JSON.stringify(informationsLicences(racine))),
+  ])]
 }
 
 export function verifierBuild({ dist, destinations, paquets, citations = [] }) {
@@ -80,16 +91,18 @@ export function verifierBuild({ dist, destinations, paquets, citations = [] }) {
     if (!/default-src 'self'/.test(csp)) erreurs.push("CSP : default-src 'self' manquant")
   }
 
-  // 2. Aucune ressource externe dans le HTML et le CSS (polices, feuilles de style, images)
+  // 2. Aucune ressource externe dans le HTML et le CSS (polices, feuilles de style, images).
+  // La CSP elle-même, contrôlée au point 1, cite les hôtes autorisés : elle est mise à part.
+  const sansCsp = brut => brut.replace(/<meta\s+http-equiv="Content-Security-Policy"[^>]*>/g, '')
   for (const f of parType(['.html', '.css'])) {
-    const hotes = adressesExternes(texte(f)).filter(h => !ADRESSES_INERTES.includes(h))
+    const hotes = adressesExternes(sansCsp(texte(f))).filter(h => !ADRESSES_INERTES.includes(h))
     if (hotes.length) erreurs.push(`${f} : ressource externe : ${hotes.join(', ')}`)
   }
 
   // 3. Dans le JavaScript : aucune adresse hors liste, aucun nom de traqueur
   const declarees = destinations.flatMap(d => d.hotes).map(h => new URL(h).hostname)
   for (const f of parType(['.js', '.html', '.css', '.webmanifest'])) {
-    const brut = texte(f)
+    const brut = sansCsp(texte(f))
     const admises = extname(f) === '.js' ? citations : []
     const hotes = adressesExternes(brut).filter(h => !ADRESSES_INERTES.includes(h) && !declarees.includes(h) && !admises.includes(h))
     if (hotes.length) erreurs.push(`${f} : adresse externe non déclarée : ${hotes.join(', ')}`)

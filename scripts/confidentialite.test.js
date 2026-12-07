@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { construireCsp, directive } from './csp.mjs'
-import { verifierBuild, hotesCites, citationsDuDepot } from './verifier-confidentialite.mjs'
+import { verifierBuild, hotesCites, citationsDuDepot, hotesCredits } from './verifier-confidentialite.mjs'
 
 const lire = chemin => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'))
 const { destinations } = lire('../src/data/destinations-reseau.json')
@@ -22,6 +22,12 @@ describe('liste des destinations réseau', () => {
       expect(d.hotes.length, d.id).toBeGreaterThan(0)
       for (const h of d.hotes) expect(h, d.id).toMatch(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/)
     }
+  })
+  it('une destination active qui exige un crédit le décrit entièrement', () => {
+    for (const d of destinations.filter(d => d.credit)) {
+      for (const champ of ['texte', 'url', 'licence', 'licenceUrl']) expect(d.credit[champ], `${d.id}.credit.${champ}`).toBeTruthy()
+    }
+    expect(destinations.find(d => d.id === 'climat-open-meteo').credit.licence).toBe('CC BY 4.0')
   })
   it('chaque destination figure dans docs/reseau.md', () => {
     const doc = readFileSync(new URL('../docs/reseau.md', import.meta.url), 'utf8')
@@ -78,6 +84,13 @@ describe('contrôle du build', () => {
     ecrire('app.js', 'fetch("https://collecte.exemple.test/x")')
     expect(controle().join()).toMatch(/collecte\.exemple\.test/)
   })
+  it('n’entend pas l’hôte d’une destination active inscrit dans la CSP comme une ressource du HTML', () => {
+    const dest = [{ statut: 'actif', directive: 'connect-src', hotes: ['https://api.exemple.test'] }]
+    ecrire('index.html', html(construireCsp(dest).replaceAll("'", '&#39;')))
+    expect(controle(undefined, dest)).toEqual([])
+    ecrire('index.html', html(construireCsp(dest).replaceAll("'", '&#39;')).replace('</head>', '<link rel="stylesheet" href="https://api.exemple.test/s.css"></head>'))
+    expect(controle(undefined, dest).join()).toMatch(/ressource externe : api\.exemple\.test/)
+  })
   it('accepte une adresse déclarée par une destination', () => {
     ecrire('app.js', 'fetch("https://api.exemple.test/x")')
     const dest = [{ statut: 'actif', directive: 'connect-src', hotes: ['https://api.exemple.test'] }]
@@ -90,6 +103,12 @@ describe('contrôle du build', () => {
     expect(verifierBuild({ dist, destinations, paquets: [], citations })).toEqual([])
     ecrire('style.css', "body{background:url('https://extension.exemple.edu/i.png')}")
     expect(verifierBuild({ dist, destinations, paquets: [], citations }).join()).toMatch(/ressource externe : extension\.exemple\.edu/)
+  })
+  it('accepte dans le JavaScript les liens de crédit et de documentation d’une destination', () => {
+    const dest = [{ statut: 'actif', directive: 'connect-src', hotes: ['https://api.exemple.test'], documentation: 'https://doc.exemple.test/api', credit: { url: 'https://exemple.test/', licenceUrl: 'https://licences.exemple.org/by' } }]
+    expect(hotesCredits({ destinations: dest })).toEqual(['doc.exemple.test', 'exemple.test', 'licences.exemple.org'])
+    ecrire('app.js', 'const a="https://exemple.test/",b="https://licences.exemple.org/by"')
+    expect(verifierBuild({ dist, destinations: dest, paquets: [], citations: hotesCredits({ destinations: dest }) })).toEqual([])
   })
   it('refuse un script de mesure d’audience', () => {
     ecrire('app.js', 'var s=document.createElement("script");s.src="x";gtag("config","G-1")')

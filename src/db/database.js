@@ -110,6 +110,13 @@ export const SCHEMAS = [
     version: 13,
     stores: { sol: '++id, date' },
   },
+  {
+    // Climat du terrain (F2.5, #26) : nouvelle table, une ligne par analyse (source,
+    // coordonnées arrondies, période, date du calcul, indicateurs ; jamais les données
+    // brutes). Aucune donnée à transformer.
+    version: 14,
+    stores: { climat: '++id, source, calculeLe' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */
