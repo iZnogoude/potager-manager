@@ -97,6 +97,13 @@ export const SCHEMAS = [
     version: 11,
     stores: {},
   },
+  {
+    // Plan de rotation pluriannuel (F1.6, #17) : une ligne par planche, `anneeDebut`,
+    // `cycle` (3 ou 4), `groupeDepart` (clé d'un groupe du plan, src/rotation.js) et
+    // `intercultures` ({ année: clé d'engrais vert, src/data/engrais-verts.json }).
+    version: 12,
+    stores: { planRotation: '++id, plancheId' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

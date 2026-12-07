@@ -5,6 +5,7 @@ import { definirCuvesDePlanche, supprimerConnexionsDe } from '../../db/connexion
 import { calculerPressionPlanche, decrirePression } from '../../hydraulique'
 import { BORNES, lireChamps } from '../../saisie'
 import { supprimerCulturesDe } from '../../cultures'
+import { supprimerPlanDe } from '../../rotation'
 import CulturesPlanche from './CulturesPlanche'
 import JournalPlanche from './JournalPlanche'
 import ConseilPlanche from './ConseilPlanche'
@@ -379,7 +380,7 @@ export default function RightPanel() {
     if (!selectedObj) return
     const { type, id } = selectedObj
     if (type === 'planche' || type === 'cuve') await supprimerConnexionsDe(type, id)
-    if (type === 'planche')    { await supprimerCulturesDe(id); await db.planches.delete(id) }
+    if (type === 'planche')    { await supprimerCulturesDe(id); await supprimerPlanDe(id); await db.planches.delete(id) }
     else if (type === 'arbre') await db.arbres.delete(id)
     else if (type === 'cuve')  await db.cuves.delete(id)
     else if (type === 'niveau') await db.niveaux.delete(id)

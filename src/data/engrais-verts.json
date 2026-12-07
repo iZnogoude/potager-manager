@@ -1,0 +1,211 @@
+{
+  "regles": [
+    { "texte": "Un engrais vert de la famille des choux ou des légumineuses compte dans la rotation : il attrape les maladies de sa famille.", "source": "rhs-engrais-verts" },
+    { "texte": "Choisir la famille de l'engrais vert selon la culture d'avant et celle d'après ; pas de moutarde avant ni après des choux.", "source": "snhf-engrais-verts" },
+    { "texte": "Couper avant la floraison pour éviter qu'il ne se ressème, laisser faner quelques jours, puis enfouir superficiellement.", "source": "snhf-engrais-verts" },
+    { "texte": "Attendre au moins un mois après l'enfouissement avant de semer ou planter la culture suivante.", "source": "rhs-engrais-verts" },
+    { "texte": "Sans travail du sol : couvrir de carton au printemps, ou couper pour le compost en laissant les racines en terre.", "source": "rhs-engrais-verts" },
+    { "texte": "Un couvert dense abrite limaces et escargots ; éviter d'en semer les années de forte infestation.", "source": "snhf-engrais-verts" }
+  ],
+  "especes": [
+    {
+      "cle": "colza",
+      "nom": "Colza",
+      "famille": { "valeur": "Brassicacées", "source": "snhf-engrais-verts" },
+      "groupeRotation": { "valeur": "choux", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 3, "fin": 9, "texte": "mars à mi-septembre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfoui avant l'hiver ou à la fin de l'hiver", "source": "snhf-engrais-verts" }
+    },
+    {
+      "cle": "moutarde-blanche",
+      "nom": "Moutarde blanche",
+      "latin": { "valeur": "Sinapis alba", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Brassicacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "choux", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 4, "fin": 10, "texte": "avril à octobre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfouie avant les gelées ; fauchable 8 à 10 semaines après le semis", "source": "snhf-engrais-verts" },
+      "hiver": [
+        { "valeur": "résiste au froid et aux légères gelées", "source": "snhf-engrais-verts" },
+        { "valeur": "classée parmi les engrais verts non rustiques", "source": "rhs-engrais-verts" }
+      ],
+      "remarques": [
+        { "valeur": "Jamais avant ni après des choux ou des navets.", "source": "snhf-engrais-verts" }
+      ]
+    },
+    {
+      "cle": "navette",
+      "nom": "Navette",
+      "famille": { "valeur": "Brassicacées", "source": "snhf-engrais-verts" },
+      "groupeRotation": { "valeur": "choux", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 4, "fin": 9, "texte": "avril à septembre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfouie avant les gelées", "source": "snhf-engrais-verts" }
+    },
+    {
+      "cle": "millet",
+      "nom": "Millet",
+      "famille": { "valeur": "Poacées", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 5, "fin": 5, "texte": "mai, en rangs espacés de 30 cm", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfoui 3 mois après le semis", "source": "snhf-engrais-verts" },
+      "remarques": [
+        { "valeur": "Décompacte le sol, résiste bien à la sécheresse.", "source": "snhf-engrais-verts" }
+      ]
+    },
+    {
+      "cle": "phacelie",
+      "nom": "Phacélie",
+      "latin": { "valeur": "Phacelia tanacetifolia", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Hydrophyllacées", "source": "gbif" },
+      "semis": { "debut": 4, "fin": 8, "texte": "avril à août", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfouie 4 mois après le semis ; fauchable 8 à 10 semaines après", "source": "snhf-engrais-verts" },
+      "hiver": [
+        { "valeur": "résiste bien au froid", "source": "snhf-engrais-verts" },
+        { "valeur": "non rustique ; un semis tardif peut passer l'hiver en climat doux", "source": "rhs-engrais-verts" }
+      ],
+      "remarques": [
+        { "valeur": "Ses fleurs attirent les pollinisateurs.", "source": "rhs-engrais-verts" }
+      ]
+    },
+    {
+      "cle": "avoine-feverole",
+      "nom": "Avoine et féverole (mélange)",
+      "famille": { "valeur": "Poacées et légumineuses", "source": "snhf-engrais-verts" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 8, "fin": 9, "texte": "août au 15 septembre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfoui au début du printemps", "source": "snhf-engrais-verts" }
+    },
+    {
+      "cle": "seigle-vesce",
+      "nom": "Seigle et vesce (mélange)",
+      "famille": { "valeur": "Poacées et légumineuses", "source": "snhf-engrais-verts" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 3, "fin": 9, "texte": "mars à début septembre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfoui en été ou au printemps", "source": "snhf-engrais-verts" }
+    },
+    {
+      "cle": "seigle-pois",
+      "nom": "Seigle et pois fourrager (mélange)",
+      "famille": { "valeur": "Poacées et légumineuses", "source": "snhf-engrais-verts" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "snhf-engrais-verts" },
+      "semis": { "debut": 8, "fin": 9, "texte": "août au 15 septembre", "source": "snhf-engrais-verts" },
+      "enPlace": { "valeur": "enfoui à la fin de l'hiver", "source": "snhf-engrais-verts" }
+    },
+    {
+      "cle": "vesce-hiver",
+      "nom": "Vesce d'hiver",
+      "latin": { "valeur": "Vicia sativa", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 3, "fin": 9, "texte": "mars à août (2 à 3 mois en place), ou juillet à septembre pour passer l'hiver", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "hiver": [{ "valeur": "rustique, passe bien l'hiver, même en sol lourd", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "feverole-hiver",
+      "nom": "Féverole d'hiver",
+      "latin": { "valeur": "Vicia faba", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 9, "fin": 11, "texte": "septembre à novembre", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois, jusqu'à la floraison", "source": "rhs-engrais-verts" },
+      "remarques": [{ "valeur": "Convient aux sols lourds.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "seigle",
+      "nom": "Seigle",
+      "latin": { "valeur": "Secale cereale", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Poacées", "source": "gbif" },
+      "semis": { "debut": 8, "fin": 11, "texte": "août à novembre", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "enfoui au printemps suivant", "source": "rhs-engrais-verts" },
+      "hiver": [{ "valeur": "passe bien l'hiver", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Bon pour la structure du sol.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "minette",
+      "nom": "Minette (luzerne lupuline)",
+      "latin": { "valeur": "Medicago lupulina", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 3, "fin": 8, "texte": "mars à août", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois, ou 1 à 2 ans", "source": "rhs-engrais-verts" },
+      "hiver": [{ "valeur": "passe bien l'hiver", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Demande un sol léger, sec et calcaire.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "trefle-violet",
+      "nom": "Trèfle violet",
+      "latin": { "valeur": "Trifolium pratense", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 3, "fin": 8, "texte": "mars à août", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois, ou 1 à 2 ans", "source": "rhs-engrais-verts" },
+      "hiver": [{ "valeur": "vivace rustique, passe bien l'hiver", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Convient aux sols limoneux.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "trefle-incarnat",
+      "nom": "Trèfle incarnat",
+      "latin": { "valeur": "Trifolium incarnatum", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 3, "fin": 8, "texte": "mars à août", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois, jusqu'à la floraison ; coupé au ras du sol, il ne repousse pas", "source": "rhs-engrais-verts" },
+      "remarques": [{ "valeur": "Convient aux sols légers.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "limnanthes",
+      "nom": "Limnanthe (« plante œuf au plat »)",
+      "latin": { "valeur": "Limnanthes douglasii", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Limnanthacées", "source": "gbif" },
+      "semis": { "debut": null, "fin": 9, "texte": "jusqu'en septembre", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "hiver": [{ "valeur": "annuelle rustique", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Basse, étouffe les herbes, facile à enfouir ; en fleurs, attire les pollinisateurs.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "ray-grass-italie",
+      "nom": "Ray-grass d'Italie",
+      "latin": { "valeur": "Lolium multiflorum", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Poacées", "source": "gbif" },
+      "semis": { "debut": 9, "fin": 11, "texte": "septembre à novembre pour passer l'hiver", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "remarques": [{ "valeur": "Pousse très vite.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "sarrasin",
+      "nom": "Sarrasin",
+      "latin": { "valeur": "Fagopyrum esculentum", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Polygonacées", "source": "gbif" },
+      "semis": { "debut": 4, "fin": 8, "texte": "avril à août", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois", "source": "rhs-engrais-verts" },
+      "hiver": [{ "valeur": "demi-rustique, printemps et été seulement", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Pousse bien en sol pauvre ; feuillage dense qui étouffe les herbes.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "avoine-rude",
+      "nom": "Avoine rude",
+      "latin": { "valeur": "Avena strigosa", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Poacées", "source": "gbif" },
+      "semis": { "debut": 4, "fin": 9, "texte": "avril à septembre", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "environ 2 mois", "source": "rhs-engrais-verts" },
+      "hiver": [{ "valeur": "demi-rustique", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Alternative à la moutarde hors de la famille des choux ; convient au jardin sans travail du sol.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "fenugrec",
+      "nom": "Fenugrec",
+      "latin": { "valeur": "Trigonella foenum-graecum", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": null, "fin": null, "texte": "printemps et été", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "hiver": [{ "valeur": "non rustique", "source": "rhs-engrais-verts" }],
+      "remarques": [{ "valeur": "Fixe peu probablement l'azote au Royaume-Uni ; feuillage dense qui étouffe les herbes.", "source": "rhs-engrais-verts" }]
+    },
+    {
+      "cle": "lupin-bleu",
+      "nom": "Lupin bleu",
+      "latin": { "valeur": "Lupinus angustifolius", "source": "rhs-engrais-verts" },
+      "famille": { "valeur": "Fabacées", "source": "gbif" },
+      "groupeRotation": { "valeur": "legumineuses", "source": "rhs-engrais-verts" },
+      "semis": { "debut": 3, "fin": 6, "texte": "mars à juin", "source": "rhs-engrais-verts", "repere": "britannique" },
+      "enPlace": { "valeur": "2 à 3 mois", "source": "rhs-engrais-verts" },
+      "remarques": [{ "valeur": "Convient aux sols légers, sableux et acides.", "source": "rhs-engrais-verts" }]
+    }
+  ]
+}
