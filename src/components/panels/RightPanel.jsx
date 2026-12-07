@@ -6,6 +6,7 @@ import { calculerPressionPlanche, decrirePression } from '../../hydraulique'
 import { BORNES, lireChamps } from '../../saisie'
 import { supprimerCulturesDe } from '../../cultures'
 import CulturesPlanche from './CulturesPlanche'
+import JournalPlanche from './JournalPlanche'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus
@@ -67,7 +68,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
         <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-tabs">
-        {['dimensions', 'cultures', 'irrigation'].map(t => (
+        {['dimensions', 'cultures', 'journal', 'irrigation'].map(t => (
           <button key={t} className={`editor-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
             {t}
           </button>
@@ -86,6 +87,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
         </div>
       )}
       {tab === 'cultures' && <CulturesPlanche planche={obj} planches={planches} />}
+      {tab === 'journal' && <JournalPlanche planche={obj} />}
       {tab === 'irrigation' && (
         <div className="editor-fields">
           <label>Connexion eau
@@ -118,8 +120,8 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
         </div>
       )}
       {erreur && <p className="field-error">{erreur}</p>}
-      {/* Les cultures s'enregistrent une à une, avec leur propre bouton */}
-      {tab !== 'cultures' && <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>}
+      {/* Cultures et journal s'enregistrent ligne à ligne, avec leur propre bouton */}
+      {tab !== 'cultures' && tab !== 'journal' && <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>}
     </div>
   )
 }
