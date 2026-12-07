@@ -150,6 +150,7 @@ export const REGLES_FUSION = {
   plantes:          { type: 'catalogue', cle: p => (p.cle ? `cle:${p.cle}` : `nom:${p.nom}`) },
   races:            { type: 'catalogue', cle: r => r.nom },
   associations:     { type: 'catalogue', cle: cleAssociation, refs: { plantes1Ids: 'plantes', plantes2Ids: 'plantes', planteIds: 'plantes' } },
+  ravageurs:        { type: 'catalogue', cle: r => r.cle, refs: { planteIds: 'plantes' } },
   cultures:         { type: 'ajout', refs: { plancheId: 'planches', planteId: 'plantes' }, requis: ['plancheId', 'planteId'] },
   journal:          { type: 'ajout', refs: { plancheId: 'planches', planteId: 'plantes' } },
   semences:         { type: 'ajout', refs: { planteId: 'plantes' }, requis: ['planteId'] },

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { db, getSetting, setSetting, seedDefaultData } from './db/database'
 import { synchroniserCatalogue } from './catalogue/catalogue'
 import { synchroniserAssociations } from './catalogue/associations'
+import { synchroniserRavageurs } from './catalogue/ravageurs'
 import { completerNiveaux, positionnerNiveaux } from './plan/vue'
 
 const AppContext = createContext(null)
@@ -37,6 +38,7 @@ export function AppProvider({ children }) {
       await seedDefaultData()
       await synchroniserCatalogue(db)
       await synchroniserAssociations(db)
+      await synchroniserRavageurs(db)
       const done = await getSetting('wizardDone')
       setWizardDone(!!done)
       if (done) await reloadTerrain()
@@ -97,6 +99,7 @@ export function AppProvider({ children }) {
   async function rechargerDonnees() {
     await synchroniserCatalogue(db) // un fichier importé peut ne pas contenir tout le catalogue
     await synchroniserAssociations(db)
+    await synchroniserRavageurs(db)
     const done = await getSetting('wizardDone')
     setSelectedObj(null)
     setTransform(null)

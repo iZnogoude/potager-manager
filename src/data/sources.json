@@ -286,6 +286,17 @@
       "niveau": "tradition",
       "utiliseePour": "Bons et mauvais voisins entre légumes du catalogue (signes + et — du tableau, relus case par case).",
       "droits": "© Ville de Luxembourg. Seuls les signes + et — du tableau sont repris et cités."
+    },
+    {
+      "id": "snhf-ja",
+      "court": "Jardiner Autrement (SNHF)",
+      "titre": "Fiches techniques ravageurs, maladies et auxiliaires",
+      "auteur": "Société nationale d'horticulture de France (SNHF), avec l'Office français de la biodiversité",
+      "url": "https://www.jardiner-autrement.fr/fiches-techniques/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Fiches ravageurs, maladies et auxiliaires : reconnaissance, protection, plantes touchées.",
+      "droits": "© SNHF, tous droits réservés. Seuls des faits sont repris, reformulés pour le projet et cités ; aucun texte ni image copié."
     }
   ]
 }

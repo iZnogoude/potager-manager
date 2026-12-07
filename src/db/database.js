@@ -72,6 +72,12 @@ export const SCHEMAS = [
     version: 8,
     stores: { semences: '++id, planteId, annee' },
   },
+  {
+    // Ravageurs, maladies et auxiliaires (F1.9, #19) : nouvelle table, remplie au
+    // démarrage depuis les fiches livrées (src/data/ravageurs.json).
+    version: 9,
+    stores: { ravageurs: '++id, cle, categorie, *planteIds' },
+  },
 ]
 
 /** Déclare sur une base Dexie les versions de `schemas` jusqu'à `jusqua` incluse. */

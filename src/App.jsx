@@ -9,6 +9,7 @@ import ArrosagePage from './components/arrosage/ArrosagePage'
 import CalendrierPage from './components/calendrier/CalendrierPage'
 import RecoltesPage from './components/recoltes/RecoltesPage'
 import SemencesPage from './components/semences/SemencesPage'
+import RavageursPage from './components/sante/RavageursPage'
 import AProposPage from './components/apropos/AProposPage'
 
 function AppInner() {
@@ -50,6 +51,11 @@ function AppInner() {
         {page === 'semences' && (
           <div className="page-scroll">
             <SemencesPage />
+          </div>
+        )}
+        {page === 'ravageurs' && (
+          <div className="page-scroll">
+            <RavageursPage />
           </div>
         )}
         {page === 'apropos' && (

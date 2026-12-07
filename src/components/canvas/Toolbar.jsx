@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Info
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -140,6 +140,15 @@ export default function Toolbar() {
           aria-current={page === 'semences' ? 'page' : undefined}
         >
           <Bean size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'ravageurs' ? 'active' : ''}`}
+          onClick={() => setPage('ravageurs')}
+          title="Ravageurs et auxiliaires"
+          aria-label="Ravageurs et auxiliaires"
+          aria-current={page === 'ravageurs' ? 'page' : undefined}
+        >
+          <Bug size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'arrosage' ? 'active' : ''}`}
