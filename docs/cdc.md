@@ -154,8 +154,8 @@ v2 ; elles ont été **validées** le même jour (section 10).
   recommandés par la RHS ; les engrais verts y ont leur place.
   **Plan de rotation pluriannuel** : le jardinier répartit les groupes sur ses planches
   pour l'année 1, l'application fait tourner le plan sur 3 ou 4 ans, propose les
-  intercultures (engrais verts : données à sourcer) et signale les écarts entre le plan
-  et ce que le journal (F1.10) montre réellement cultivé.
+  intercultures (engrais verts sourcés RHS et SNHF, `src/data/engrais-verts.json`) et
+  signale les écarts entre le plan et ce que le journal (F1.10) montre réellement cultivé.
 - **F1.7 Date de gel du terrain** : le jardinier saisit sa date de
   dernière gelée de printemps (et de première gelée d'automne), ou la reprend du climat
   du terrain (F2.5). Sans elle, pas de calendrier calculé : l'application la demande
@@ -446,6 +446,18 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   pleines, sans pluie. La surface de toiture se saisit par cuve ; le remplissage est un
   maximum, pertes non déduites.
 
+- 07/12/2026 : plan de rotation pluriannuel (F1.6, schéma 12, #17), page « Plan de
+  rotation ». Table `planRotation` : une ligne par planche (`anneeDebut`, `cycle`,
+  `groupeDepart`, `intercultures`). Chaque planche avance d'un groupe par an dans l'ordre
+  de la RHS (3 ans : pommes de terre → légumineuses + alliacées + racines → choux ; 4 ans :
+  légumineuses → choux → pommes de terre → alliacées + racines). Changer de cycle efface
+  les groupes placés. Interculture entre deux années : un engrais vert de la famille des
+  choux ou des légumineuses est écarté si le groupe d'avant ou d'après accueille sa
+  famille (RHS *Green manures*, SNHF *Comment utiliser les engrais verts au jardin*,
+  reconnu) ; les autres familles n'ont pas de règle sourcée. Dates SNHF en priorité,
+  sinon RHS marquées « repère britannique ». Écarts : plantes suivies d'un autre groupe
+  que celui prévu, d'après cultures et journal ; plantes sans groupe RHS listées à part.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
@@ -456,7 +468,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   service dérivé commercial devrait prendre un abonnement. Acceptable, ou faut-il
   Météo-France par défaut ?
 - Contenus encore sans source sûre : épaisseurs d'une lasagne, résistance au gel des
-  plants, **tolérance à la chaleur des plantes**, engrais verts, tests de sol à faire
+  plants, **tolérance à la chaleur des plantes**, dates françaises des engrais verts légumineux, tests de sol à faire
   soi-même, efficacité des oyas, coefficient de ruissellement d'une toiture, durées de germination des graines, fiches ail,
   échalote, fève, mâche, fraisier, aromatiques, fruitiers et vivaces.
 

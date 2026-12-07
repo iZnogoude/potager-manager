@@ -327,6 +327,22 @@ describe('page Ravageurs et auxiliaires', () => {
   })
 })
 
+describe('page Plan de rotation', () => {
+  it('plan, intercultures et catalogue d’engrais verts passent axe', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Plan de rotation')
+    const an = new Date().getFullYear()
+    await ok(container)
+    await u.selectOptions(await screen.findByLabelText(`Groupe de Planche 1 en ${an}`), 'Choux')
+    await screen.findByText(`Entre ${an} (Choux) et ${an + 1} (Pommes de terre et tomates)`)
+    expect(screen.getAllByText('Pommes de terre et tomates').length).toBeGreaterThan(0)
+    const choix = screen.getByLabelText(new RegExp(`Entre ${an} \\(Choux\\)`))
+    expect([...choix.options].map(o => o.textContent).join()).not.toMatch(/Moutarde/)
+    await u.selectOptions(choix, 'phacelie')
+    await ok(container)
+  })
+})
+
 describe('onglet Sauvegarde : import et confirmation', () => {
   it('fichier chargé, puis confirmation de remplacement, Échap annule', async () => {
     await terrainPret()

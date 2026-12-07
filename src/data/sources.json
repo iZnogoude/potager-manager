@@ -144,10 +144,10 @@
       "titre": "Crop rotation",
       "auteur": "Royal Horticultural Society (RHS)",
       "url": "https://www.rhs.org.uk/vegetables/crop-rotation",
-      "consulteLe": "2026-12-06",
+      "consulteLe": "2026-12-07",
       "niveau": "reconnu",
-      "utiliseePour": "Groupes de rotation (choux, légumineuses, alliacées, solanacées, racines, hors rotation).",
-      "droits": "© Royal Horticultural Society. Seul le classement des légumes en groupes est repris, avec citation."
+      "utiliseePour": "Groupes de rotation (choux, légumineuses, alliacées, solanacées, racines, hors rotation) et plans sur 3 ou 4 ans, chaque section avançant d'un groupe par an.",
+      "droits": "© Royal Horticultural Society. Seuls le classement des légumes en groupes et l'ordre des plans sont repris, avec citation."
     },
     {
       "id": "rhs-no-dig",
@@ -378,6 +378,28 @@
       "niveau": "fabricant",
       "utiliseePour": "Pression d'un programmateur à vanne à bille.",
       "droits": "© du fabricant. Seuls des faits chiffrés sont repris, convertis (PSI en bar) et cités."
+    },
+    {
+      "id": "rhs-engrais-verts",
+      "court": "RHS, Green manures",
+      "titre": "Green manures",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/green-manures",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Engrais verts : espèces, semis (repères britanniques), hivernage, place dans la rotation, délai avant la culture suivante.",
+      "droits": "© Royal Horticultural Society. Seuls des faits sont repris, reformulés et cités ; aucun texte copié."
+    },
+    {
+      "id": "snhf-engrais-verts",
+      "court": "SNHF, Engrais verts",
+      "titre": "Comment utiliser les engrais verts au jardin (Jardiner Autrement, 03/09/2026)",
+      "auteur": "Société nationale d'horticulture de France (SNHF)",
+      "url": "https://www.jardiner-autrement.fr/comment-utiliser-les-engrais-verts-au-jardin/",
+      "consulteLe": "2026-12-07",
+      "niveau": "reconnu",
+      "utiliseePour": "Engrais verts : espèces et dates de semis françaises, familles, rotation entre engrais vert et culture, fauche et enfouissement.",
+      "droits": "© SNHF, tous droits réservés. Seuls des faits sont repris, reformulés et cités ; aucun texte ni image copié."
     }
   ]
 }

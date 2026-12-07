@@ -11,6 +11,7 @@ import RecoltesPage from './components/recoltes/RecoltesPage'
 import SemencesPage from './components/semences/SemencesPage'
 import RavageursPage from './components/sante/RavageursPage'
 import AProposPage from './components/apropos/AProposPage'
+import RotationPage from './components/rotation/RotationPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -46,6 +47,11 @@ function AppInner() {
         {page === 'recoltes' && (
           <div className="page-scroll">
             <RecoltesPage />
+          </div>
+        )}
+        {page === 'rotation' && (
+          <div className="page-scroll">
+            <RotationPage />
           </div>
         )}
         {page === 'semences' && (
