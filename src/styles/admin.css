@@ -157,3 +157,11 @@
 .relation-favorable          { color: var(--ok) }
 .relation-defavorable        { color: var(--warn) }
 .relation-culture-prealable  { color: var(--blue-0) }
+
+/* ── Dates de gel (F1.7) ── */
+.section-gel { display: flex; flex-direction: column; gap: var(--s4); border-top: 1px solid var(--border); padding-top: var(--s5); }
+.champ-gel { border: none; padding: 0; margin: 0; display: flex; gap: var(--s3); flex-wrap: wrap; }
+.champ-gel legend { margin-bottom: var(--s2); font-size: 12px; color: var(--text-2); }
+.champ-gel-risque { flex-direction: column; }
+.rappel-gel { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+.champ-gel select { width: 10rem; }

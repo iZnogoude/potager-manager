@@ -10,6 +10,7 @@ import {
   GROUPES_ROTATION, RUSTICITES, MODES,
 } from '../../catalogue/format'
 import { BORNES, lireNombre } from '../../saisie'
+import RappelGel from '../gel/RappelGel'
 
 // ─── Onglet Plantes : catalogue sourcé et plantes du jardinier (CDC F1.2, #9) ──
 
@@ -70,7 +71,7 @@ function LigneFiche({ plante, champ, libelle, rendu }) {
   )
 }
 
-function FichePlante({ plante, onRetour, onCorriger }) {
+function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
   const [confirmer, setConfirmer] = useState(null) // 'retrait' | 'suppression'
   const anciennes = Object.entries(plante).filter(([k, v]) => !CHAMPS_CONNUS.has(k) && v !== null && v !== undefined)
 
@@ -93,6 +94,7 @@ function FichePlante({ plante, onRetour, onCorriger }) {
         <h3 className="fiche-titre">{plante.nom}</h3>
         <span className="info-badge">{origine(plante)}{plante.retiree ? ' · retirée' : ''}</span>
       </div>
+      <RappelGel onSaisir={onSaisirGel} />
       <table className="admin-table fiche-plante">
         <thead><tr><th scope="col">Donnée</th><th scope="col">Valeur</th><th scope="col">Source</th><th scope="col">Niveau de preuve</th></tr></thead>
         <tbody>
@@ -399,7 +401,7 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
 }
 
 // ─── onglet ──────────────────────────────────────────────────────────────────
-export default function TabPlantes() {
+export default function TabPlantes({ onSaisirGel }) {
   const plantes = useLiveQuery(() => db.plantes.toArray(), [], null)
   const [vue, setVue] = useState({ type: 'liste' }) // liste | fiche | edition | ajout
   const [recherche, setRecherche] = useState('')
@@ -415,7 +417,7 @@ export default function TabPlantes() {
     return <FormulairePlante plante={courante} onFini={id => setVue({ type: 'fiche', id })} onAnnuler={() => setVue({ type: 'fiche', id: courante.id })} />
   }
   if (vue.type === 'fiche' && courante) {
-    return <FichePlante plante={courante} onRetour={() => setVue({ type: 'liste' })} onCorriger={() => setVue({ type: 'edition', id: courante.id })} />
+    return <FichePlante plante={courante} onSaisirGel={onSaisirGel} onRetour={() => setVue({ type: 'liste' })} onCorriger={() => setVue({ type: 'edition', id: courante.id })} />
   }
 
   const filtre = recherche.trim().toLocaleLowerCase('fr')
