@@ -7,9 +7,18 @@
       "cdc": "F2.1",
       "service": "OpenStreetMap, tuiles de carte",
       "directive": "img-src",
-      "hotes": [],
-      "envoye": "Les coordonnées des tuiles affichées, donc la zone regardée sur la carte, plus l'adresse IP et l'agent navigateur, comme pour toute image web.",
-      "statut": "prevu"
+      "hotes": [
+        "https://tile.openstreetmap.org"
+      ],
+      "envoye": "Les coordonnées des tuiles affichées, donc la zone regardée sur la carte, plus l'adresse IP et l'agent navigateur, comme pour toute image web. Les tuiles ne sont demandées que tant que la carte est affichée ; rien n'est préchargé ni gardé pour un usage hors ligne (politique des tuiles OpenStreetMap).",
+      "statut": "actif",
+      "documentation": "https://operations.osmfoundation.org/policies/tiles/",
+      "credit": {
+        "texte": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL",
+        "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+      }
     },
     {
       "id": "climat-open-meteo",

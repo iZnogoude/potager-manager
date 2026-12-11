@@ -181,3 +181,21 @@
 .fiche-sante-rubrique { font-size: 12px; font-weight: 600; color: var(--text-1); margin-top: var(--s2) !important }
 .fiche-sante a { color: var(--blue-0) }
 .fiche-sante a svg { margin-left: 3px; vertical-align: -1px }
+
+/* ─── Carte du terrain (F2.1) ─── */
+.carte-terrain { margin: var(--s2) 0; }
+.carte-zone {
+  height: 320px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--r2);
+  cursor: crosshair;
+}
+.carte-zone:focus-visible { outline: 2px solid var(--green-0); outline-offset: 2px; }
+.carte-repere {
+  width: 18px; height: 18px;
+  background: var(--green-1);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000;
+  cursor: grab;
+}

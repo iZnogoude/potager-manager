@@ -588,6 +588,16 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   terrain n'est envoyée qu'à la demande. Niveau, zone, arrêté, arrêté-cadre et mesures affichés
   tels que publiés, sans interprétation ; l'écran dit qu'il ne juge pas le cas de l'eau de pluie.
 
+- **2026-12-11 — Carte (F2.1, #32)** : dans Administration › Terrain, case « Afficher la carte
+  OpenStreetMap », décochée par défaut (Leaflet 1.9.4, BSD-2-Clause, chargé seulement quand la
+  carte est affichée). Un clic ou le déplacement du repère remplit latitude et longitude (au
+  micro-degré) ; elles sont enregistrées avec le bouton « Enregistrer », comme la saisie
+  manuelle, qui reste le moyen de placer le terrain au clavier. Orientation : un trait rouge
+  montre le cap du haut du plan (360° − angle Nord) ; l'angle se règle avec le curseur
+  existant. Tuiles `tile.openstreetmap.org` seulement, jamais préchargées ni gardées hors ligne
+  (interdit par la politique d'usage des tuiles), attribution « © OpenStreetMap contributors »
+  avec lien vers la licence (ODbL).
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?

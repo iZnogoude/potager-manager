@@ -292,6 +292,16 @@ describe('page Administration : chaque onglet', () => {
   })
 })
 
+describe('onglet Terrain : carte facultative', () => {
+  it('carte affichée : passe axe', async () => {
+    await terrainPret()
+    await setSetting('carteActive', true)
+    const { container } = await ouvrir('Administration')
+    await screen.findByRole('application', { name: /Carte OpenStreetMap/ })
+    await ok(container)
+  })
+})
+
 describe('onglet Plantes : fiche et formulaire de correction', () => {
   it('liste, fiche sourcée et formulaire passent axe', async () => {
     await terrainPret()
