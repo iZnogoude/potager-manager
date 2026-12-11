@@ -17,6 +17,7 @@ import ChaleurPage from './components/chaleur/ChaleurPage'
 import ClimatPage from './components/climat/ClimatPage'
 import MeteoPage from './components/meteo/MeteoPage'
 import CreationPage from './components/creation/CreationPage'
+import JardinPage from './components/jardin/JardinPage'
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
@@ -42,6 +43,11 @@ function AppInner() {
             <GardenCanvas />
             <RightPanel />
           </>
+        )}
+        {page === 'jardin' && (
+          <div className="page-scroll">
+            <JardinPage />
+          </div>
         )}
         {page === 'creation' && (
           <div className="page-scroll">

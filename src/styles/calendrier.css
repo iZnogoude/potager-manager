@@ -107,3 +107,32 @@
 .page-climat section { margin-bottom: var(--s4); }
 .page-climat ul { padding-left: 1.2em; }
 .page-climat .info-badge { margin: var(--s2) 0; }
+
+/* ─── Au jardin : saisie rapide, pensée pour le téléphone (F2.4) ─── */
+.page-jardin { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s4); }
+.page-jardin h2 { font-size: 18px; color: var(--text-0); }
+.page-jardin h3 { font-size: 14px; color: var(--text-0); margin-bottom: var(--s2); }
+.jardin-form { display: flex; flex-direction: column; gap: var(--s3); }
+.jardin-form label { display: flex; flex-direction: column; gap: var(--s1); font-size: 13px; }
+.jardin-form select, .jardin-form input { min-height: 44px; font-size: 16px; } /* 16 px : pas de zoom automatique sur iOS */
+.jardin-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--s2); }
+.jardin-action {
+  min-height: 44px; padding: var(--s2) var(--s3);
+  background: var(--bg-2); color: var(--text-1);
+  border: 1px solid var(--control-border); border-radius: var(--r2);
+  font-size: 14px; cursor: pointer;
+}
+.jardin-action[aria-pressed="true"] { background: var(--green-2); border-color: var(--green-0); color: #fff; font-weight: 700; }
+.jardin-quantite { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s2); }
+.jardin-form .btn-primary { min-height: 48px; justify-content: center; }
+.jardin-confirmation { color: var(--ok); font-size: 14px; }
+.jardin-recentes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s2); font-size: 13px; }
+.jardin-recentes li { padding: var(--s2) var(--s3); background: var(--bg-2); border-radius: var(--r2); }
+
+/* Téléphone : marges réduites, barre de pages qui défile au lieu de déborder */
+@media (max-width: 640px) {
+  .page-scroll { padding: var(--s3); }
+  .toolbar { gap: var(--s1); padding: 0 var(--s2); }
+  .toolbar-nav { overflow-x: auto; max-width: 100%; scrollbar-width: thin; }
+  .nav-btn { flex-shrink: 0; width: 40px; height: 36px; }
+}

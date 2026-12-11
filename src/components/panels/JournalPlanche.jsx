@@ -2,13 +2,11 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Trash2, Plus } from 'lucide-react'
 import { db } from '../../db/database'
-import { TYPES, UNITES, aujourdhui, lireEntree } from '../../journal'
+import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree, dateFr as date } from '../../journal'
 
 // ─── Onglet Journal d'une planche : saisie rapide (CDC F1.10, #14) ───────────
 
 const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr')
-const date = iso => iso.split('-').reverse().join('/')
-const quantite = e => (e.quantite ? `${String(e.quantite).replace('.', ',')} ${UNITES[e.unite]}` : '')
 
 export default function JournalPlanche({ planche }) {
   const donnees = useLiveQuery(async () => ({
@@ -77,7 +75,7 @@ export default function JournalPlanche({ planche }) {
         : (
           <ul className="liste-cultures">
             {triees.map(e => {
-              const titre = [TYPES[e.type], nomPlante(e.planteId), quantite(e)].filter(Boolean).join(' · ')
+              const titre = titreEntree(e, nomPlante)
               return (
                 <li key={e.id}>
                   <div className="culture-ligne">

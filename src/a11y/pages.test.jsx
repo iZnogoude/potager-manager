@@ -188,6 +188,18 @@ describe('page Calendrier', () => {
   })
 })
 
+describe('page Au jardin', () => {
+  it('formulaire de saisie rapide : récolte avec quantité', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir('Au jardin')
+    await screen.findByRole('button', { name: 'Noter' })
+    await ok(container)
+    await u.click(screen.getByRole('button', { name: 'Récolté' }))
+    await screen.findByLabelText('Quantité récoltée')
+    await ok(container)
+  })
+})
+
 describe('page Récoltes', () => {
   it('vide puis avec une récolte', async () => {
     await terrainPret()
