@@ -49,3 +49,9 @@ Les tests rejouent de vraies réponses, sans réseau.
 - Prévisions à 7 jours, enregistrées le 2026-12-11 (#30), telles que l'application les demande :
   `https://api.open-meteo.com/v1/forecast?latitude=48.8&longitude=2&daily=temperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=auto&forecast_days=7`
 - Réponse non modifiée. Données : Open-Meteo.com, licence CC BY 4.0.
+
+## `vigieau-78621.json`
+
+- Enregistré le 2026-12-11 (#31), tel que l'application le demande :
+  `https://api.vigieau.gouv.fr/api/zones?commune=78621&profil=particulier`
+- Réponse non modifiée. Données : VigiEau, ministère de la Transition écologique, Licence Ouverte.

@@ -582,6 +582,12 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   par jour, Météo-France Climadiag, métropole). Les alertes de chaleur renvoient aux conseils
   chaleur et sécheresse. Dernière prévision gardée sur l'appareil, sans changement de schéma.
 
+- **2026-12-11 — Restrictions d'eau (F2.8, #31)** : section de la page « Arrosage », désactivée
+  par défaut. Commune choisie par son nom (même recherche que les projections), seul son code
+  part vers VigiEau (profil particulier). Si la commune a plusieurs zones, la position du
+  terrain n'est envoyée qu'à la demande. Niveau, zone, arrêté, arrêté-cadre et mesures affichés
+  tels que publiés, sans interprétation ; l'écran dit qu'il ne juge pas le cas de l'eau de pluie.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
