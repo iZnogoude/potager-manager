@@ -328,6 +328,13 @@ function PoulaillerEditor({ obj, onSave }) {
 // ─── Section Orientation Nord ────────────────────────────────────────────────
 function NordSection({ terrain, onUpdate }) {
   const [nord, setNord] = useState(terrain?.nord ?? 0)
+  // Le panneau s'affiche avant le chargement du terrain au démarrage : l'angle suit le terrain
+  // enregistré quand celui-ci change (ajustement pendant le rendu, sans effet)
+  const [nordSuivi, setNordSuivi] = useState(terrain?.nord)
+  if (terrain?.nord !== nordSuivi) {
+    setNordSuivi(terrain?.nord)
+    setNord(terrain?.nord ?? 0)
+  }
 
   async function save(val) {
     const { setSetting } = await import('../../db/database')
