@@ -14,7 +14,7 @@ function fleche(ctx, de, vers, tete) {
 export function dessinerSecteurs(ctx, { secteurs, terrain, terrainH, scale, selectedObj }) {
   const nord = terrain?.nord || 0
   // Dans l'hémisphère sud, le soleil passe par le nord
-  const hemisphereSud = Number(terrain?.gps?.lat) < 0
+  const hemisphereSud = Number(terrain?.lat) < 0
   for (const s of secteurs ?? []) {
     if (s.x === undefined || s.y === undefined) continue
     const r = (s.rayonM ?? RAYON_DEFAUT_M) * 100
