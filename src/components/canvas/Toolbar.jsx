@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen, Sun
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -94,6 +94,7 @@ export default function Toolbar() {
     { key: 'poulailler', label: 'Poulailler',   icon: Bird },
     { key: 'niveaux',    label: 'Niveaux',      icon: Layers },
     { key: 'secteurs',   label: 'Secteurs',     icon: Wind },
+    { key: 'ombres',     label: 'Ombres portées', icon: Sun },
   ]
 
   return (

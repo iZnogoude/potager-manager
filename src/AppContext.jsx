@@ -18,8 +18,11 @@ export function AppProvider({ children }) {
   const [selectedObj, setSelectedObj] = useState(null) // { type, id }
   const [filterVisible, setFilterVisible] = useState({
     planches: true, arbres: true, cuves: true,
-    poulailler: true, niveaux: true, secteurs: true, autres: true
+    poulailler: true, niveaux: true, secteurs: true, autres: true,
+    ombres: false, // calcul des ombres portées (F2.2) : affiché à la demande
   })
+  // Instant des ombres portées sur le plan (non enregistré : maintenant à chaque ouverture)
+  const [momentOmbres, setMomentOmbres] = useState(() => new Date())
 
   // Vue du plan : { x, y, scale }, ou null tant que le plan n'a pas été cadré sur le terrain.
   // Le geste en cours vit en refs dans GardenCanvas ; cette valeur est la seule source du zoom
@@ -137,6 +140,7 @@ export function AppProvider({ children }) {
       reloadTerrain, rechargerDonnees,
       selectedObj, selectObject,
       filterVisible, toggleFilter,
+      momentOmbres, setMomentOmbres,
       transform, setTransform, vueRef,
     }}>
       {children}

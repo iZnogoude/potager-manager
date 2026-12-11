@@ -105,3 +105,18 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
+
+/* ── Ombres portées (F2.2) : réglage date et heure posé sur le plan ── */
+.reglage-ombres {
+  position: absolute; left: var(--s3); bottom: calc(22px + var(--s3));
+  max-width: min(460px, calc(100% - 2 * var(--s3)));
+  background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r2);
+  padding: var(--s2) var(--s3);
+  font-size: 12px; color: var(--text-1);
+}
+.reglage-ombres-ligne { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3) }
+.reglage-ombres label { display: flex; flex-direction: column; gap: 2px; color: var(--text-2) }
+.reglage-ombres-heure { flex: 1; min-width: 160px }
+.reglage-ombres-heure output { color: var(--text-0); font-variant-numeric: tabular-nums }
+.reglage-ombres-resume { margin: var(--s2) 0 0; color: var(--text-0) }
+.reglage-ombres-note { margin: var(--s1) 0 0; color: var(--text-2); font-size: 11px }
