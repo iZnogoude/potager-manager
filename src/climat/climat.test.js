@@ -6,6 +6,7 @@ import {
   arrondirPosition, periodeParDefaut, requeteOpenMeteo, requeteMeteoFrance, analyserClimat,
   enregistrerAnalyse, derniereAnalyse, gelPropose, lireClimatActive, activerClimat,
   lireChoixClimat, enregistrerChoixClimat, DEPARTEMENTS_METEO_FRANCE,
+  ANNEES_POSSIBLES, eauProposee, solPourTemperature,
 } from './index.js'
 import { db } from '../db/database.js'
 import { exporterDonnees } from '../db/sauvegarde.js'
@@ -30,10 +31,15 @@ describe('ce qui part sur le réseau', () => {
     expect(periodeParDefaut(new Date('2026-07-15'))).toEqual({ debut: '1995-07-01', fin: '2025-06-30', saisons: 30 })
   })
 
+  it('10 ou 20 ans en option (tendance récente)', () => {
+    expect(ANNEES_POSSIBLES).toEqual([30, 20, 10])
+    expect(periodeParDefaut(new Date('2026-12-07'), 10)).toEqual({ debut: '2016-07-01', fin: '2026-06-30', saisons: 10 })
+  })
+
   it('une seule requête vers l’hôte déclaré, avec seulement position arrondie et période', () => {
     const r = requeteOpenMeteo(arrondirPosition(TRAPPES), PERIODE_CDC)
     expect(r.hote).toBe('archive-api.open-meteo.com')
-    expect(r.url).toBe('https://archive-api.open-meteo.com/v1/archive?latitude=48.8&longitude=2&start_date=1994-07-01&end_date=2024-06-30&daily=temperature_2m_min&timezone=auto')
+    expect(r.url).toBe('https://archive-api.open-meteo.com/v1/archive?latitude=48.8&longitude=2&start_date=1994-07-01&end_date=2024-06-30&daily=temperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_temperature_0_to_7cm_mean&timezone=auto')
   })
 })
 
@@ -57,7 +63,7 @@ describe('analyse sur la réponse enregistrée (référence CDC §11, point arro
     expect(a.gel.saisons).toBe(30)
     expect(a.gel.saisonsIncompletes).toBe(0)
     // seuls les indicateurs sont gardés, pas les données brutes
-    expect(JSON.stringify(a).length).toBeLessThan(2000)
+    expect(JSON.stringify(a).length).toBeLessThan(8000)
   })
 
   it('refuse une position absente sans rien envoyer', async () => {
@@ -72,6 +78,68 @@ describe('analyse sur la réponse enregistrée (référence CDC §11, point arro
       .rejects.toThrow(/Open-Meteo.*Parameter invalid/)
     await expect(analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger: async () => Response.json({ daily: {} }) }))
       .rejects.toThrow(/réponse inattendue/)
+  })
+})
+
+// Valeurs attendues recalculées hors de l'application (script Python indépendant) sur la
+// même réponse enregistrée : mois complets seulement, médiane des totaux mensuels,
+// arrondi au dixième le plus proche (0,05 vers le haut).
+describe('eau, sol, chaleur, tendance (#28), sur la réponse enregistrée Open-Meteo', () => {
+  const telecharger = async () => Response.json(enregistrement)
+  let a
+  beforeEach(async () => { a = a ?? await analyserClimat({ position: TRAPPES, periode: PERIODE_CDC, telecharger }) })
+
+  it('pluie et ET0 par mois (médiane des 30 années) et leur différence', () => {
+    expect(a.eau.parMois).toHaveLength(12)
+    expect(a.eau.parMois[3]).toEqual({ mois: 4, pluieMm: 50.5, et0Mm: 73.3, ecartMm: -22.8, annees: 30 })
+    expect(a.eau.parMois[6]).toEqual({ mois: 7, pluieMm: 51, et0Mm: 129.1, ecartMm: -78.1, annees: 30 })
+    expect(a.eau.parMois[11]).toEqual({ mois: 12, pluieMm: 66.9, et0Mm: 15.3, ecartMm: 51.6, annees: 30 })
+  })
+
+  it('date moyenne où le sol atteint une température (moyenne glissante sur 7 jours, à partir du 1er janvier)', () => {
+    expect(a.sol.parSeuil['10']).toEqual({ moyenne: '04-02', annees: 30, desJanvier: 0, jamais: 0 })
+    expect(a.sol.parSeuil['16']).toEqual({ moyenne: '05-27', annees: 30, desJanvier: 0, jamais: 0 })
+    // déjà atteint au 1er janvier certaines années : compté à part, hors moyenne
+    expect(a.sol.parSeuil['4']).toEqual({ moyenne: '01-19', annees: 16, desJanvier: 14, jamais: 0 })
+    // pas atteint avant le 30 juin la plupart des années
+    expect(a.sol.parSeuil['24']).toEqual({ moyenne: '06-27', annees: 2, desJanvier: 0, jamais: 28 })
+    expect(solPourTemperature(a, 9.5)).toBe(a.sol.parSeuil['10'])
+    expect(solPourTemperature(a, null)).toBeNull()
+  })
+
+  it('jours chauds par an (Tmax ≥ 30 °C et ≥ 35 °C)', () => {
+    expect(a.chaleur).toEqual({ jours30ParAn: 5.2, jours35ParAn: 0.6, saisons: 30 })
+  })
+
+  it('15 premières et 15 dernières années : décalage des gelées, jours chauds', () => {
+    const { premieres, dernieres, decalage } = a.comparaison
+    expect(premieres).toEqual({
+      de: 1994, a: 2008, derniereGelee: '04-09', premiereGelee: '11-13', anneesAvecGel: 15,
+      joursDeGel: 50.8, jours30: 3.7, jours35: 0.4,
+    })
+    expect(dernieres).toEqual({
+      de: 2009, a: 2023, derniereGelee: '04-03', premiereGelee: '11-22', anneesAvecGel: 15,
+      joursDeGel: 40.4, jours30: 6.7, jours35: 0.8,
+    })
+    expect(decalage).toEqual({ derniereGeleeJours: -6, premiereGeleeJours: 9 })
+  })
+
+  it('sur 10 ans : moitié / moitié (5 et 5), pas de médiane de gelée', async () => {
+    const debut = enregistrement.daily.time.indexOf('2014-07-01')
+    const court = { ...enregistrement, daily: Object.fromEntries(Object.entries(enregistrement.daily).map(([k, v]) => [k, v.slice(debut)])) }
+    const p10 = { debut: '2014-07-01', fin: '2024-06-30', saisons: 10 }
+    const b = await analyserClimat({ position: TRAPPES, periode: p10, telecharger: async () => Response.json(court) })
+    expect(b.gel.derniere.mediane).toBeNull()
+    expect(b.comparaison.premieres).toMatchObject({ de: 2014, a: 2018, derniereGelee: '04-14', jours30: 7.2 })
+    expect(b.comparaison.dernieres).toMatchObject({ de: 2019, a: 2023, derniereGelee: '03-25', jours30: 9.2, jours35: 1.8 })
+    // écart entre les dates affichées : 14 avril → 25 mars
+    expect(b.comparaison.decalage).toEqual({ derniereGeleeJours: -20, premiereGeleeJours: 10 })
+  })
+
+  it('besoin en eau : ET0 du mois ramenée au jour, pluie du mois', () => {
+    expect(eauProposee(a, 4)).toEqual({ et0MmJour: 2.4, pluieMm: 50.5, mois: 4 })
+    expect(eauProposee(a, 7)).toEqual({ et0MmJour: 4.2, pluieMm: 51, mois: 7 })
+    expect(eauProposee(null, 4)).toBeNull()
   })
 })
 
@@ -101,6 +169,16 @@ describe('source Météo-France (#27) : station la plus proche, sur l’extrait 
     expect(a.gel.derniere).toEqual({ mediane: '04-07', quintile: '04-17', extreme: '05-07', anneesAvecGel: 30 })
   })
 
+  it('#28 : pluie et jours chauds de la station ; ni ET0 ni sol dans ces fichiers', async () => {
+    const a = await analyserClimat({ source: 'meteo-france', departement: '78', position: TRAPPES, periode: PERIODE_CDC, telecharger })
+    // janvier : un jour de pluie manque une année, ce mois-là est écarté
+    expect(a.eau.parMois[0]).toEqual({ mois: 1, pluieMm: 53.2, et0Mm: null, ecartMm: null, annees: 29 })
+    expect(a.eau.parMois[11]).toEqual({ mois: 12, pluieMm: 70.7, et0Mm: null, ecartMm: null, annees: 30 })
+    expect(a.sol).toBeNull()
+    expect(a.chaleur).toEqual({ jours30ParAn: 9.7, jours35ParAn: 1.2, saisons: 30 })
+    expect(eauProposee(a, 12)).toEqual({ et0MmJour: null, pluieMm: 70.7, mois: 12 })
+  })
+
   it('sans altitude du terrain : écart d’altitude non calculé', async () => {
     const a = await analyserClimat({ source: 'meteo-france', departement: '78', position: TRAPPES, periode: PERIODE_CDC, telecharger })
     expect(a.station.ecartAltitudeM).toBeNull()
@@ -120,9 +198,9 @@ describe('source Météo-France (#27) : station la plus proche, sur l’extrait 
   })
 
   it('choix de la source gardé : Open-Meteo par défaut', async () => {
-    expect(await lireChoixClimat()).toEqual({ source: 'open-meteo', departement: '' })
+    expect(await lireChoixClimat()).toEqual({ source: 'open-meteo', departement: '', annees: 30 })
     await enregistrerChoixClimat({ source: 'meteo-france', departement: '78' })
-    expect(await lireChoixClimat()).toEqual({ source: 'meteo-france', departement: '78' })
+    expect(await lireChoixClimat()).toEqual({ source: 'meteo-france', departement: '78', annees: 30 })
   })
 })
 

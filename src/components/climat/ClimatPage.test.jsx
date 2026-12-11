@@ -41,6 +41,12 @@ describe('page Climat du terrain', () => {
     const user = userEvent.setup()
     await setSetting('terrain', { nom: 'Essai', lat: 48.774333, lon: 2.009833 })
     await setSetting('gel', { derniere: { mediane: '04-15', quintile: null }, premiere: null, risque: 'mediane' })
+    await db.plantes.clear()
+    await db.plantes.bulkAdd([
+      { nom: 'Betterave', germination: { min: 4, plageOptimale: { min: 10, max: 29 }, source: 'osu-germination' } },
+      { nom: 'Haricot', germination: { min: 16, plageOptimale: { min: 16, max: 29 }, source: 'osu-germination' } },
+      { nom: 'Sans fiche' },
+    ])
     const appels = []
     const { container } = render(<ClimatPage telecharger={async url => { appels.push(url); return Response.json(enregistrement) }} />)
 
@@ -63,6 +69,20 @@ describe('page Climat du terrain', () => {
     expect(screen.getByRole('link', { name: /Open-Meteo\.com, réanalyse ERA5/ }).getAttribute('href')).toBe('https://open-meteo.com/')
     expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeTruthy()
     expect(await db.climat.count()).toBe(1)
+
+    // #28 : eau, sol, chaleur, tendance
+    const eau = screen.getByRole('table', { name: /Pluie et évapotranspiration/ })
+    expect(within(eau).getByRole('rowheader', { name: 'Avril' }).closest('tr').textContent).toMatch(/50,5.*73,3.*−22,8/)
+    expect(within(eau).getByRole('rowheader', { name: 'Décembre' }).closest('tr').textContent).toMatch(/66,9.*15,3.*\+51,6/)
+    const sol = await screen.findByRole('table', { name: /Température du sol/ })
+    expect(within(sol).getByRole('rowheader', { name: 'Betterave' }).closest('tr').textContent)
+      .toMatch(/4 °C.*19 janvier.*déjà atteint au 1er janvier 14 années.*10 °C.*2 avril/)
+    expect(within(sol).getByRole('rowheader', { name: 'Haricot' }).closest('tr').textContent).toMatch(/16 °C.*27 mai/)
+    expect(screen.getByText(/5,2 jours par an à 30 °C ou plus/)).toBeTruthy()
+    const tendance = screen.getByRole('table', { name: /Tendance/ })
+    expect(within(tendance).getByRole('rowheader', { name: /Dernière gelée/ }).closest('tr').textContent).toMatch(/9 avril.*3 avril.*6 jours plus tôt/)
+    expect(within(tendance).getByRole('rowheader', { name: /Première gelée/ }).closest('tr').textContent).toMatch(/13 novembre.*22 novembre.*9 jours plus tard/)
+    expect(within(tendance).getByRole('rowheader', { name: /30 °C ou plus/ }).closest('tr').textContent).toMatch(/3,7.*6,7/)
 
     await user.click(await screen.findByRole('button', { name: 'Reprendre ces dates' }))
     expect(await screen.findByRole('status')).toBeTruthy()
@@ -101,6 +121,21 @@ describe('page Climat du terrain', () => {
     expect(ligne.textContent).toMatch(/7 avril.*17 avril.*7 mai.*30 sur 30/)
     expect(screen.getByRole('link', { name: /Météo-France, données climatologiques/ })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Licence Ouverte 2.0' })).toBeTruthy()
+    await ok(container)
+  })
+
+  it('période de 10 ou 20 ans en option, avec un avertissement', async () => {
+    const user = userEvent.setup()
+    await setSetting('terrain', { nom: 'Essai', lat: 48.774333, lon: 2.009833 })
+    await setSetting('climatActive', true)
+    const { container } = render(<ClimatPage telecharger={async () => { throw new Error('ne doit pas être appelé') }} />)
+    const duree = await screen.findByRole('combobox', { name: /Période analysée/ })
+    expect(duree.value).toBe('30')
+    expect(screen.queryByText(/une seule saison atypique/)).toBeNull()
+    await user.selectOptions(duree, '10')
+    expect(await screen.findByText(/une seule saison atypique pèse lourd/)).toBeTruthy()
+    expect(screen.getByText(/Période : du 1er juillet \d{4} au 30 juin \d{4} \(10 saisons/)).toBeTruthy()
+    expect((await getSetting('climatChoix')).annees).toBe(10)
     await ok(container)
   })
 

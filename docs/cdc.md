@@ -549,6 +549,24 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   (geo.api.gouv.fr) ; les codes 975, 984 à 988 et 99, absents de cette API, ne sont pas
   proposés faute de nom sourcé. Contrôle sur l'extrait enregistré : Trappes 1995-2024,
   médiane 07/04, 1 année sur 5 au 17/04, extrême 07/05, 30 années de gel.
+- **2026-12-11 — Climat 3 : eau, sol, chaleur, tendance (F2.5, #28)** : méthodes validées
+  par le mainteneur. Pluie et ET0 : total de chaque mois complet (un jour manquant écarte
+  ce mois-là), médiane des années, différence calculée sur les valeurs affichées (au
+  dixième de mm). Sol (Open-Meteo seulement, couche 0-7 cm, moyenne du jour) : premier
+  jour entre le 1er janvier et le 30 juin où la **moyenne des 7 derniers jours** atteint la
+  température, moyenne des années, arrondie au jour suivant ; les années où elle est déjà
+  atteinte au 1er janvier ou jamais avant le 30 juin sont comptées à part ; seuils lus dans
+  la fiche de chaque plante (minimum de germination, bas de la plage optimale). Jours
+  chauds : Tmax ≥ 30 °C et ≥ 35 °C, moyenne par saison complète. Tendance : saisons
+  coupées **moitié / moitié** (15/15 sur 30 ans, 10/10 sur 20, 5/5 sur 10) ; les gelées y
+  sont comparées par leur **date moyenne** (une médiane exige plus de 15 années de gel).
+  Période de 10 ou 20 ans au choix, avec l'avertissement de §11. Besoin en eau (F1.5) :
+  bouton « Reprendre du climat du terrain » pour un mois choisi (mois en cours par
+  défaut) : ET0 = médiane du mois ÷ nombre de jours, pluie = médiane du mois ; le
+  jardinier corrige ensuite. Météo-France ne fournit ni ET0 ni température du sol : seule
+  la pluie est reprise. Contrôle sur la réponse enregistrée (Trappes arrondi, 1994-2024) :
+  avril, pluie 50,5 mm, ET0 73,3 mm ; sol à 10 °C le 2 avril en moyenne ; 5,2 jours par
+  an à 30 °C ou plus (9,7 à la station de Trappes : la grille lisse les extrêmes).
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
@@ -617,7 +635,7 @@ ne le voit pas. Un fond de vallée ferait l'inverse. D'où les règles ci-dessou
    - pluie et ET0 par mois (médiane), et leur différence : le déficit à couvrir par
      l'arrosage et ce que les toitures peuvent remplir ;
    - date moyenne où le sol atteint les températures de germination du catalogue
-     (Open-Meteo seulement) ;
+     (Open-Meteo seulement ; méthode en section 10, décision du 2026-12-11) ;
    - nombre de jours chauds par an (Tmax ≥ 30 °C et ≥ 35 °C) ;
    - comparaison des 15 premières et 15 dernières années (décalage des gelées, hausse
      des jours chauds) ;

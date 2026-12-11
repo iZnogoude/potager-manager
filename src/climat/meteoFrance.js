@@ -1,8 +1,9 @@
 // Source Météo-France : données climatologiques de base quotidiennes, par département
 // (data.gouv.fr, Licence Ouverte 2.0). Mesures de stations contrôlées.
 // Jeu lu le 2026-12-07 : https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes
-// Champs (Q_descriptif_champs_RR-T-Vent.csv) : TN = température minimale sous abri (°C) ;
-// code qualité QTN : 9 filtrée, 0 protégée, 1 validée, 2 douteuse en cours de vérification.
+// Champs (Q_descriptif_champs_RR-T-Vent.csv) : TN et TX = températures minimale et maximale
+// sous abri (°C), RR = hauteur de pluie du jour (mm) ; codes qualité QTN, QTX, QRR : 9 filtrée,
+// 0 protégée, 1 validée, 2 douteuse en cours de vérification. Ni ET0 ni température du sol.
 // Une valeur douteuse compte ici comme manquante. Module interne : passer par index.js.
 
 export const HOTE = 'meteofrance.s3.sbg.io.cloud.ovh.net'
@@ -13,7 +14,7 @@ export const ATTRIBUTION = {
   url: 'https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes',
   licence: 'Licence Ouverte 2.0',
   licenceUrl: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
-  modifications: 'Indicateurs calculés par Potager Manager à partir des températures minimales quotidiennes.',
+  modifications: 'Indicateurs calculés par Potager Manager à partir des températures et de la pluie quotidiennes.',
 }
 
 /** Listage des fichiers d'un département (seule information envoyée : son numéro). */
@@ -63,9 +64,12 @@ async function* lignes(flux) {
   if (reste) yield reste
 }
 
+// Colonne de valeur → colonne de qualité et champ de la station.
+const MESURES = [['TN', 'QTN', 'tmin'], ['TX', 'QTX', 'tmax'], ['RR', 'QRR', 'pluie']]
+
 /**
- * Stations des fichiers et leurs Tmin sur la période :
- * Map(numéro → { num, nom, lat, lon, altitude, tmin: Float32Array, NaN = manquant }).
+ * Stations des fichiers et leurs mesures sur la période :
+ * Map(numéro → { num, nom, lat, lon, altitude, tmin, tmax, pluie: Float32Array, NaN = manquant }).
  */
 export async function lireStations(flux, periode) {
   const debut = isoUtc(periode.debut)
@@ -84,12 +88,15 @@ export async function lireStations(flux, periode) {
       if (!s) {
         s = {
           num: c[col.NUM_POSTE], nom: c[col.NOM_USUEL], lat: Number(c[col.LAT]), lon: Number(c[col.LON]),
-          altitude: c[col.ALTI] === '' ? null : Number(c[col.ALTI]), tmin: new Float32Array(n).fill(NaN),
+          altitude: c[col.ALTI] === '' ? null : Number(c[col.ALTI]),
+          ...Object.fromEntries(MESURES.map(([, , champ]) => [champ, new Float32Array(n).fill(NaN)])),
         }
         stations.set(s.num, s)
       }
-      const tn = c[col.TN]
-      if (tn !== '' && c[col.QTN] !== '2') s.tmin[i] = Number(tn)
+      for (const [valeur, qualite, champ] of MESURES) {
+        const v = c[col[valeur]]
+        if (v !== '' && v !== undefined && c[col[qualite]] !== '2') s[champ][i] = Number(v)
+      }
     }
   }
   return stations
@@ -117,11 +124,17 @@ export function stationLaPlusProche(stations, position) {
   return { ...triees[k], ecartees: triees.slice(0, k).map(t => t.station) }
 }
 
-/** Série quotidienne d'une station, au format des indicateurs : [{ date, tmin }]. */
+const dixieme = v => (Number.isFinite(v) ? Math.round(v * 10) / 10 : null)
+
+/** Série quotidienne d'une station, au format des indicateurs ; pas d'ET0 ni de sol. */
 export function joursDeStation(station, periode) {
   const debut = isoUtc(periode.debut)
   return Array.from(station.tmin, (t, i) => ({
     date: new Date(debut + i * JOUR_MS).toISOString().slice(0, 10),
-    tmin: Number.isFinite(t) ? Math.round(t * 10) / 10 : null,
+    tmin: dixieme(t),
+    tmax: dixieme(station.tmax[i]),
+    pluie: dixieme(station.pluie[i]),
+    et0: null,
+    sol: null,
   }))
 }

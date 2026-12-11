@@ -73,7 +73,7 @@ describe('zéro requête sans fonction réseau activée', () => {
     await screen.findByRole('alert')
     // une seule requête, vers l'hôte déclaré, avec seulement la position arrondie et la période
     expect(appels).toHaveLength(1)
-    expect(appels[0]).toMatch(/^fetch https:\/\/archive-api\.open-meteo\.com\/v1\/archive\?latitude=45\.1&longitude=2&start_date=\d{4}-07-01&end_date=\d{4}-06-30&daily=temperature_2m_min&timezone=auto$/)
+    expect(appels[0]).toMatch(/^fetch https:\/\/archive-api\.open-meteo\.com\/v1\/archive\?latitude=45\.1&longitude=2&start_date=\d{4}-07-01&end_date=\d{4}-06-30&daily=temperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_temperature_0_to_7cm_mean&timezone=auto$/)
   })
   it('climat, station Météo-France (F2.5) : rien avant le clic ; ensuite seul le numéro de département part', async () => {
     await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0, lat: 45.123456, lon: 1.987654 })

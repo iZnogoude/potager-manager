@@ -1,5 +1,5 @@
 // Besoin en eau, autonomie des cuves et remplissage par les toitures (CDC F1.5).
-// ET0 et pluie sont saisies à la main en attendant le climat du terrain (F2.5).
+// ET0 et pluie : saisies à la main, ou reprises d'un mois du climat du terrain (F2.5, #28).
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../AppContext'
@@ -7,6 +7,8 @@ import { db, getSetting, setSetting } from '../../db/database'
 import { besoinPlanche, autonomieCuves, remplissageToiture, STADES } from '../../hydraulique'
 import { sourceDe, niveauDe } from '../../catalogue/catalogue'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
+import { derniereAnalyse, eauProposee } from '../../climat'
+import { MOIS } from '../../gel'
 
 const nombre = (v, decimales = 0) => v.toLocaleString('fr-FR', { maximumFractionDigits: decimales })
 
@@ -43,6 +45,36 @@ function ChampEnregistre({ libelle, borne, valeur, onEnregistrer, nomBouton }) {
   )
 }
 
+const SOURCES_CLIMAT = { 'open-meteo': 'Open-Meteo', 'meteo-france': 'station Météo-France' }
+
+/** Reprise de l'ET0 et de la pluie d'un mois du climat du terrain : le jardinier choisit et valide. */
+function RepriseClimat({ meteo, onReprendre }) {
+  const analyse = useLiveQuery(derniereAnalyse, [], null)
+  const [mois, setMois] = useState(() => new Date().getMonth() + 1)
+  if (!analyse?.eau) {
+    return <p className="muted small">Pas encore de climat du terrain analysé : ET0 et pluie se saisissent à la main (ou lancez l&apos;analyse dans Climat du terrain).</p>
+  }
+  const o = meteo.origine
+  return (
+    <div className="eau-champ">
+      <label>Mois du climat à reprendre
+        <select value={mois} onChange={e => setMois(Number(e.target.value))}>
+          {MOIS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+        </select>
+      </label>
+      <button type="button" className="btn-secondary small" onClick={() => onReprendre(eauProposee(analyse, mois), analyse)}>
+        Reprendre du climat du terrain
+      </button>
+      {o && (
+        <p className="muted small">
+          Repris du climat du terrain : {MOIS[o.mois - 1]}, 1 année sur 2 ({SOURCES_CLIMAT[o.source] ?? o.source}, {o.saisons} ans)
+          {o.sansEt0 && ' ; ET0 non disponible avec cette source, à saisir'}. Vous pouvez corriger les valeurs.
+        </p>
+      )}
+    </div>
+  )
+}
+
 export default function BesoinEau() {
   const { planches, cuves, connexions, reloadTerrain } = useApp()
   const saison = new Date().getFullYear()
@@ -50,7 +82,16 @@ export default function BesoinEau() {
   const plantes = useLiveQuery(() => db.plantes.toArray(), [], [])
   const meteo = useLiveQuery(() => getSetting('besoinEau'), []) ?? { et0MmJour: null, pluieMm: null }
 
-  const enregistrerMeteo = (champ, valeur) => setSetting('besoinEau', { ...meteo, [champ]: valeur })
+  // une valeur corrigée à la main n'est plus celle du climat
+  const enregistrerMeteo = (champ, valeur) => setSetting('besoinEau', { ...meteo, [champ]: valeur, origine: null })
+  function reprendreClimat(propose, analyse) {
+    if (!propose) return
+    return setSetting('besoinEau', {
+      et0MmJour: propose.et0MmJour ?? meteo.et0MmJour,
+      pluieMm: propose.pluieMm ?? meteo.pluieMm,
+      origine: { mois: propose.mois, source: analyse.source, saisons: analyse.periode?.saisons ?? null, sansEt0: propose.et0MmJour === null },
+    })
+  }
   const choisirStade = (id, stade) => db.cultures.update(id, { stade: stade || null })
   async function enregistrerToiture(id, surfaceToitureM2) {
     await db.cuves.update(id, { surfaceToitureM2 })
@@ -72,10 +113,11 @@ export default function BesoinEau() {
     <>
       <section className="eau-section" aria-labelledby="titre-besoin">
         <h3 id="titre-besoin">Besoin en eau des planches</h3>
+        <RepriseClimat meteo={meteo} onReprendre={reprendreClimat} />
         <ChampEnregistre key={`et0-${meteo.et0MmJour}`} libelle="ET0 : évapotranspiration de référence (mm par jour)" borne={BORNES.et0MmJour}
           valeur={meteo.et0MmJour} onEnregistrer={v => enregistrerMeteo('et0MmJour', v)} nomBouton="Enregistrer l'ET0" />
         <p className="muted small">
-          Donnée météo de la saison en cours, à saisir. Besoin = Kc × ET0 × surface, 1 mm sur 1 m² = 1 L.{' '}
+          Donnée météo de la saison en cours : à saisir, ou reprise du climat du terrain (médiane du mois ÷ nombre de jours). Besoin = Kc × ET0 × surface, 1 mm sur 1 m² = 1 L.{' '}
           <span className={`niveau-badge niveau-${fao.niveau}`} title={niveau.sens}>{niveau.libelle}</span>{' '}
           <a href={fao.url} target="_blank" rel="noreferrer">{fao.court}</a> : cultures bien conduites en climat
           subhumide, à ajuster en climat sec ou venté.
