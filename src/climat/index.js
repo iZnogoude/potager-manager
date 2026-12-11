@@ -11,6 +11,7 @@ import { indicateursGel } from './gelees.js'
 import { indicateursEau, indicateursSol, indicateursChaleur, comparaisonMoities, eauDuMois } from './indicateurs.js'
 import { HOTE, ATTRIBUTION, urlOpenMeteo, lireReponseOpenMeteo } from './openMeteo.js'
 import * as mf from './meteoFrance.js'
+import * as proj from './projections.js'
 import DEPARTEMENTS from '../data/departements-meteo-france.json'
 
 export { ANNEES_GEL_MIN } from './gelees.js'
@@ -161,3 +162,28 @@ export function solPourTemperature(analyse, temperatureC) {
   if (typeof temperatureC !== 'number' || !Number.isFinite(temperatureC)) return null
   return analyse?.sol?.parSeuil?.[String(Math.max(0, Math.ceil(temperatureC)))] ?? null
 }
+
+// ─── Projections de jours très chauds (Climadiag, #29) ────────────────────────
+// Gardées à part des analyses d'historique (réglage `climatProjections`).
+
+export const ATTRIBUTION_PROJECTIONS = proj.ATTRIBUTION
+export const HOTE_PROJECTIONS = proj.HOTE
+export const LETTRES_MIN_COMMUNE = 2
+
+const obtenirJson = async (telecharger, url) => (await obtenir(telecharger, url)).json()
+
+/** Communes dont le nom contient `nom` : [{ code, nom }] (20 au plus). Seul `nom` part. */
+export async function chercherCommunes(nom, { telecharger = url => fetch(url) } = {}) {
+  const cherche = String(nom ?? '').trim()
+  if (cherche.length < LETTRES_MIN_COMMUNE) throw new Error(`Saisir au moins ${LETTRES_MIN_COMMUNE} lettres du nom de la commune.`)
+  return proj.lireCommunes(await obtenirJson(telecharger, proj.urlRechercheCommune(cherche)))
+}
+
+/** → { commune, reference, horizons: [{ annee, basse, mediane, haute }], obtenuLe } */
+export async function obtenirProjections(commune, { telecharger = url => fetch(url), maintenant = new Date() } = {}) {
+  const reponse = await obtenirJson(telecharger, proj.urlProjections(commune.code))
+  return { commune: { code: commune.code, nom: commune.nom }, ...proj.lireProjectionsCommune(reponse), obtenuLe: maintenant.toISOString() }
+}
+
+export const enregistrerProjections = p => setSetting('climatProjections', p)
+export const lireProjections = async () => (await getSetting('climatProjections')) ?? null

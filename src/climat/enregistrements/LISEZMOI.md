@@ -33,3 +33,13 @@ Les tests rejouent de vraies réponses, sans réseau.
   (78486002, incomplète). Recompressé en gzip.
 - Données : Météo-France, Licence Ouverte 2.0
   (https://www.data.gouv.fr/pages/legal/licences/etalab-2-0).
+
+## `climadiag-recherche-trappes.json` et `climadiag-78621.json`
+
+- Enregistrés le 2026-12-11 (#29), tels que l'application les demande :
+  `https://tabular-api.data.gouv.fr/api/resources/cb689d5a-2cb5-4bf7-9585-825f77534da8/data/`
+  avec `libelle_commune__contains=trappes&date_mesure__exact=2005-01-01&page_size=20`, puis
+  `geocode_commune__exact=78621&page_size=20`.
+- Réponses non modifiées.
+- Données : Météo-France, Climadiag Commune, jeu « Nombre annuel de jours très chauds »
+  publié par Ecolab, Licence Ouverte (https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds).

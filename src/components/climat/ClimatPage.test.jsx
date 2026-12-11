@@ -8,6 +8,8 @@ import { db, setSetting, getSetting } from '../../db/database'
 import { violations } from '../../a11y/axe'
 const ok = async c => expect(await violations(c)).toEqual([])
 import enregistrement from '../../climat/enregistrements/open-meteo-48.8-2.0-1994-2024.json'
+import climadiagRecherche from '../../climat/enregistrements/climadiag-recherche-trappes.json'
+import climadiagTrappes from '../../climat/enregistrements/climadiag-78621.json'
 import listeQ78 from '../../climat/enregistrements/meteo-france-liste-Q_78.xml?raw'
 
 
@@ -147,5 +149,44 @@ describe('page Climat du terrain', () => {
     await user.click(await screen.findByRole('button', { name: "Lancer l'analyse" }))
     expect((await screen.findByRole('alert')).textContent).toMatch(/Analyse impossible.*Too many requests/)
     expect(await db.climat.count()).toBe(0)
+  })
+})
+
+describe('projections de jours très chauds (#29)', () => {
+  it('à part de l’historique : commune choisie, fourchettes, attribution ; rien ne part sans autorisation', async () => {
+    const user = userEvent.setup()
+    const appels = []
+    const telecharger = async url => {
+      appels.push(url)
+      return Response.json(url.includes('libelle_commune') ? climadiagRecherche : climadiagTrappes)
+    }
+    const { container } = render(<ClimatPage telecharger={telecharger} />)
+    const champ = await screen.findByRole('textbox', { name: /Nom de la commune/ })
+    expect(screen.getByRole('button', { name: 'Chercher la commune' }).disabled).toBe(true)
+
+    await user.click(screen.getByRole('checkbox', { name: /Autoriser la connexion/ }))
+    expect(screen.getByText('tabular-api.data.gouv.fr')).toBeTruthy()
+    await user.type(champ, 'trappes')
+    await user.click(screen.getByRole('button', { name: 'Chercher la commune' }))
+    await user.click(await screen.findByRole('button', { name: 'Trappes (78)' }))
+
+    const table = await screen.findByRole('table', { name: /jours à 35 °C ou plus par an à Trappes/ })
+    const ligne = nom => within(table).getByRole('rowheader', { name: nom }).closest('tr').textContent
+    expect(ligne('Référence (1976-2005)')).toMatch(/0/)
+    expect(ligne('Horizon 2050')).toBe('Horizon 2050134')
+    expect(ligne('Horizon 2100')).toBe('Horizon 2100368')
+    expect(screen.getByRole('link', { name: /Climadiag Commune/ })).toBeTruthy()
+    expect(appels).toHaveLength(2)
+    expect((await getSetting('climatProjections')).commune.code).toBe('78621')
+    await ok(container)
+  })
+
+  it('commune introuvable : le dire', async () => {
+    const user = userEvent.setup()
+    await setSetting('climatActive', true)
+    render(<ClimatPage telecharger={async () => Response.json({ data: [] })} />)
+    await user.type(await screen.findByRole('textbox', { name: /Nom de la commune/ }), 'zzz')
+    await user.click(screen.getByRole('button', { name: 'Chercher la commune' }))
+    expect(await screen.findByText(/Aucune commune trouvée/)).toBeTruthy()
   })
 })

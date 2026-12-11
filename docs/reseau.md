@@ -21,8 +21,8 @@ cadrage.
 
 ## Destinations réseau possibles
 
-Deux sont actives, pour le climat du terrain : l'historique Open-Meteo et les fichiers
-quotidiens de Météo-France. Sans elles, l'application reste complète et entièrement hors
+Trois sont actives, pour le climat du terrain : l'historique Open-Meteo, les fichiers
+quotidiens de Météo-France et les projections Climadiag. Sans elles, l'application reste complète et entièrement hors
 ligne. Chaque fonction ci-dessous est
 **facultative, désactivée par défaut**, et dit à l'écran ce qui part et vers qui avant
 d'agir.
@@ -32,7 +32,8 @@ d'agir.
 | `carte-osm` | Carte (F2.1) | OpenStreetMap, tuiles de carte | Les tuiles de la zone regardée, plus l'adresse IP et l'agent navigateur comme pour toute image web | prévu |
 | `climat-open-meteo` | Climat du terrain (F2.5) | Open-Meteo, API historique, `https://archive-api.open-meteo.com` | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée, plus l'adresse IP et l'agent navigateur comme pour toute requête web ; une requête par analyse lancée par le jardinier | **actif** |
 | `meteo-open-meteo` | Météo à venir (F2.3) | Open-Meteo, API de prévisions | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) | prévu |
-| `climat-meteo-france` | Climat du terrain, station Météo-France (F2.5) ; projections plus tard | Météo-France, fichiers publiés sur data.gouv.fr, `https://meteofrance.s3.sbg.io.cloud.ovh.net` | Le numéro du département choisi (listage de ses fichiers, puis fichiers de la période, plusieurs mégaoctets), plus l'adresse IP et l'agent navigateur ; aucune coordonnée, la station la plus proche est choisie sur l'appareil | **actif** |
+| `climat-meteo-france` | Climat du terrain, station Météo-France (F2.5) | Météo-France, fichiers publiés sur data.gouv.fr, `https://meteofrance.s3.sbg.io.cloud.ovh.net` | Le numéro du département choisi (listage de ses fichiers, puis fichiers de la période, plusieurs mégaoctets), plus l'adresse IP et l'agent navigateur ; aucune coordonnée, la station la plus proche est choisie sur l'appareil | **actif** |
+| `projections-climadiag` | Projections de jours très chauds (F2.5) | data.gouv.fr, API tabulaire, `https://tabular-api.data.gouv.fr` | Le nom de commune saisi, puis le code de la commune choisie, plus l'adresse IP et l'agent navigateur ; aucune coordonnée | **actif** |
 | `restrictions-eau` | Restrictions d'eau (F2.8) | VigiEau (État) | Le code commune ou les coordonnées du terrain | prévu |
 
 « Actif » : l'hôte est ouvert dans la CSP, et seulement lui. La fonction reste désactivée
