@@ -23,6 +23,7 @@ export const TRAQUEURS = [
 export const ADRESSES_INERTES = [
   'www.w3.org', // espaces de noms SVG / XML
   'react.dev', // lien dans les messages d'erreur de React
+  'leafletjs.com', // lien du bandeau d'attribution de Leaflet, désactivé (attributionControl: false) : jamais affiché ni chargé
   'bit.ly', 'tinyurl.com', // liens dans les messages d'erreur de Workbox et de Dexie
 ]
 

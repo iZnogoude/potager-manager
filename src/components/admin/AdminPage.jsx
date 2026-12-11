@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../AppContext'
 import { supprimerConnexionsDe } from '../../db/connexions'
 import { db, setSetting } from '../../db/database'
@@ -8,11 +9,15 @@ import TabPlantes from './TabPlantes'
 import SectionGel from '../gel/SectionGel'
 import SectionVoisinage from './SectionVoisinage'
 import SectionRotation from './SectionRotation'
+import { lireCarteActive, activerCarte, HOTE_TUILES, capHautDuPlan } from '../../carte'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
   Plus, Trash2, Check, RefreshCw, Archive, Handshake
 } from 'lucide-react'
+
+// La carte (Leaflet) n'est chargée que si le jardinier l'active
+const CarteTerrain = lazy(() => import('../carte/CarteTerrain'))
 
 // ─── Onglet Terrain (réouvre le wizard partiel) ──────────────────────────────
 function TabTerrain({ terrain, onUpdate, resetWizard }) {
@@ -25,6 +30,13 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
   const [nord, setNord] = useState(terrain?.nord ?? 0)
   const [saved, setSaved] = useState(false)
   const [erreur, setErreur] = useState('')
+  const carteActive = useLiveQuery(lireCarteActive, [], false)
+
+  // position choisie sur la carte : remplit les champs, enregistrée avec le bouton Enregistrer
+  function placerSurCarte(p) {
+    setLat(String(p.lat))
+    setLng(String(p.lon))
+  }
 
   async function save() {
     if (!nom.trim()) { setErreur('Nom du jardin : saisir un nom.'); return }
@@ -82,6 +94,30 @@ function TabTerrain({ terrain, onUpdate, resetWizard }) {
             <input type="number" value={alt} onChange={e => setAlt(e.target.value)} />
           </label>
         </div>
+        <h4>Carte (facultative)</h4>
+        <label className="toggle-label">
+          <input type="checkbox" checked={carteActive} onChange={e => activerCarte(e.target.checked)} />
+          Afficher la carte OpenStreetMap pour placer le terrain (télécharge ses tuiles depuis un serveur en ligne)
+        </label>
+        {carteActive && (
+          <>
+            <div className="info-badge small">
+              <p>Tant que la carte est affichée, votre navigateur télécharge ses tuiles depuis{' '}
+                <code>{HOTE_TUILES.replace('https://', '')}</code> (OpenStreetMap) : cela révèle la zone regardée,
+                votre adresse IP et le nom de votre navigateur.</p>
+              <p>Le nom du jardin, le plan et les cultures ne partent pas. Décochez pour fermer la carte ;
+                le reste de l&apos;application fonctionne sans elle et sans réseau.</p>
+            </div>
+            <Suspense fallback={<p className="muted small">Chargement de la carte…</p>}>
+              <CarteTerrain lat={lat} lon={lng} nord={Number(nord)} onPosition={placerSurCarte} />
+            </Suspense>
+            <p className="small muted">
+              Cliquez sur la carte ou déplacez le repère pour remplir latitude et longitude, puis
+              enregistrez. Le haut du plan regarde actuellement vers le cap {capHautDuPlan(nord)}° ;
+              réglez l&apos;angle Nord ci-dessous pour l&apos;aligner sur votre terrain.
+            </p>
+          </>
+        )}
         <h4>Orientation</h4>
         <label>Angle Nord (°)
           <div className="north-row">
