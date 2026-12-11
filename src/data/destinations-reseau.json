@@ -42,7 +42,7 @@
     },
     {
       "id": "climat-meteo-france",
-      "fonction": "Climat du terrain (station Météo-France) et projections",
+      "fonction": "Climat du terrain (station Météo-France)",
       "cdc": "F2.5",
       "service": "Météo-France, fichiers publiés sur data.gouv.fr (stockage meteofrance.s3.sbg.io.cloud.ovh.net)",
       "directive": "connect-src",
@@ -55,6 +55,25 @@
       "credit": {
         "texte": "Données météo : Météo-France, données climatologiques de base quotidiennes (data.gouv.fr)",
         "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes",
+        "licence": "Licence Ouverte 2.0",
+        "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+      }
+    },
+    {
+      "id": "projections-climadiag",
+      "fonction": "Projections de jours très chauds (Climadiag)",
+      "cdc": "F2.5",
+      "service": "data.gouv.fr, API tabulaire (Météo-France, Climadiag Commune)",
+      "directive": "connect-src",
+      "hotes": [
+        "https://tabular-api.data.gouv.fr"
+      ],
+      "envoye": "Le nom de commune saisi, puis le code de la commune choisie, plus l'adresse IP et l'agent navigateur comme pour toute requête web ; aucune coordonnée.",
+      "statut": "actif",
+      "documentation": "https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds",
+      "credit": {
+        "texte": "Projections : Météo-France, Climadiag Commune (jeu « Nombre annuel de jours très chauds », data.gouv.fr)",
+        "url": "https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds",
         "licence": "Licence Ouverte 2.0",
         "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
       }

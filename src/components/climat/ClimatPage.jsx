@@ -7,6 +7,7 @@ import {
   lireChoixClimat, enregistrerChoixClimat, ATTRIBUTIONS, ANNEES_GEL_MIN, DEPARTEMENTS_METEO_FRANCE,
   ANNEES_POSSIBLES, ANNEES_PAR_DEFAUT, solPourTemperature,
 } from '../../climat'
+import Projections from './Projections'
 import { db } from '../../db/database'
 import { formaterJourMois, lireGelEnregistre, enregistrerGel, dateGelRetenue, RISQUES, MOIS } from '../../gel'
 
@@ -488,6 +489,8 @@ export default function ClimatPage({ onCorrigerGel, telecharger = url => fetch(u
       {analyse
         ? <><Resultats analyse={analyse} /><Reprise analyse={analyse} onCorriger={onCorrigerGel} /></>
         : <p className="panel-empty">Aucune analyse enregistrée.</p>}
+
+      <Projections active={active} telecharger={telecharger} />
     </div>
   )
 }

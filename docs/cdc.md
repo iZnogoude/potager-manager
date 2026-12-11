@@ -568,6 +568,13 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   avril, pluie 50,5 mm, ET0 73,3 mm ; sol à 10 °C le 2 avril en moyenne ; 5,2 jours par
   an à 30 °C ou plus (9,7 à la station de Trappes : la grille lisse les extrêmes).
 
+- **2026-12-11 — Climat 4 : projections (F2.5, #29)** : découpage par commune vérifié, seuil
+  de 35 °C dans l'Hexagone. Le jardinier cherche sa commune par son nom (aucune coordonnée
+  envoyée) ; l'API tabulaire de data.gouv.fr évite de télécharger le fichier de toutes les
+  communes. Gardées sur l'appareil (réglage `climatProjections`, inclus dans l'export), sans
+  changement de schéma. Le producteur signale l'indicateur « en cours de revue » : l'écran
+  le dit.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?
@@ -639,12 +646,11 @@ ne le voit pas. Un fond de vallée ferait l'inverse. D'où les règles ci-dessou
    - nombre de jours chauds par an (Tmax ≥ 30 °C et ≥ 35 °C) ;
    - comparaison des 15 premières et 15 dernières années (décalage des gelées, hausse
      des jours chauds) ;
-   - en option, **projections** : Météo-France publie sur data.gouv.fr (Climadiag,
-     Licence Ouverte) des indicateurs futurs, dont le « nombre annuel de jours très
-     chauds » de 2005 à 2100 (seuil exact à lire dans la fiche du jeu). Seul un
-     découpage par intercommunalité a été trouvé le 06/12/2026 ; un découpage par
-     commune reste à vérifier. Affichées à part, avec leurs fourchettes (basse,
-     médiane, haute), jamais mêlées à l'historique.
+   - en option, **projections** du « nombre annuel de jours très chauds » (Météo-France,
+     Climadiag Commune, data.gouv.fr, Licence Ouverte) : par commune, 35 °C ou plus dans
+     l'Hexagone (seuil différent outre-mer), référence 1976-2005 puis horizons 2030, 2050
+     et 2100 (TRACC). Affichées à part, avec leurs fourchettes (basse, médiane, haute),
+     jamais mêlées à l'historique.
 5. **Hors ligne ensuite** : seuls les indicateurs sont gardés (table `climat` : source,
    coordonnées arrondies, période, date du calcul, résultats), inclus dans l'export
    JSON. Les données brutes ne sont pas conservées. Recalcul à la demande.
