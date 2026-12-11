@@ -2,7 +2,7 @@
 // Vérification axe-core de tous les écrans hors plan (CDC §5 Accessibilité, #37).
 // RÈGLE : tout écran ajouté à l'application doit être ajouté ici (voir CONTRIBUTING.md).
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { render, screen, cleanup, waitFor } from '@testing-library/react'
+import { render, screen, cleanup, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { db, setSetting } from '../db/database'
@@ -72,6 +72,27 @@ describe('plan (hors canvas) : barre d’outils et panneau de droite', () => {
     await ok(container)
     await u.click(screen.getByRole('button', { name: /Filtres/ }))
     await ok(container)
+  })
+  it('ombres portées : réglage date et heure, sans puis avec position', async () => {
+    await terrainPret()
+    const { container, u } = await ouvrir()
+    await u.click(await screen.findByRole('button', { name: /Filtres/ }))
+    await u.click(screen.getByRole('button', { name: /Ombres portées/ }))
+    const reglage = await screen.findByRole('region', { name: 'Ombres portées' })
+    expect(reglage.textContent).toMatch(/Renseignez la position du terrain/)
+    await ok(container)
+    cleanup()
+    await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0, lat: 45, lon: 0 })
+    const second = await ouvrir()
+    await second.u.click(await screen.findByRole('button', { name: /Filtres/ }))
+    await second.u.click(screen.getByRole('button', { name: /Ombres portées/ }))
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2025-06-21' } })
+    fireEvent.change(screen.getByLabelText(/Heure/), { target: { value: '0' } })
+    expect(screen.getByText(/Soleil couché/)).toBeTruthy()
+    fireEvent.change(screen.getByLabelText(/Heure/), { target: { value: '720' } })
+    expect(screen.getByRole('region', { name: 'Ombres portées' }).textContent).toMatch(/Soleil à \d+° au-dessus de l’horizon/)
+    expect(screen.getByText('12:00')).toBeTruthy()
+    await ok(second.container)
   })
   it('éditeur de planche (tous les onglets)', async () => {
     await terrainPret()

@@ -4,6 +4,8 @@ import { db } from '../../db/database'
 import { cadrerTerrain, centreDeLaVue, ECHELLE_MIN, ECHELLE_MAX } from '../../plan/vue'
 import { RAYON_DEFAUT_M } from '../../zones'
 import { dessinerSecteurs } from './dessinSecteurs'
+import { ombresPortees } from '../../ombres'
+import ReglageOmbres from './ReglageOmbres'
 
 // ─── Couleurs ─────────────────────────────────────────────────────────────────
 const C = {
@@ -52,7 +54,7 @@ export default function GardenCanvas() {
 
   const {
     terrain, niveaux, planches, arbres, cuves, poulailler, secteurs,
-    selectedObj, selectObject, filterVisible, reloadTerrain,
+    selectedObj, selectObject, filterVisible, reloadTerrain, momentOmbres,
     transform, setTransform, vueRef,  // le zoom affiché vient du contexte : une seule valeur
   } = useApp()
 
@@ -63,7 +65,7 @@ export default function GardenCanvas() {
   // ou le rechargement redessinait l'objet à son ancienne place (clignotement).
   const deplacement = useRef(null)
   dataRef.current = avecDeplacement(
-    { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible },
+    { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible, momentOmbres },
     deplacement.current,
   )
 
@@ -100,7 +102,7 @@ export default function GardenCanvas() {
     const ctx = canvas.getContext('2d')
     const W = canvas.width, H = canvas.height
     const { tx, ty, scale } = tr.current
-    const { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible } = dataRef.current
+    const { terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible, momentOmbres } = dataRef.current
     const terrainH = (terrain?.largeur || 100) * 100
     const terrainW = (terrain?.longueur || 100) * 100
 
@@ -183,6 +185,25 @@ export default function GardenCanvas() {
         ctx.fillStyle = BADGE[p.connexion] || BADGE.nonconn
         ctx.beginPath(); ctx.arc(p.x + pw - 8/scale, cy + 8/scale, br, 0, Math.PI*2); ctx.fill()
       })
+    }
+
+    // ── Ombres portées (F2.2), sous les arbres ──────────────────────────────────
+    if (filterVisible?.ombres && momentOmbres) {
+      const { ombres } = ombresPortees({ terrain, arbres, date: momentOmbres })
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'
+      ctx.strokeStyle = 'rgba(0,0,0,0.45)'
+      for (const o of ombres) {
+        // Plan y vers le haut → canevas y vers le bas : l'angle change de signe
+        const angle = Math.atan2(-o.direction.y, o.direction.x)
+        ctx.beginPath()
+        ctx.ellipse(o.centre.x, terrainH - o.centre.y, o.demiLongueur, o.demiLargeur, angle, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.lineWidth = 4 / scale
+        ctx.beginPath()
+        ctx.moveTo(o.pied.x, terrainH - o.pied.y)
+        ctx.lineTo(o.centre.x, terrainH - o.centre.y)
+        ctx.stroke()
+      }
     }
 
     // ── Arbres ────────────────────────────────────────────────────────────────
@@ -382,7 +403,7 @@ export default function GardenCanvas() {
 
   // Redraw quand les données changent
   useEffect(() => { cadrerSiBesoin(); draw() }, [
-    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible
+    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible, momentOmbres
   ])
 
   // ─── Hit test (coordonnées terrain, Y vers le haut) ───────────────────────────
@@ -575,6 +596,7 @@ export default function GardenCanvas() {
         onWheel={onWheel}
         onContextMenu={e => e.preventDefault()}
       />
+      {filterVisible?.ombres && <ReglageOmbres />}
       <div className="canvas-statusbar">
         X: {status.x} cm &nbsp;|&nbsp; Y: {status.y} cm
         &nbsp;|&nbsp; Zoom: {transform ? Math.round(transform.scale * 100) : ''}%
