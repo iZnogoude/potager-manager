@@ -6,6 +6,7 @@ import { TYPES_MATERIEL, typeMateriel, formaterPlage } from '../../catalogue/mat
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
 import SOURCES from '../../data/sources.json'
 import BesoinEau from './BesoinEau'
+import RestrictionsEau from './RestrictionsEau'
 import { Droplets, Plus, Zap, AlertTriangle, Check, Trash2, Save } from 'lucide-react'
 
 const nomType = cle => typeMateriel(cle)?.nom ?? cle ?? 'Autre'
@@ -316,6 +317,8 @@ export default function ArrosagePage() {
           <li>Le minimum de pression d'un matériel dépend de sa fiche fabricant : saisissez-le pour que le contrôle le compare.</li>
         </ul>
       </div>
+
+      <RestrictionsEau />
     </div>
   )
 }

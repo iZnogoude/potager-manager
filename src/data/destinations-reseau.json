@@ -93,9 +93,18 @@
       "cdc": "F2.8",
       "service": "VigiEau (État)",
       "directive": "connect-src",
-      "hotes": [],
-      "envoye": "Le code commune ou les coordonnées du terrain.",
-      "statut": "prevu"
+      "hotes": [
+        "https://api.vigieau.gouv.fr"
+      ],
+      "envoye": "Le code de la commune choisie, ou, à la demande seulement quand la commune a plusieurs zones, les coordonnées du terrain au millième de degré (environ 100 m), plus l'adresse IP et l'agent navigateur. Le nom de commune saisi part vers data.gouv.fr (même recherche que les projections).",
+      "statut": "actif",
+      "documentation": "https://github.com/MTES-MCT/vigieau-api",
+      "credit": {
+        "texte": "Restrictions d’eau : VigiEau, ministère de la Transition écologique",
+        "url": "https://vigieau.gouv.fr",
+        "licence": "Licence Ouverte 2.0",
+        "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+      }
     }
   ]
 }
