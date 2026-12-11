@@ -36,9 +36,18 @@
       "cdc": "F2.3",
       "service": "Open-Meteo, API de prévisions",
       "directive": "connect-src",
-      "hotes": [],
-      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km).",
-      "statut": "prevu"
+      "hotes": [
+        "https://api.open-meteo.com"
+      ],
+      "envoye": "Les coordonnées du terrain arrondies à 0,1° (environ 10 km), plus l'adresse IP et l'agent navigateur comme pour toute requête web ; une requête à chaque ouverture de la page et à chaque actualisation, tant que la fonction est activée.",
+      "statut": "actif",
+      "documentation": "https://open-meteo.com/en/docs",
+      "credit": {
+        "texte": "Prévisions : Open-Meteo.com",
+        "url": "https://open-meteo.com/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "climat-meteo-france",

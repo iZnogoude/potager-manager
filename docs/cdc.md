@@ -575,6 +575,13 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   changement de schéma. Le producteur signale l'indicateur « en cours de revue » : l'écran
   le dit.
 
+- **2026-12-11 — Météo à venir (F2.3, #30)** : page « Météo à venir », désactivée par défaut,
+  prévisions Open-Meteo à 7 jours demandées à l'ouverture de la page une fois activée. Alertes :
+  gel (Tmin ≤ 0 °C), chaleur (Tmax ≥ 32 °C, seuil d'ombrage UC Master Gardeners, choisi par le
+  mainteneur ; ce n'est pas la définition officielle de la canicule), fortes pluies (≥ 20 mm
+  par jour, Météo-France Climadiag, métropole). Les alertes de chaleur renvoient aux conseils
+  chaleur et sécheresse. Dernière prévision gardée sur l'appareil, sans changement de schéma.
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?

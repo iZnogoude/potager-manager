@@ -379,6 +379,15 @@ describe('page Climat du terrain', () => {
   })
 })
 
+describe('page Météo à venir', () => {
+  it('depuis la barre d’outils, désactivée', async () => {
+    await terrainPret()
+    const { container } = await ouvrir('Météo à venir')
+    await screen.findByRole('checkbox', { name: /Autoriser les prévisions/ })
+    await ok(container)
+  })
+})
+
 describe('page Créer mon potager', () => {
   it('étapes, plants, liste de courses et matériel passent axe ; une planche s’ouvre sur le plan', async () => {
     await terrainPret()

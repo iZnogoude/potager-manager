@@ -1,0 +1,6 @@
+{
+  "_lu": "Seuils des alertes de la météo à venir (CDC F2.3, #30), choisis par le mainteneur le 2026-12-11.",
+  "gel": { "valeur": 0, "texte": "température minimale de 0 °C ou moins, comme pour le climat du terrain" },
+  "chaleur": { "valeur": 32, "texte": "température maximale de 32 °C ou plus, seuil à partir duquel ombrer les légumes", "source": "ucmg-sonoma" },
+  "pluie": { "valeur": 20, "texte": "20 mm ou plus dans la journée, seuil des « fortes précipitations » en métropole", "source": "climadiag-precipitations" }
+}

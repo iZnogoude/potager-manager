@@ -51,7 +51,7 @@ export default function ChaleurPage() {
       <h2>Chaleur et sécheresse</h2>
       <p className="muted small">
         Gestes de protection pendant les fortes chaleurs, chacun avec son niveau de preuve et ses
-        sources. Les alertes canicule de la météo à venir s&apos;appuieront sur ces conseils.
+        sources. Les alertes de chaleur de la page « Météo à venir » renvoient ici.
       </p>
 
       {THEMES_CHALEUR.map(t => (

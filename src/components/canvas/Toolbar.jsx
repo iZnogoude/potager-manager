@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -167,6 +167,15 @@ export default function Toolbar() {
           aria-current={page === 'climat' ? 'page' : undefined}
         >
           <CloudSun size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'meteo' ? 'active' : ''}`}
+          onClick={() => setPage('meteo')}
+          title="Météo à venir"
+          aria-label="Météo à venir"
+          aria-current={page === 'meteo' ? 'page' : undefined}
+        >
+          <CloudRain size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'chaleur' ? 'active' : ''}`}
