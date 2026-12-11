@@ -61,3 +61,14 @@ describe('bilan des récoltes', () => {
     expect(bilanRecoltes([])).toEqual([])
   })
 })
+
+describe('titre d\'une entrée et date lisible', () => {
+  const nom = id => ({ 1: 'Tomate' }[id] ?? '')
+  it('assemble action, plante et quantité', async () => {
+    const { titreEntree, dateFr } = await import('./journal.js')
+    expect(titreEntree({ type: 'recolte', planteId: 1, quantite: 2.5, unite: 'kg' }, nom)).toBe('Récolté · Tomate · 2,5 kg')
+    expect(titreEntree({ type: 'arrosage', planteId: null, quantite: null, unite: null }, nom)).toBe('Arrosé')
+    expect(titreEntree({ type: 'recolte', planteId: 1, quantite: 3, unite: 'piece' }, nom)).toBe('Récolté · Tomate · 3 pièce(s)')
+    expect(dateFr('2026-07-09')).toBe('09/07/2026')
+  })
+})

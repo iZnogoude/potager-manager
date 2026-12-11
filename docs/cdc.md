@@ -598,6 +598,14 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   (interdit par la politique d'usage des tuiles), attribution « © OpenStreetMap contributors »
   avec lien vers la licence (ODbL).
 
+- **2026-12-11 — Usage sur téléphone (F2.4, D11, #34)** : page « Au jardin », sans passer par
+  le plan : une planche (la dernière utilisée est retenue), une action en gros boutons (les huit
+  du journal), une plante, la quantité pour une récolte, Noter ; les huit dernières notes sont
+  consultables dessous. Mêmes règles de saisie que l'onglet journal d'une planche. Sur un écran
+  de 640 px de large au plus, l'application s'ouvre sur cette page au lieu du plan ; la barre
+  de pages défile au lieu de déborder. Entièrement locale : marche hors ligne, aucun envoi.
+  Le plan lui-même reste conçu pour un grand écran (consultation seulement sur téléphone).
+
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
   facultatif ?

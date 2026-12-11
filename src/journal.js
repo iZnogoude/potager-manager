@@ -61,3 +61,12 @@ export function bilanRecoltes(journal) {
   return [...saisons].sort((a, b) => b[0] - a[0])
     .map(([saison, plantes]) => ({ saison, cultures: [...plantes.values()] }))
 }
+
+/** Date 'AAAA-MM-JJ' → 'JJ/MM/AAAA'. */
+export const dateFr = iso => iso.split('-').reverse().join('/')
+
+/** « Récolté · Tomate · 2,5 kg » : action, plante (si elle existe) et quantité d'une entrée. */
+export function titreEntree(e, nomPlante) {
+  const quantite = e.quantite ? `${String(e.quantite).replace('.', ',')} ${UNITES[e.unite]}` : ''
+  return [TYPES[e.type], nomPlante(e.planteId), quantite].filter(Boolean).join(' · ')
+}

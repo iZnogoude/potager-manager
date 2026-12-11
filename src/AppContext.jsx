@@ -8,7 +8,11 @@ import { completerNiveaux, positionnerNiveaux } from './plan/vue'
 const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
-  const [page, setPage] = useState('canvas') // canvas | arrosage | admin
+  // canvas | jardin | arrosage | admin… Sur un petit écran (téléphone), l'application s'ouvre
+  // sur « Au jardin » : le plan complet n'y est pas pratique (CDC F2.4, D11).
+  const [page, setPage] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)').matches ? 'jardin' : 'canvas'
+  ))
   const [wizardDone, setWizardDone] = useState(null) // null = loading
   const [terrain, setTerrain]  = useState(null)
   const [selectedObj, setSelectedObj] = useState(null) // { type, id }

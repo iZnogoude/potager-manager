@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -113,6 +113,15 @@ export default function Toolbar() {
           aria-current={page === 'canvas' ? 'page' : undefined}
         >
           <Map size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'jardin' ? 'active' : ''}`}
+          onClick={() => setPage('jardin')}
+          title="Au jardin"
+          aria-label="Au jardin"
+          aria-current={page === 'jardin' ? 'page' : undefined}
+        >
+          <NotebookPen size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'creation' ? 'active' : ''}`}
