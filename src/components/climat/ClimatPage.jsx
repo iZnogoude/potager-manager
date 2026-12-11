@@ -5,11 +5,14 @@ import {
   arrondirPosition, periodeParDefaut, requeteOpenMeteo, requeteMeteoFrance, analyserClimat,
   enregistrerAnalyse, derniereAnalyse, gelPropose, lireClimatActive, activerClimat,
   lireChoixClimat, enregistrerChoixClimat, ATTRIBUTIONS, ANNEES_GEL_MIN, DEPARTEMENTS_METEO_FRANCE,
+  ANNEES_POSSIBLES, ANNEES_PAR_DEFAUT, solPourTemperature,
 } from '../../climat'
-import { formaterJourMois, lireGelEnregistre, enregistrerGel, dateGelRetenue, RISQUES } from '../../gel'
+import { db } from '../../db/database'
+import { formaterJourMois, lireGelEnregistre, enregistrerGel, dateGelRetenue, RISQUES, MOIS } from '../../gel'
 
 // ─── Climat du terrain : gelées d'après 30 ans d'historique (F2.5) ────────────
-// 1 : Open-Meteo (#26) ; 2 : station Météo-France la plus proche (#27).
+// 1 : Open-Meteo (#26) ; 2 : station Météo-France la plus proche (#27) ;
+// 3 : eau, sol, chaleur, tendance, période de 10 ou 20 ans (#28).
 
 // « 1er juillet 1996 », « 7 décembre 2026 » (le jour 1 s'écrit « 1er »)
 const formaterDateIso = iso => {
@@ -18,6 +21,22 @@ const formaterDateIso = iso => {
 }
 const formaterPeriode = p => `du ${formaterDateIso(p.debut)} au ${formaterDateIso(p.fin)} (${p.saisons} saisons de juillet à juin)`
 const virgule = n => String(n).replace('.', ',')
+const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1)
+const mm = v => (v === null || v === undefined ? '—' : virgule(v))
+// écart signé : « +51,6 », « −22,8 » (vrai signe moins)
+const signe = v => (v === null || v === undefined ? '—' : v > 0 ? `+${virgule(v)}` : v < 0 ? `−${virgule(-v)}` : '0')
+
+/** Avertissement de fiabilité pour 10 ou 20 ans (CDC §11). */
+function AvertissementPeriode({ annees }) {
+  if (annees >= ANNEES_PAR_DEFAUT) return null
+  return (
+    <p className="warn-text small">
+      Sur {annees} ans, on voit la tendance récente, mais une seule saison atypique pèse lourd sur le résultat ;
+      et Météo-France ne calcule pas de date de gelée « 1 année sur 2 » sur moins de {ANNEES_GEL_MIN} années de gel.
+      La période de 30 ans (durée des normales climatiques) reste la référence.
+    </p>
+  )
+}
 
 /** Écran d'information : ce qui part, vers qui, avant tout envoi. */
 function Envoi({ position, periode, choix }) {
@@ -108,7 +127,7 @@ function Resultats({ analyse }) {
   const peu = gel.derniere.anneesAvecGel < ANNEES_GEL_MIN || gel.premiere.anneesAvecGel < ANNEES_GEL_MIN
   return (
     <section aria-labelledby="climat-resultats">
-      <h3 id="climat-resultats">Gelées : estimation régionale</h3>
+      <h3 id="climat-resultats">Résultats : estimation régionale</h3>
       {station ? <Station analyse={analyse} /> : (
         <p className="info-badge small">
           <strong>Estimation régionale, pas la vérité de votre jardin.</strong> Ces chiffres viennent
@@ -117,6 +136,7 @@ function Resultats({ analyse }) {
           un fond de vallée, c&apos;est l&apos;inverse. Corrigez si vous observez autre chose.
         </p>
       )}
+      <h4>Gelées</h4>
       <table className="table-creation table-climat">
         <caption>Dates de gelée (gel : température minimale de 0 °C ou moins)</caption>
         <thead>
@@ -159,6 +179,11 @@ function Resultats({ analyse }) {
         </li>
         <li>Jours de gel par an : {gel.joursDeGelParAn === null ? 'non calculable' : `${virgule(gel.joursDeGelParAn)} en moyenne`}</li>
       </ul>
+      {analyse.eau ? <Eau analyse={analyse} /> : <AnalyseAncienne />}
+      {analyse.eau && <Sol analyse={analyse} />}
+      {analyse.chaleur && <Chaleur chaleur={analyse.chaleur} />}
+      {analyse.comparaison && <Tendance comparaison={analyse.comparaison} />}
+      <AvertissementPeriode annees={periode.saisons} />
       <p className="small muted">
         Période : {formaterPeriode(periode)}
         {gel.saisonsIncompletes > 0 && `, dont ${gel.saisonsIncompletes} saison(s) incomplète(s) écartée(s)`}.
@@ -167,6 +192,174 @@ function Resultats({ analyse }) {
       </p>
       <Attribution source={source} />
     </section>
+  )
+}
+
+function AnalyseAncienne() {
+  return <p className="small">Pluie, évapotranspiration, sol, jours chauds et tendance : relancez l&apos;analyse pour les calculer.</p>
+}
+
+function Eau({ analyse }) {
+  const { parMois } = analyse.eau
+  const sansEt0 = parMois.every(l => l.et0Mm === null)
+  return (
+    <>
+      <h4>Pluie et évapotranspiration</h4>
+      <table className="table-creation table-climat">
+        <caption>Pluie et évapotranspiration de référence (ET0) par mois, en mm : 1 année sur 2 (médiane)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mois</th>
+            <th scope="col">Pluie</th>
+            <th scope="col">ET0</th>
+            <th scope="col">Pluie − ET0</th>
+          </tr>
+        </thead>
+        <tbody>
+          {parMois.map(l => (
+            <tr key={l.mois}>
+              <th scope="row">{majuscule(MOIS[l.mois - 1])}</th>
+              <td>{mm(l.pluieMm)}</td>
+              <td>{mm(l.et0Mm)}</td>
+              <td>{signe(l.ecartMm)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="small muted">
+        {sansEt0
+          ? 'Les fichiers de Météo-France ne donnent pas l\'évapotranspiration : seule la pluie est disponible avec cette source.'
+          : 'Une différence négative est le déficit que l\'arrosage doit couvrir ce mois-là (pour une culture dont le Kc vaut 1) ; '
+            + 'positive, c\'est ce qui reste pour remplir les cuves. L\'ET0 est celle de la méthode FAO-56.'}
+        {' '}Pluie et ET0 se reprennent dans Arrosage › Besoin en eau. Un mois auquel il manque un jour est écarté.
+      </p>
+    </>
+  )
+}
+
+const nAnnees = n => `${n} année${n > 1 ? 's' : ''}`
+
+/** Date moyenne où le sol atteint `t` °C, avec les années comptées à part. */
+function dateSol(analyse, t) {
+  const r = solPourTemperature(analyse, t)
+  if (!r) return '—'
+  const total = r.annees + r.desJanvier + r.jamais
+  const notes = []
+  if (r.desJanvier) notes.push(`déjà atteint au 1er janvier ${nAnnees(r.desJanvier)}`)
+  if (r.jamais) notes.push(`pas atteint avant le 30 juin ${nAnnees(r.jamais)}`)
+  const date = r.moyenne ? `${formaterJourMois(r.moyenne)} (${r.annees} sur ${total} années)` : 'non calculable'
+  return notes.length ? `${date} ; ${notes.join(', ')}` : date
+}
+
+function Sol({ analyse }) {
+  const plantes = useLiveQuery(() => db.plantes.toArray(), [], [])
+  if (!analyse.sol) {
+    return <p className="small">Température du sol : non disponible avec la source Météo-France (elle n&apos;est pas dans ses fichiers).</p>
+  }
+  const avecGermination = plantes
+    .filter(p => !p.retiree && typeof p.germination?.min === 'number')
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  return (
+    <>
+      <h4>Température du sol et germination</h4>
+      {avecGermination.length === 0 ? <p className="small">Aucune plante du catalogue n&apos;a de température de germination.</p> : (
+        <table className="table-creation table-climat">
+          <caption>Température du sol : date moyenne où elle atteint la germination de chaque plante</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plante</th>
+              <th scope="col">Germe dès</th>
+              <th scope="col">Plage optimale dès</th>
+            </tr>
+          </thead>
+          <tbody>
+            {avecGermination.map(p => {
+              const opt = p.germination.plageOptimale?.min
+              return (
+                <tr key={p.id}>
+                  <th scope="row">{p.nom}</th>
+                  <td>{virgule(p.germination.min)} °C : {dateSol(analyse, p.germination.min)}</td>
+                  <td>{typeof opt === 'number' ? `${virgule(opt)} °C : ${dateSol(analyse, opt)}` : 'non renseigné'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      )}
+      <p className="small muted">
+        Sol de 0 à 7 cm, moyenne du jour, d&apos;après la réanalyse : premier jour depuis le 1er janvier où la moyenne
+        des 7 derniers jours atteint la température, moyenne des années. Les températures de germination viennent de la
+        fiche de chaque plante (Administration › Plantes). Un thermomètre planté dans votre planche reste le meilleur juge.
+      </p>
+    </>
+  )
+}
+
+function Chaleur({ chaleur }) {
+  if (chaleur.jours30ParAn === null) return <p className="small">Jours chauds : non calculables (températures maximales incomplètes).</p>
+  return (
+    <>
+      <h4>Jours chauds</h4>
+      <p className="small">
+        En moyenne {virgule(chaleur.jours30ParAn)} jours par an à 30 °C ou plus, dont {virgule(chaleur.jours35ParAn)} à
+        35 °C ou plus (température maximale sous abri, sur {chaleur.saisons} années).
+      </p>
+    </>
+  )
+}
+
+const saisons = r => `${r.de}-${r.de + 1} à ${r.a}-${r.a + 1}`
+function decalage(jours, sens) {
+  if (jours === null || jours === undefined) return '—'
+  if (jours === 0) return 'même date'
+  return `${Math.abs(jours)} jour${Math.abs(jours) > 1 ? 's' : ''} plus ${jours < 0 ? 'tôt' : 'tard'}${sens}`
+}
+const nb = v => (v === null || v === undefined ? '—' : virgule(v))
+
+function Tendance({ comparaison }) {
+  const { premieres: p, dernieres: d, decalage: e } = comparaison
+  const n = p.a - p.de + 1
+  return (
+    <>
+      <h4>Tendance</h4>
+      <table className="table-creation table-climat">
+        <caption>Tendance : les {n} premières années contre les {n} dernières</caption>
+        <thead>
+          <tr>
+            <th scope="col">Indicateur</th>
+            <th scope="col">Saisons {saisons(p)}</th>
+            <th scope="col">Saisons {saisons(d)}</th>
+            <th scope="col">Écart</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Dernière gelée de printemps (date moyenne)</th>
+            <td>{valeur(p.derniereGelee)}</td><td>{valeur(d.derniereGelee)}</td><td>{decalage(e.derniereGeleeJours, '')}</td>
+          </tr>
+          <tr>
+            <th scope="row">Première gelée d&apos;automne (date moyenne)</th>
+            <td>{valeur(p.premiereGelee)}</td><td>{valeur(d.premiereGelee)}</td><td>{decalage(e.premiereGeleeJours, '')}</td>
+          </tr>
+          <tr>
+            <th scope="row">Jours de gel par an</th>
+            <td>{nb(p.joursDeGel)}</td><td>{nb(d.joursDeGel)}</td><td />
+          </tr>
+          <tr>
+            <th scope="row">Jours à 30 °C ou plus par an</th>
+            <td>{nb(p.jours30)}</td><td>{nb(d.jours30)}</td><td />
+          </tr>
+          <tr>
+            <th scope="row">Jours à 35 °C ou plus par an</th>
+            <td>{nb(p.jours35)}</td><td>{nb(d.jours35)}</td><td />
+          </tr>
+        </tbody>
+      </table>
+      <p className="small muted">
+        Dates moyennes des années avec gel ({p.anneesAvecGel} et {d.anneesAvecGel} années) : une date « 1 année sur 2 »
+        demande plus de 15 années de gel. Un écart sur peu d&apos;années peut venir de quelques saisons atypiques.
+      </p>
+    </>
   )
 }
 
@@ -213,9 +406,11 @@ export default function ClimatPage({ onCorrigerGel, telecharger = url => fetch(u
   const choix = useLiveQuery(lireChoixClimat, [], null)
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState('')
-  const [periode] = useState(() => periodeImposee ?? periodeParDefaut())
+  const [maintenant] = useState(() => new Date())
 
   if (terrain === false || active === null || analyse === false || choix === null) return <p className="muted">Chargement…</p>
+  const annees = ANNEES_POSSIBLES.includes(Number(choix.annees)) ? Number(choix.annees) : ANNEES_PAR_DEFAUT
+  const periode = periodeImposee ?? periodeParDefaut(maintenant, annees)
   const position = { lat: terrain?.lat, lon: terrain?.lon }
   const possible = active && arrondirPosition(position) && !enCours && (choix.source !== 'meteo-france' || choix.departement)
   const choisir = modif => enregistrerChoixClimat({ ...choix, ...modif })
@@ -238,10 +433,10 @@ export default function ClimatPage({ onCorrigerGel, telecharger = url => fetch(u
     <div className="calendrier-page page-climat">
       <h2>Climat du terrain</h2>
       <p className="muted small">
-        Dates de gelée estimées d&apos;après 30 ans d&apos;historique météo de votre région : réanalyse
-        ERA5 (Copernicus) servie par Open-Meteo, ou mesures de la station Météo-France la plus proche.
-        La date de dernière gelée commande le calendrier des semis : l&apos;application vous la propose,
-        vous la gardez ou la corrigez.
+        Gelées, pluie, évapotranspiration, température du sol et jours chauds estimés d&apos;après 30 ans
+        d&apos;historique météo de votre région : réanalyse ERA5 (Copernicus) servie par Open-Meteo, ou mesures
+        de la station Météo-France la plus proche. La date de dernière gelée commande le calendrier des semis :
+        l&apos;application vous la propose, vous la gardez ou la corrigez.
       </p>
 
       <section aria-labelledby="climat-analyse">
@@ -271,13 +466,22 @@ export default function ClimatPage({ onCorrigerGel, telecharger = url => fetch(u
             </label>
           )}
         </fieldset>
+        <label className="small">
+          Période analysée{' '}
+          <select value={annees} onChange={e => choisir({ annees: Number(e.target.value) })}>
+            {ANNEES_POSSIBLES.map(a => (
+              <option key={a} value={a}>{a} ans{a === ANNEES_PAR_DEFAUT ? ' (normales climatiques, conseillé)' : ' (tendance récente)'}</option>
+            ))}
+          </select>
+        </label>
+        <AvertissementPeriode annees={annees} />
         <Envoi position={position} periode={periode} choix={choix} />
         <div className="admin-actions">
           <button type="button" className="btn-primary small" onClick={lancer} disabled={!possible}>
             {enCours ? 'Analyse en cours…' : analyse ? "Relancer l'analyse" : "Lancer l'analyse"}
           </button>
         </div>
-        {enCours && <p className="small" role="status">Téléchargement et lecture de 30 ans de températures…</p>}
+        {enCours && <p className="small" role="status">Téléchargement et lecture de {periode.saisons} ans de données météo…</p>}
         {erreur && <p className="field-error" role="alert">{erreur}</p>}
       </section>
 

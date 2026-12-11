@@ -227,6 +227,19 @@ describe('page Arrosage', () => {
     expect((await db.cuves.get(cuve.id)).surfaceToitureM2).toBe(30)
     await ok(container)
   })
+  it('ET0 et pluie reprises du climat du terrain (F2.5, #28)', async () => {
+    await terrainPret()
+    const parMois = Array.from({ length: 12 }, (_, i) => ({ mois: i + 1, pluieMm: 40, et0Mm: 60, ecartMm: -20, annees: 30 }))
+    parMois[3] = { mois: 4, pluieMm: 50.5, et0Mm: 73.3, ecartMm: -22.8, annees: 30 }
+    await db.climat.add({ source: 'open-meteo', calculeLe: '2026-12-07T10:00:00.000Z', periode: { saisons: 30 }, eau: { parMois } })
+    const { container, u } = await ouvrir('Arrosage')
+    await u.selectOptions(await screen.findByLabelText('Mois du climat à reprendre'), '4')
+    await u.click(screen.getByRole('button', { name: 'Reprendre du climat du terrain' }))
+    await waitFor(async () => expect(screen.getByLabelText(/^ET0/).value).toBe('2.4'))
+    expect(screen.getByLabelText('Pluie (mm)').value).toBe('50.5')
+    expect(screen.getByText(/Repris du climat du terrain : avril/)).toBeTruthy()
+    await ok(container)
+  })
   it('vide', async () => {
     await terrainPret()
     const { container } = await ouvrir('Arrosage')

@@ -8,6 +8,7 @@
 // brutes. Fonction réseau facultative, désactivée par défaut (réglage `climatActive`).
 import { db, getSetting, setSetting } from '../db/database.js'
 import { indicateursGel } from './gelees.js'
+import { indicateursEau, indicateursSol, indicateursChaleur, comparaisonMoities, eauDuMois } from './indicateurs.js'
 import { HOTE, ATTRIBUTION, urlOpenMeteo, lireReponseOpenMeteo } from './openMeteo.js'
 import * as mf from './meteoFrance.js'
 import DEPARTEMENTS from '../data/departements-meteo-france.json'
@@ -17,6 +18,8 @@ export const ATTRIBUTION_OPEN_METEO = ATTRIBUTION
 export const ATTRIBUTIONS = { 'open-meteo': ATTRIBUTION, 'meteo-france': mf.ATTRIBUTION }
 export const DEPARTEMENTS_METEO_FRANCE = DEPARTEMENTS.departements
 export const ANNEES_PAR_DEFAUT = 30
+/** Périodes proposées : 30 ans (normales climatiques), 20 ou 10 pour la tendance récente. */
+export const ANNEES_POSSIBLES = [30, 20, 10]
 
 const nombre = v => (v === '' || v === null || v === undefined ? NaN : Number(v))
 const arrondi01 = v => Math.round(v * 10) / 10 + 0 // + 0 : pas de « -0 »
@@ -62,8 +65,17 @@ async function obtenir(telecharger, url) {
 async function analyserOpenMeteo({ arrondie, periode, telecharger }) {
   const reponse = await obtenir(telecharger, requeteOpenMeteo(arrondie, periode).url)
   const { cellule, jours } = lireReponseOpenMeteo(reponse.error ? reponse : await reponse.json())
-  return { cellule, gel: indicateursGel(jours) }
+  return { cellule, ...indicateurs(jours) }
 }
+
+/** Tous les indicateurs gardés d'une série quotidienne (les données brutes ne le sont pas). */
+const indicateurs = jours => ({
+  gel: indicateursGel(jours),
+  eau: indicateursEau(jours),
+  sol: indicateursSol(jours),
+  chaleur: indicateursChaleur(jours),
+  comparaison: comparaisonMoities(jours),
+})
 
 async function analyserMeteoFrance({ position, altitude, departement, periode, telecharger }) {
   if (!DEPARTEMENTS.departements.some(d => d.code === departement)) throw new Error('Choisir le département de la station.')
@@ -83,7 +95,7 @@ async function analyserMeteoFrance({ position, altitude, departement, periode, t
         ? Math.round(station.altitude - alt) : null,
     },
     stationsEcartees: choix.ecartees.map(s => s.nom),
-    gel: indicateursGel(mf.joursDeStation(station, periode)),
+    ...indicateurs(mf.joursDeStation(station, periode)),
   }
 }
 
@@ -116,8 +128,8 @@ export async function derniereAnalyse() {
 export const lireClimatActive = async () => (await getSetting('climatActive')) === true
 export const activerClimat = actif => setSetting('climatActive', actif === true)
 
-/** Source choisie et département de la station : { source, departement }. */
-export const lireChoixClimat = async () => ({ source: 'open-meteo', departement: '', ...(await getSetting('climatChoix')) })
+/** Source choisie, département de la station et nombre d'années : { source, departement, annees }. */
+export const lireChoixClimat = async () => ({ source: 'open-meteo', departement: '', annees: ANNEES_PAR_DEFAUT, ...(await getSetting('climatChoix')) })
 export const enregistrerChoixClimat = choix => setSetting('climatChoix', choix)
 
 /**
@@ -135,4 +147,17 @@ export function gelPropose(analyse, gelActuel) {
     premiere: analyse.gel.premiere?.mediane ?? null,
     risque: gelActuel?.risque ?? 'mediane',
   }
+}
+
+/**
+ * ET0 (mm par jour : médiane du mois ÷ nombre de jours) et pluie (médiane du mois, mm)
+ * proposées pour le besoin en eau (F1.5) : { et0MmJour, pluieMm, mois }, ou null.
+ * et0MmJour vaut null avec la source Météo-France (pas d'ET0 dans ses fichiers).
+ */
+export const eauProposee = (analyse, mois) => eauDuMois(analyse?.eau, mois)
+
+/** Date moyenne où le sol atteint `temperatureC` (seuil entier supérieur), ou null. */
+export function solPourTemperature(analyse, temperatureC) {
+  if (typeof temperatureC !== 'number' || !Number.isFinite(temperatureC)) return null
+  return analyse?.sol?.parSeuil?.[String(Math.max(0, Math.ceil(temperatureC)))] ?? null
 }
