@@ -43,3 +43,9 @@ Les tests rejouent de vraies réponses, sans réseau.
 - Réponses non modifiées.
 - Données : Météo-France, Climadiag Commune, jeu « Nombre annuel de jours très chauds »
   publié par Ecolab, Licence Ouverte (https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds).
+
+## `open-meteo-prevision-48.8-2.0.json`
+
+- Prévisions à 7 jours, enregistrées le 2026-12-11 (#30), telles que l'application les demande :
+  `https://api.open-meteo.com/v1/forecast?latitude=48.8&longitude=2&daily=temperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=auto&forecast_days=7`
+- Réponse non modifiée. Données : Open-Meteo.com, licence CC BY 4.0.

@@ -20,7 +20,7 @@ describe('page Chaleur et sécheresse', () => {
     expect(within(mythe).getByText('Mythe')).toBeTruthy()
     expect(within(mythe).getByRole('link', { name: 'Egri et al. 2010' })).toBeTruthy()
     expect(screen.getAllByRole('link', { name: /RHS, Watering Plants Wisely/ }).length).toBeGreaterThan(0)
-    expect(screen.getByText(/alertes canicule/)).toBeTruthy()
+    expect(screen.getByText(/alertes de chaleur/)).toBeTruthy()
     expect(await violations(container)).toEqual([])
   })
 

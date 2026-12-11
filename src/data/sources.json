@@ -630,6 +630,17 @@
       "niveau": "prouve",
       "utiliseePour": "Mythe des gouttes qui brûlent les feuilles au soleil (lu via le résumé et le commentaire de la revue).",
       "droits": "© de l'éditeur. Seul le résultat est résumé et cité."
+    },
+    {
+      "id": "climadiag-precipitations",
+      "court": "Météo-France, Climadiag Commune",
+      "titre": "Nombre de jours avec fortes précipitations",
+      "auteur": "Météo-France (Climadiag Commune), jeu publié par Ecolab sur data.gouv.fr",
+      "url": "https://www.data.gouv.fr/datasets/nombre-de-jours-avec-fortes-precipitations",
+      "consulteLe": "2026-12-11",
+      "niveau": "reconnu",
+      "utiliseePour": "Météo à venir : alerte de fortes pluies à partir de 20 mm dans la journée (métropole).",
+      "droits": "Licence Ouverte. Seul le seuil est repris."
     }
   ]
 }

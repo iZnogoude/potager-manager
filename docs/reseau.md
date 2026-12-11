@@ -21,8 +21,9 @@ cadrage.
 
 ## Destinations réseau possibles
 
-Trois sont actives, pour le climat du terrain : l'historique Open-Meteo, les fichiers
-quotidiens de Météo-France et les projections Climadiag. Sans elles, l'application reste complète et entièrement hors
+Quatre sont actives : pour le climat du terrain, l'historique Open-Meteo, les fichiers
+quotidiens de Météo-France et les projections Climadiag ; pour la météo à venir, les
+prévisions Open-Meteo. Sans elles, l'application reste complète et entièrement hors
 ligne. Chaque fonction ci-dessous est
 **facultative, désactivée par défaut**, et dit à l'écran ce qui part et vers qui avant
 d'agir.
@@ -31,13 +32,13 @@ d'agir.
 |---|---|---|---|---|
 | `carte-osm` | Carte (F2.1) | OpenStreetMap, tuiles de carte | Les tuiles de la zone regardée, plus l'adresse IP et l'agent navigateur comme pour toute image web | prévu |
 | `climat-open-meteo` | Climat du terrain (F2.5) | Open-Meteo, API historique, `https://archive-api.open-meteo.com` | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) et la période demandée, plus l'adresse IP et l'agent navigateur comme pour toute requête web ; une requête par analyse lancée par le jardinier | **actif** |
-| `meteo-open-meteo` | Météo à venir (F2.3) | Open-Meteo, API de prévisions | Les coordonnées du terrain arrondies à 0,1° (environ 10 km) | prévu |
+| `meteo-open-meteo` | Météo à venir (F2.3) | Open-Meteo, API de prévisions, `https://api.open-meteo.com` | Les coordonnées du terrain arrondies à 0,1° (environ 10 km), plus l'adresse IP et l'agent navigateur ; une requête à chaque ouverture de la page et à chaque actualisation | **actif** |
 | `climat-meteo-france` | Climat du terrain, station Météo-France (F2.5) | Météo-France, fichiers publiés sur data.gouv.fr, `https://meteofrance.s3.sbg.io.cloud.ovh.net` | Le numéro du département choisi (listage de ses fichiers, puis fichiers de la période, plusieurs mégaoctets), plus l'adresse IP et l'agent navigateur ; aucune coordonnée, la station la plus proche est choisie sur l'appareil | **actif** |
 | `projections-climadiag` | Projections de jours très chauds (F2.5) | data.gouv.fr, API tabulaire, `https://tabular-api.data.gouv.fr` | Le nom de commune saisi, puis le code de la commune choisie, plus l'adresse IP et l'agent navigateur ; aucune coordonnée | **actif** |
 | `restrictions-eau` | Restrictions d'eau (F2.8) | VigiEau (État) | Le code commune ou les coordonnées du terrain | prévu |
 
 « Actif » : l'hôte est ouvert dans la CSP, et seulement lui. La fonction reste désactivée
-tant que le jardinier ne l'a pas autorisée à l'écran (« Climat du terrain »). Open-Meteo
+tant que le jardinier ne l'a pas autorisée à l'écran (« Climat du terrain » ou « Météo à venir »). Open-Meteo
 (licence CC BY 4.0) et Météo-France (Licence Ouverte 2.0) exigent un crédit : il est
 affiché près des résultats et dans « À propos ».
 
