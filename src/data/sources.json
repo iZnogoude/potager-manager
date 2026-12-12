@@ -641,6 +641,64 @@
       "niveau": "reconnu",
       "utiliseePour": "Météo à venir : alerte de fortes pluies à partir de 20 mm dans la journée (métropole).",
       "droits": "Licence Ouverte. Seul le seuil est repris."
+    },
+    {
+      "id": "rhs-fruits",
+      "court": "RHS, Grow your own (fruits et aromatiques)",
+      "titre": "Grow your own : fiches par fruit, aromatique et légume vivace",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk",
+      "consulteLe": "2026-12-12",
+      "niveau": "reconnu",
+      "utiliseePour": "Fruitiers, petits fruits, aromatiques vivaces : espacement, taille, récolte (une page par plante). Climat britannique.",
+      "droits": "© Royal Horticultural Society. Seuls des faits chiffrés ou datés sont repris, reformulés et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "rhs-porte-greffes",
+      "court": "RHS, Rootstocks for fruit",
+      "titre": "Rootstocks for fruit",
+      "auteur": "Royal Horticultural Society (RHS)",
+      "url": "https://www.rhs.org.uk/fruit/fruit-trees/rootstocks",
+      "consulteLe": "2026-12-12",
+      "niveau": "reconnu",
+      "utiliseePour": "Porte-greffes des arbres fruitiers : vigueur, hauteur adulte, espacement, mise à fruit.",
+      "droits": "© Royal Horticultural Society. Seuls des faits chiffrés ou datés sont repris, reformulés et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "be-jardin-fruitier",
+      "court": "Bruxelles Environnement 2018 (jardin fruitier)",
+      "titre": "Mon jardin fruitier (info-fiche potager)",
+      "auteur": "Bruxelles Environnement",
+      "annee": 2018,
+      "url": "https://document.environnement.brussels/opac_css/elecfile/IF_Potager_Jardinfruitier_fruittuin_FR",
+      "consulteLe": "2026-12-12",
+      "niveau": "reconnu",
+      "utiliseePour": "Mois de récolte et distances de plantation selon la forme. Appui faible : la fiche ne cite pas ses propres sources ; climat belge.",
+      "droits": "© Bruxelles Environnement. Seuls des faits chiffrés ou datés sont repris, reformulés et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "be-petits-fruits",
+      "court": "Bruxelles Environnement 2012 (petits fruits)",
+      "titre": "Arbustes à petits fruits : framboises, mûres, groseilles (info-fiche potager)",
+      "auteur": "Bruxelles Environnement",
+      "annee": 2012,
+      "url": "https://document.environnement.brussels/opac_css/elecfile/IF%20Potager%2007%20Arbustes%20petits%20fruits%20FR",
+      "consulteLe": "2026-12-12",
+      "niveau": "reconnu",
+      "utiliseePour": "Framboisier, ronce, groseillier : espacement, taille, récolte. Appui faible : sources non citées ; climat belge. Ses libellés « remontant » ne sont pas repris.",
+      "droits": "© Bruxelles Environnement. Seuls des faits chiffrés ou datés sont repris, reformulés et cités ; aucun texte ni image copié."
+    },
+    {
+      "id": "ca-bulletin-8",
+      "court": "Chambres d’agriculture 41-45, FREDON, bulletin n° 8 (2017)",
+      "titre": "Bulletin conseil pour jardiniers amateurs n° 8 (15/09/2017)",
+      "auteur": "Chambres d’agriculture du Loir-et-Cher et du Loiret, FREDON Centre-Val de Loire ; financé par la SNHF",
+      "annee": 2017,
+      "url": "https://www.jardiner-autrement.fr/wp-content/uploads/2017/11/je-protege-mon-jardin-n-8.pdf",
+      "consulteLe": "2026-12-12",
+      "niveau": "reconnu",
+      "utiliseePour": "Taille des fruitiers : par temps sec, alternance, période pour les arbres à noyau (avis différent de la RHS).",
+      "droits": "© Chambres d’agriculture, FREDON Centre-Val de Loire. Seuls des faits chiffrés ou datés sont repris, reformulés et cités ; aucun texte ni image copié."
     }
   ]
 }

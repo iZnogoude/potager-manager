@@ -3,7 +3,7 @@ import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
   Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen, Sun
+  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen, Sun, Apple
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
@@ -213,6 +213,15 @@ export default function Toolbar() {
           aria-current={page === 'ravageurs' ? 'page' : undefined}
         >
           <Bug size={18} />
+        </button>
+        <button
+          className={`nav-btn ${page === 'fruitiers' ? 'active' : ''}`}
+          onClick={() => setPage('fruitiers')}
+          title="Fruitiers et vivaces"
+          aria-label="Fruitiers et vivaces"
+          aria-current={page === 'fruitiers' ? 'page' : undefined}
+        >
+          <Apple size={18} />
         </button>
         <button
           className={`nav-btn ${page === 'arrosage' ? 'active' : ''}`}

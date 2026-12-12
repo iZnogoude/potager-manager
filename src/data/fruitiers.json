@@ -1,0 +1,1380 @@
+{
+  "version": 1,
+  "fiches": [
+    {
+      "cle": "pommier",
+      "nom": "Pommier",
+      "groupe": "arbre",
+      "mots": [
+        "pommier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/apples/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Sans porte-greffe connu, selon la forme : basse-tige 2-4 m, demi-tige 5-7 m, haute-tige 10 m.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Forme palissée (mur, clôture) : planter à environ 30 cm du pied du mur.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Arbre libre (buisson, tige) : en hiver.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Forme palissée (cordon, espalier, éventail) : en fin d’été.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Tailler par temps sec ; éviter de tailler l’hiver qui suit une forte récolte (alternance).",
+          "source": "ca-bulletin-8"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Cueillir quand le fruit a grossi, se colore et a un goût sucré : il se détache d’une légère torsion, queue comprise.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Octobre-novembre.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Pollinisation : une autre variété fleurissant en même temps à proximité, ou une variété autofertile.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Plein soleil, site abrité sans gelées tardives ; sol fertile qui ne reste pas détrempé.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "M27",
+          "vigueur": "extrêmement nanisant",
+          "hauteurM": {
+            "min": 1.2,
+            "max": 1.8
+          },
+          "entreArbresM": {
+            "min": 1.2,
+            "max": 1.5
+          },
+          "miseAFruitAns": {
+            "min": 2,
+            "max": 2
+          },
+          "source": "rhs-porte-greffes",
+          "entreRangsM": {
+            "min": 1.8,
+            "max": 1.8
+          }
+        },
+        {
+          "nom": "M9",
+          "vigueur": "nanisant",
+          "hauteurM": {
+            "min": 1.8,
+            "max": 2.4
+          },
+          "entreArbresM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "miseAFruitAns": {
+            "min": 2,
+            "max": 3
+          },
+          "source": "rhs-porte-greffes",
+          "entreRangsM": {
+            "min": 3.6,
+            "max": 3.6
+          }
+        },
+        {
+          "nom": "M26",
+          "vigueur": "nanisant",
+          "hauteurM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 2.4,
+            "max": 3.6
+          },
+          "miseAFruitAns": {
+            "min": 2,
+            "max": 3
+          },
+          "source": "rhs-porte-greffes",
+          "entreRangsM": {
+            "min": 4.5,
+            "max": 4.5
+          }
+        },
+        {
+          "nom": "MM106",
+          "vigueur": "semi-nanisant",
+          "hauteurM": {
+            "min": 3,
+            "max": 4
+          },
+          "entreArbresM": {
+            "min": 3.6,
+            "max": 3.6
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes",
+          "entreRangsM": {
+            "min": 4.5,
+            "max": 4.5
+          }
+        },
+        {
+          "nom": "MM111",
+          "vigueur": "vigoureux",
+          "hauteurM": {
+            "min": 4,
+            "max": 4.5
+          },
+          "entreArbresM": {
+            "min": 4.5,
+            "max": 4.5
+          },
+          "miseAFruitAns": {
+            "min": 4,
+            "max": 5
+          },
+          "source": "rhs-porte-greffes",
+          "entreRangsM": {
+            "min": 6,
+            "max": 6
+          }
+        },
+        {
+          "nom": "M25",
+          "vigueur": "très vigoureux",
+          "hauteurM": {
+            "min": 4.5,
+            "max": null
+          },
+          "entreArbresM": {
+            "min": 6,
+            "max": 6
+          },
+          "miseAFruitAns": {
+            "min": 5,
+            "max": 6
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ],
+      "lacunes": [
+        "Mois de récolte absents de la page RHS : seule source, Bruxelles Environnement (climat belge, plus tardif que le sud de la France)."
+      ]
+    },
+    {
+      "cle": "poirier",
+      "nom": "Poirier",
+      "groupe": "arbre",
+      "mots": [
+        "poirier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/pears/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Cognassier C ou Eline : 2,5-3,5 m ; cognassier A : 3,5-5,5 m (plus large que la page « Rootstocks » de la même RHS : garder la plage large).",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Espalier ou éventail : au moins 3,6 m ; cordons : environ 75 cm.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Sans porte-greffe connu, selon la forme : basse-tige 2-4 m, demi-tige 5-7 m, haute-tige 10 m.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Arbre libre : en hiver ; forme palissée : en fin d’été.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Tailler par temps sec ; éviter de tailler l’hiver qui suit une forte récolte (alternance).",
+          "source": "ca-bulletin-8"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Cueillir juste avant la pleine maturité, encore ferme ; finit de mûrir au fruitier (une semaine pour les précoces, des mois pour les tardives).",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Août-octobre.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "La plupart ont besoin d’une autre variété de poirier en fleur en même temps, sauf variété autofertile ou partiellement autofertile.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Ensoleillé, abrité, sans gelées tardives.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "Cognassier C",
+          "vigueur": "nanisant",
+          "hauteurM": {
+            "min": 2.5,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 3,
+            "max": 3
+          },
+          "miseAFruitAns": {
+            "min": 4,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "Cognassier A",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 3,
+            "max": 4.5
+          },
+          "entreArbresM": {
+            "min": 3,
+            "max": 4.5
+          },
+          "miseAFruitAns": {
+            "min": 4,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ],
+      "lacunes": [
+        "Mois de récolte absents de la page RHS : seule source, Bruxelles Environnement (climat belge, plus tardif que le sud de la France)."
+      ]
+    },
+    {
+      "cle": "prunier",
+      "nom": "Prunier",
+      "groupe": "arbre",
+      "mots": [
+        "prunier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/plums/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Sans porte-greffe connu, selon la forme : basse-tige 2-4 m, demi-tige 5-7 m, haute-tige 10 m.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Contre un mur : à 25-35 cm du mur.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Jamais pendant le repos de la végétation ni en milieu ou fin d’automne : risque de plomb et de chancre bactérien.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Jeune arbre : début du printemps, après le débourrement ; adulte : en été ; éventail : début d’été et juste après la récolte.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Par temps sec, avec au moins deux jours secs annoncés.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Arbres à noyau : plutôt pendant la récolte ; tailler en hiver expose davantage aux parasites.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Avis différent : tailler en hiver ou sitôt la récolte achevée, idéalement de septembre à novembre.",
+          "source": "ca-bulletin-8",
+          "divergent": true
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Été et début d’automne ; mûre quand elle est bien colorée et cède sous une légère pression ; cueillir en plusieurs passages.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juillet-septembre.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Beaucoup de variétés sont autofertiles ; les autres ont besoin d’une variété qui fleurit en même temps.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Sol fertile, idéalement légèrement acide (pH 6-6,5), qui ne sèche pas sans être détrempé.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "Pixy",
+          "vigueur": "semi-nanisant",
+          "hauteurM": {
+            "min": 3,
+            "max": 4
+          },
+          "entreArbresM": {
+            "min": 4,
+            "max": 4
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "St Julian A",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 4.5,
+            "max": 5
+          },
+          "entreArbresM": {
+            "min": 5,
+            "max": 5
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "Torinel",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 3,
+            "max": 3
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ]
+    },
+    {
+      "cle": "cerisier",
+      "nom": "Cerisier",
+      "groupe": "arbre",
+      "mots": [
+        "cerisier",
+        "griottier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/cherries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Sans porte-greffe connu, selon la forme : basse-tige 2-4 m, demi-tige 5-7 m, haute-tige 10 m.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Contre un mur : à 25-35 cm du mur.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Juste après la récolte, en général fin juillet ou août : risque de plomb et de chancre moindre.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Jeune arbre : taille de formation au début du printemps. Par temps sec.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Arbres à noyau : plutôt pendant la récolte ; tailler en hiver expose davantage aux parasites.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Avis différent : tailler en hiver ou sitôt la récolte achevée, idéalement de septembre à novembre.",
+          "source": "ca-bulletin-8",
+          "divergent": true
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Dès le début de l’été selon la variété ; ne mûrit plus après cueillette : cueillir bien mûre, en tenant la queue.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juin-juillet.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Griottier autofertile ; beaucoup de cerisiers doux modernes aussi, les autres ont besoin d’un pollinisateur.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Sol profond, fertile, drainé, pH idéal 6,5-6,7 ; le griottier tolère la mi-ombre.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "Gisela 5",
+          "vigueur": "semi-nanisant",
+          "hauteurM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 2.7,
+            "max": 2.7
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "Colt",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 6,
+            "max": 6
+          },
+          "entreArbresM": {
+            "min": 6,
+            "max": 6
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ],
+      "lacunes": [
+        "Mois de récolte absents de la page RHS : seule source, Bruxelles Environnement (climat belge, plus tardif que le sud de la France)."
+      ]
+    },
+    {
+      "cle": "pecher",
+      "nom": "Pêcher et nectarinier",
+      "groupe": "arbre",
+      "mots": [
+        "pecher",
+        "nectarinier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/peaches/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Éventail : 3,5-5 m de large, environ 2 m de haut ; contre un mur à 20-30 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Au printemps ou en été seulement (plomb, chancre bactérien), par temps sec.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Jeune arbre : au débourrement, début du printemps ; éventail adulte : printemps et après la récolte ; arbre libre : en été après la récolte.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Arbres à noyau : plutôt pendant la récolte ; tailler en hiver expose davantage aux parasites.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Avis différent : tailler en hiver ou sitôt la récolte achevée, idéalement de septembre à novembre.",
+          "source": "ca-bulletin-8",
+          "divergent": true
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Juillet-septembre selon la variété ; mûr quand il est bien coloré, que la chair cède près de la queue et qu’il se détache facilement.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Autofertile ; pollinisation à la main conseillée.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Fleurs sensibles au gel : voile ou toile de jute la nuit, retirés le jour.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Mur sud ou sud-ouest ; sol profond, fertile, drainé.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Nectarinier : mêmes règles (autofertile, taille au printemps ou en été, récolte en général de juillet à septembre).",
+          "source": "rhs-fruits",
+          "page": "/fruit/nectarines/grow-your-own"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "St Julian A",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 4.5,
+            "max": 5
+          },
+          "entreArbresM": {
+            "min": 5,
+            "max": 5
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "Torinel",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 3,
+            "max": 3
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ],
+      "lacunes": [
+        "Espacement entre arbres absent des pages RHS en dehors des porte-greffes."
+      ]
+    },
+    {
+      "cle": "abricotier",
+      "nom": "Abricotier",
+      "groupe": "arbre",
+      "mots": [
+        "abricotier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/apricots/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Éventail : environ 1,8-2 m de haut et 3,5-5 m de large (la page donne aussi 4 m) ; contre un mur à environ 30 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Au printemps ou en été seulement (plomb, chancre bactérien), par temps sec. Adulte : après la récolte ; jeune arbre : début du printemps.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Arbres à noyau : plutôt pendant la récolte ; tailler en hiver expose davantage aux parasites.",
+          "source": "be-jardin-fruitier"
+        },
+        {
+          "texte": "Avis différent : tailler en hiver ou sitôt la récolte achevée, idéalement de septembre à novembre.",
+          "source": "ca-bulletin-8",
+          "divergent": true
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Fin juillet-août ; fruit souple, bien coloré, qui se détache facilement.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juillet-août.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Autofertile ; pollinisation à la main conseillée.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Fleurs sensibles au gel : voile la nuit ; éviter les sites à fortes gelées.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Mur sud, sud-ouest ou ouest ; sol profond, fertile, frais mais drainé.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "porteGreffes": [
+        {
+          "nom": "St Julian A",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 4.5,
+            "max": 5
+          },
+          "entreArbresM": {
+            "min": 5,
+            "max": 5
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        },
+        {
+          "nom": "Torinel",
+          "vigueur": "semi-vigoureux",
+          "hauteurM": {
+            "min": 2.4,
+            "max": 3
+          },
+          "entreArbresM": {
+            "min": 3,
+            "max": 3
+          },
+          "miseAFruitAns": {
+            "min": 3,
+            "max": 4
+          },
+          "source": "rhs-porte-greffes"
+        }
+      ],
+      "lacunes": [
+        "Espacement entre arbres absent des pages RHS en dehors des porte-greffes."
+      ]
+    },
+    {
+      "cle": "figuier",
+      "nom": "Figuier",
+      "groupe": "arbre",
+      "mots": [
+        "figuier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/figs/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Éventail : environ 3,5 m de large et 1,8 m de haut ; au moins 20 cm du mur.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Deux fois par an : au printemps et au début de l’été ; pincer les pointes en été. Sève irritante : porter des gants.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "En général une récolte en fin d’été, deux en situation chaude ou sous serre ; mûre quand la peau est souple et que la figue pend.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juillet-août (« figuier d’Italie »).",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Pas besoin de pollinisation.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Limiter les racines pour qu’il fructifie : fosse d’environ 60 cm de côté bordée de dalles.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Protéger les petites figues en hiver (paille, voile) ; plantation idéale au printemps.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "lacunes": [
+        "Espacement entre arbres et porte-greffe absents de la page RHS."
+      ]
+    },
+    {
+      "cle": "cognassier",
+      "nom": "Cognassier",
+      "groupe": "arbre",
+      "mots": [
+        "cognassier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/quince/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Adulte : 3-4,5 m de haut et de large selon le porte-greffe (cognassier A semi-nanisant, C et Eline nanisants).",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Adulte : taille légère en hiver, pendant le repos, si besoin. Fructifie en bout de rameau : ne pas couper les pointes de l’an passé ; ôter les drageons.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Octobre-novembre, avant la première gelée, quand le fruit passe du jaune clair au doré et embaume ; laisser mûrir 6-8 semaines, se garde 2-3 mois.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Autofertile : un seul arbre suffit ; commence à produire vers 5-6 ans.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Fleurit tard au printemps : craint les gelées tardives.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "lacunes": [
+        "Espacement entre arbres absent de la page RHS."
+      ]
+    },
+    {
+      "cle": "framboisier",
+      "nom": "Framboisier",
+      "groupe": "petit-fruit",
+      "mots": [
+        "framboisier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/raspberries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "40-60 cm entre plants, 1,5-2 m entre rangs, selon la variété.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "50 cm sur le rang, palissé sur deux fils (60 et 150 cm du sol).",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Variétés d’été : couper à ras les tiges qui ont fructifié, juste après la récolte. Variétés d’automne : tout couper à ras en février.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Variétés d’été : dès juin, jusqu’en septembre pour les tardives. Variétés d’automne : dès août, souvent jusqu’en octobre.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Été : fin juin-début août ; automne : fin août-mi-octobre.",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Sol légèrement acide, pH 6-6,7 ; produit bien jusqu’à 10 ans.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Plantation de novembre à mars hors gel, fin d’automne idéale.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "cassissier",
+      "nom": "Cassissier",
+      "groupe": "petit-fruit",
+      "mots": [
+        "cassissier",
+        "cassis"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/blackcurrants/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "1,5-1,8 m, plus pour les variétés vigoureuses.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Chaque hiver ; à partir de 4 ans, couper à la base jusqu’à un tiers des plus vieilles tiges (fructifie sur le jeune bois). À la plantation, rabattre toutes les tiges à 1-2 yeux.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Dès le milieu de l’été selon la variété.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juillet-août.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Plantation de fin octobre à mars, hors sol gelé ou détrempé.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "groseillier",
+      "nom": "Groseillier (rouge, blanc)",
+      "groupe": "petit-fruit",
+      "mots": [
+        "groseillier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/redcurrants/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Buisson 1,2-1,5 m ; cordon 30-40 cm ; éventail 1,5 m.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Buisson : fin d’hiver ou début de printemps, en gobelet d’une dizaine de branches ; cordon et éventail : aussi en été.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Février-début mars hors gel ; supprimer les charpentières de plus de 4 ans ; garder l’arbuste à 1,25-1,40 m.",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "À partir de juillet selon la variété.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Mi-juin à septembre selon la variété.",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Plantation de novembre à mars ; éviter les sites à gelées tardives.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Un arbuste adulte donne 3 à 5 kg de groseilles.",
+          "source": "be-petits-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "groseillier-maquereau",
+      "nom": "Groseillier à maquereau",
+      "groupe": "petit-fruit",
+      "mots": [
+        "groseillier a maquereau"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/gooseberries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Buisson ou tige 1,2-1,5 m ; cordon 30-38 cm ; éventail 1-1,5 m.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Deux fois par an, en été et en hiver.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Juin : cueillir un fruit vert sur deux, pour cuire ; juillet-août : le reste, mûr. Fin juin-début août selon la variété.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Au moins 10-15 ans de bonne récolte une fois installé.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "ronce",
+      "nom": "Ronce à mûres (et baies hybrides)",
+      "groupe": "petit-fruit",
+      "mots": [
+        "ronce"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/blackberries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Variétés moyennement vigoureuses 2,5-3,5 m ; très vigoureuses jusqu’à 4 m. Fils tous les 45 cm, le premier à 45 cm du sol.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Variétés vigoureuses : 3-5 m sur le rang ; peu vigoureuses : 2-3 m.",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Chaque année après la récolte : couper à la base les tiges qui ont fructifié (les fruits viennent sur les tiges de l’an passé).",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Du milieu de l’été au début de l’automne selon la variété.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Août-septembre.",
+          "source": "be-petits-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Plantation à racines nues du milieu de l’automne au début du printemps.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "myrtillier",
+      "nom": "Myrtillier",
+      "groupe": "petit-fruit",
+      "mots": [
+        "myrtillier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/blueberries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "1-2 m selon la taille adulte de la variété.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Peu les deux premières années ; ensuite de novembre à mars, idéalement fin février-début mars ; garder environ un tiers de vieilles, un tiers de moyennes et un tiers de jeunes tiges.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Du milieu de l’été au début de l’automne selon la variété.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Juillet-octobre.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Sol acide (terre de bruyère), pH idéal 4,5-5,5 ; en pot, terreau acide sans tourbe.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "fraisier",
+      "nom": "Fraisier",
+      "groupe": "petit-fruit",
+      "mots": [
+        "fraisier"
+      ],
+      "pages": {
+        "rhs-fruits": "/fruit/strawberries/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "35-40 cm, rangs à environ 75 cm ; en pot, environ 20 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Variétés non remontantes : après la récolte, couper les vieilles feuilles à environ 10 cm du cœur. Remontantes : seulement les feuilles mortes ou malades en fin de saison.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Non remontants : début juin-début août ; remontants : du début de l’été au début de l’automne.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Variétés non remontantes : production massive pendant environ 4 semaines.",
+          "source": "be-jardin-fruitier"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Replanter tous les 3-4 ans : la planche produit bien jusqu’à 4 ans.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Plantation conseillée en août-septembre (aussi au printemps).",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "thym",
+      "nom": "Thym",
+      "groupe": "aromatique",
+      "mots": [
+        "thym"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/thyme/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "20-30 cm selon la variété.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Légère au milieu-fin de printemps et/ou après la floraison ; pas dans le vieux bois. Thym rampant : très légère après la floraison.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Toute l’année (feuillage persistant) ; meilleure saveur au printemps et en été.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Remplacer les vieux pieds au bout de quelques années.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Plantation du milieu du printemps au début de l’été ; sous climat pluvieux, cloche en hiver.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "romarin",
+      "nom": "Romarin",
+      "groupe": "aromatique",
+      "mots": [
+        "romarin"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/rosemary/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Au moins 45 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Légère chaque année après la floraison ; pas dans le vieux bois.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Toute l’année ; meilleure saveur en fin de printemps et en été.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Remplacer tous les 7-8 ans.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Une fois installé, supporte environ -8 °C ; voile par grand froid.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Hôte à haut risque de la bactérie Xylella fastidiosa : la RHS conseille des plants cultivés au Royaume-Uni.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "sauge",
+      "nom": "Sauge",
+      "groupe": "aromatique",
+      "mots": [
+        "sauge"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/sage/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Au moins 30 cm ; 30-90 cm de haut et de large selon la variété.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Légère chaque année au milieu-fin de printemps ; couper les tiges fleuries fanées en fin d’été ; pas dans le bois nu.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Toute l’année ; meilleure saveur au printemps et en été.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Devient ligneuse après 6-7 ans : prévoir des boutures pour la remplacer.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "ciboulette",
+      "nom": "Ciboulette",
+      "groupe": "aromatique",
+      "mots": [
+        "ciboulette"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/chives/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Touffes à au moins 15 cm ; semis éclaircis à 15-20 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Après la floraison, couper les hampes à la base, ou rabattre la touffe à environ 5 cm pour de nouvelles feuilles.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "De la fin du printemps au dépérissement d’automne ; fleurs comestibles.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Diviser tous les 3-4 ans ; se ressème facilement.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "menthe",
+      "nom": "Menthe",
+      "groupe": "aromatique",
+      "mots": [
+        "menthe"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/mint/grow-your-own"
+      },
+      "espacement": [],
+      "taille": [
+        {
+          "texte": "Après la floraison, rabattre à environ 5 cm ; vieilles tiges : de la fin de l’automne au printemps.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "De la fin du printemps à l’automne : pointes jeunes, souvent.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Envahissante (rhizomes) : en pot, ou dans un bac sans fond enterré.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Diviser ou rempoter tous les quelques ans.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "lacunes": [
+        "Espacement absent de la page RHS."
+      ]
+    },
+    {
+      "cle": "origan",
+      "nom": "Origan",
+      "groupe": "aromatique",
+      "mots": [
+        "origan"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/oregano/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "Au moins 20-30 cm.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "À la fin du printemps ; couper les tiges fleuries une fois fanées.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "De la fin du printemps à l’automne.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Origanum vulgare et ses variétés sont rustiques ; d’autres espèces le sont moins.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Diviser au printemps ou après la floraison.",
+          "source": "rhs-fruits"
+        }
+      ]
+    },
+    {
+      "cle": "laurier-sauce",
+      "nom": "Laurier-sauce",
+      "groupe": "aromatique",
+      "mots": [
+        "laurier sauce"
+      ],
+      "pages": {
+        "rhs-fruits": "/herbs/bay/grow-your-own"
+      },
+      "espacement": [],
+      "taille": [
+        {
+          "texte": "Taille sévère au milieu-fin de printemps ; topiaire en été ; ôter le bois gelé au printemps.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "Toute l’année (feuillage persistant).",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "En pleine terre, peut dépasser 10 m s’il n’est pas taillé.",
+          "source": "rhs-fruits"
+        },
+        {
+          "texte": "Rustique, mais abriter les pots par grand froid.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "lacunes": [
+        "Espacement absent de la page RHS."
+      ]
+    },
+    {
+      "cle": "rhubarbe",
+      "nom": "Rhubarbe",
+      "groupe": "aromatique",
+      "mots": [
+        "rhubarbe"
+      ],
+      "pages": {
+        "rhs-fruits": "/vegetables/rhubarb/grow-your-own"
+      },
+      "espacement": [
+        {
+          "texte": "75-90 cm ; forme une touffe de 1,5 m de large ou plus.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "taille": [
+        {
+          "texte": "Supprimer les hampes florales dès qu’elles paraissent ; à l’automne, laisser sécher les feuilles puis les retirer.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "recolte": [
+        {
+          "texte": "D’avril-mai à fin juin-début juillet ; au plus un tiers des tiges ; rien la première année, un peu la deuxième.",
+          "source": "rhs-fruits"
+        }
+      ],
+      "aSavoir": [
+        {
+          "texte": "Diviser tous les 5 ans environ ; rustique, sans protection d’hiver.",
+          "source": "rhs-fruits"
+        }
+      ]
+    }
+  ]
+}
