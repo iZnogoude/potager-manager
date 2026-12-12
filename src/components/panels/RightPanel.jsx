@@ -14,6 +14,8 @@ import ChoixZone from './ChoixZone'
 import SecteurEditor from './SecteurEditor'
 import { nomSecteur, decrireSecteur } from '../../zones'
 import { TYPES_PLANCHE } from '../../planches'
+import { fruitiersLivres, ficheDeLEssence } from '../../catalogue/fruitiers'
+import FicheFruitier from '../fruitiers/FicheFruitier'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
   Trees, Layers, Bird, Waves, Trash2, Save, Plus, Wind
@@ -270,16 +272,30 @@ function ArbreEditor({ obj, onSave, onDelete }) {
       </div>
       <div className="editor-fields">
         <label>Essence
-          <input value={essence} onChange={e => setEssence(e.target.value)} placeholder="Chêne, Noyer…"/>
+          <input value={essence} onChange={e => setEssence(e.target.value)} placeholder="Pommier, Chêne…" list="essences-fichees"/>
         </label>
+        <datalist id="essences-fichees">
+          {fruitiersLivres().fiches.map(f => <option key={f.cle} value={f.nom} />)}
+        </datalist>
         <label>Hauteur estimée (cm)<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
         <label>Rayon couronne (m)<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
         <ChoixZone valeur={zone} onChange={setZone} />
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
       <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      <FicheDeLArbre essence={essence} />
     </div>
   )
+}
+
+/** Fiche fruitier reliée à l'essence saisie (CDC F2.9, #36). */
+function FicheDeLArbre({ essence }) {
+  const fiche = ficheDeLEssence(essence)
+  if (!essence.trim()) return null
+  if (!fiche) {
+    return <p className="small muted fiche-arbre">Aucune fiche pour cette essence. Les fiches couvrent les fruitiers, petits fruits et aromatiques vivaces (page Fruitiers et vivaces).</p>
+  }
+  return <div className="fiche-arbre"><FicheFruitier key={fiche.cle} fiche={fiche} titre={`Fiche : ${fiche.nom}`} /></div>
 }
 
 // ─── Éditeur Poulailler ──────────────────────────────────────────────────────

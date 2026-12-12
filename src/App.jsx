@@ -10,6 +10,7 @@ import CalendrierPage from './components/calendrier/CalendrierPage'
 import RecoltesPage from './components/recoltes/RecoltesPage'
 import SemencesPage from './components/semences/SemencesPage'
 import RavageursPage from './components/sante/RavageursPage'
+import FruitiersPage from './components/fruitiers/FruitiersPage'
 import AProposPage from './components/apropos/AProposPage'
 import RotationPage from './components/rotation/RotationPage'
 import SolPage from './components/sol/SolPage'
@@ -99,6 +100,11 @@ function AppInner() {
         {page === 'ravageurs' && (
           <div className="page-scroll">
             <RavageursPage />
+          </div>
+        )}
+        {page === 'fruitiers' && (
+          <div className="page-scroll">
+            <FruitiersPage />
           </div>
         )}
         {page === 'apropos' && (
